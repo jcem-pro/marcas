@@ -6,6 +6,8 @@ from html import escape
 import json
 import re
 from hashlib import sha256
+from arquivos import canonical, variants
+from downloads import Downloads
 
 root = Path(__file__).resolve().parents[1]
 src = root / 'site'
@@ -80,17 +82,17 @@ def page(dest, title, intro, content, key=''):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Marcas JCEM</title><meta name="description" content="{escape(intro)}">
 <link rel="canonical" href="https://{host}/{slug}">
-<meta property="og:image" content="https://{host}/{owner}/latest/avatar-inversa.png">
+<meta property="og:image" content="https://{host}/{owner}/latest/avatar-quadrado-1024x1024-original-invertido.png">
 <link rel="icon" type="image/svg+xml" href="{site}/favicon.svg">
-<link rel="icon" sizes="32x32" href="{site}/favicon-32.png">
-<link rel="apple-touch-icon" href="{site}/app-180.png">
+<link rel="icon" sizes="32x32" href="{site}/favicon-32x32.png">
+<link rel="apple-touch-icon" href="{site}/icone-180x180.png">
 <meta name="color-scheme" content="dark light">
 <script src="{base}tema.js"></script>
 <link rel="stylesheet" href="{site}/{owner}.css"><link rel="stylesheet" href="{base}site.css">
 </head><body id="topo">
 <a class="skip" href="#conteudo">Ir ao conteúdo</a>
 <header><div class="wrap bar"><a class="brand" href="{base}" aria-label="Marcas JCEM, início">
-<span class="sign"><img class="day" src="{site}/simbolo-cor.svg" alt=""><img class="night" src="{site}/simbolo-inversa.svg" alt=""></span>
+<span class="sign"><img class="day" src="{site}/logomarca-original.svg" alt=""><img class="night" src="{site}/logomarca-original-invertido.svg" alt=""></span>
 <span>Marcas <b>JCEM</b></span></a>
 <nav aria-label="Principal">{nav}</nav>
 <label class="theme"><span class="sr">Tema de cores</span>
@@ -103,10 +105,14 @@ def page(dest, title, intro, content, key=''):
 
 
 def player(stem, label, poster=None):
-    poster = poster or stem+'-poster'
+    if isinstance(stem,str):
+        poster = poster or stem+'-poster'
+        webp,gif = stem+'.webp',stem+'.gif'
+    else:
+        webp,gif = stem
     return f"""<div class="player"><picture>
-    <source type="image/webp" srcset="{poster}.webp" data-play="{stem}.webp">
-    <img src="{poster}.png" data-play="{stem}.gif" alt="{label}">
+    <source type="image/webp" srcset="{poster}.webp" data-play="{webp}">
+    <img src="{poster}.png" data-play="{gif}" alt="{label}">
     </picture><button type="button" hidden>Reproduzir animação</button></div>"""
 
 
@@ -128,7 +134,7 @@ def history(key, b):
             <p>Projeto {origin['repositorio']} · revisão <code>{origin['commit'][:10]}</code></p>
             <div class="links"><a class="primary" href="../{v}/">Manual {v} →</a>
             <a href="../{v}/kit.zip">Kit ZIP ↓</a><a href="{v}.json">Fontes e hashes</a></div></div>
-            <div class="sample"><img src="../{v}/horizontal-cor.svg" alt="{b['nome']} · {v}"></div></section>"""
+            <div class="sample"><img src="../{v}/logotipo-horizontal-original.svg" alt="{b['nome']} · {v}"></div></section>"""
         page(key+'/historico','Histórico de '+b['nome'],b['origem'],body,key)
         return
     for path in sorted(heritage.rglob('*')):
@@ -162,13 +168,13 @@ def history(key, b):
     page(key+'/historico','Histórico de '+name,b['origem'],body,key)
 
 
-def figure(kind,label,tone):
+def figure(kind,label,tone,links):
     stem = kind+'-'+tone
     dark = ' dark' if kind!='avatar' and tone in ('branca','inversa') else ''
     caption = tones[tone] if kind=='avatar' else label
     alt = label+' · '+tones[tone]
-    return f"""<figure><div class="sample {kind}{dark}"><img loading="lazy" src="{stem}.svg" alt="{alt}"></div>
-    <figcaption>{caption}{downloads(stem,alt)}</figcaption></figure>"""
+    return f"""<figure><div class="sample {kind}{dark}"><img loading="lazy" src="{links.urls[stem+'.svg']}" alt="{alt}"></div>
+    <figcaption>{caption}</figcaption>{links.sizes(stem)}</figure>"""
 
 
 def guide(key, b):
@@ -179,6 +185,7 @@ def guide(key, b):
     official = root/'oficial'/key/version
     files = []
     items = []
+    urls = {}
     for_version = f'https://{host}/{key}/{version}/'
     def record(filename):
         item = folder/filename
@@ -187,55 +194,78 @@ def guide(key, b):
     for path in sorted(official.rglob('*')):
         if path.is_file():
             rel = path.relative_to(official)
-            filename = public_name(rel)
+            old = public_name(rel)
+            filename = canonical(old,path)
+            if old in urls:
+                raise ValueError(old)
+            urls[old] = filename
+            if old in ('app.png','app.webp','favicon.png','favicon.webp'):
+                # Os endereços sem medida antecedem os tamanhos ajustados para a grade.
+                continue
             target = folder/filename
             if target.exists() or filename in {'kit.zip','index.html','manifesto.json'}:
                 raise ValueError(f'Nome canônico duplicado: {filename}')
             copy(path,target)
+            if filename!=old and rel.parts[0]!='resolucoes':
+                (folder/old).hardlink_to(target)
             record(filename)
             files.append((path,name+'/'+rel.as_posix()))
+    for old in ('app.png','app.webp','favicon.png','favicon.webp'):
+        original = official/'web'/old
+        target = folder/urls[old]
+        if original.read_bytes()==target.read_bytes():
+            (folder/old).hardlink_to(target)
+        else:
+            copy(original,folder/old)
     kit = 'kit.zip'
     bundle(folder/kit,files)
     record('kit.zip')
-    license_link = '<a href="ofl.txt">Licença da fonte</a>' if (folder/'ofl.txt').exists() else ''
+    urls.update({'kit.zip':'kit.zip','manifesto.json':'manifesto.json'})
+    links = Downloads(urls)
     index = dict(marca=key, versao=version, arquivos=items)
     (folder/'manifesto.json').write_text(json.dumps(index,indent=2)+'\n',encoding='utf8')
     choices = ''.join(f'<a href="../{v}/">{v}</a>' for v in versions(b))
     palette = ''.join(f'<li><i style="background:{color}"></i>{label}<code>{color}</code></li>' for label,color in b['paleta'].items())
     rules = ''.join(f'<div><h3>{title}</h3><p>{b[field]}</p></div>' for title,field in [
         ('Área livre','margem'),('Redução','reducao'),(b['fonte'],'tipografia')])
-    samples = ''.join(f'<div class="row"><h3>{label}</h3><div class="grid">'+
-        ''.join(figure(k,desc,tone) for k,desc in [('simbolo','Símbolo'),('horizontal','Horizontal'),('vertical','Vertical')])
+    samples = ''.join(f'<div class="row"><h3>{label} · {variants[tone]}</h3><div class="grid">'+
+        ''.join(figure(k,desc,tone,links) for k,desc in [('simbolo','Logomarca'),('horizontal','Logotipo horizontal'),('vertical','Logotipo vertical')])
         +'</div></div>' for tone,label in tones.items())
-    avatars = ''.join(figure('avatar','Avatar',tone) for tone in tones)
+    avatars = ''.join(figure('avatar','Avatar',tone,links) for tone in tones)
     motion = ''
     if b.get('letras'):
         letters = ''.join(f'<article><img loading="lazy" src="letra-{l.lower()}.svg" alt="Letra {l} em azul"><h3>{l}</h3><p>{desc}</p></article>' for l,desc in b['letras'].items())
-        actions = ''.join(f'<a download href="{kind}-animado.{ext}">{label} · {ext.upper()}</a>' for kind,label in [('simbolo','Símbolo'),('horizontal','Assinatura')] for ext in ('webp','gif'))
+        actions = links.motion('simbolo','Logomarca animada')+links.motion('horizontal','Logotipo animado')
         motion = f"""<section id="movimento"><small>Construção</small><h2>As quatro iniciais</h2>
-        <div class="letters">{letters}</div><div class="links">{actions}</div>
+        <div class="letters">{letters}</div><div class="pair">{actions}</div>
         <p>A animação revela uma inicial de cada vez. Para uma apresentação estática, use o pôster do kit.</p></section>"""
-    demo = player('horizontal-animado',name+' com destaque de cada inicial','horizontal-poster') if motion else f'<div class="sample"><img src="horizontal-cor.svg" alt="{name}"></div>'
-    icons = ''.join(f'<li><b>{label} · {size} px</b> <span class="formats"><a download href="{kind}-{size}.png">PNG</a><a download href="{kind}-{size}.webp">WebP</a></span></li>'
-                    for kind,label,sizes in [('favicon','Favicon',[16,24,32,48,64]),('app','Aplicativo',[180,192,512,1024])] for size in sizes)
+    demo = player((urls['horizontal-animado.webp'],urls['horizontal-animado.gif']),name+' com destaque de cada inicial','horizontal-poster') if motion else f'<div class="sample"><img src="logotipo-horizontal-original.svg" alt="{name}"></div>'
+    icons = links.line('favicon.ico','Favicon ICO')+links.sizes('favicon')
+    app = links.sizes('app')
+    model = links.line(filename_base+'.glb','Modelo 3D · GLB')
+    intro = links.line(kit,'Baixar kit ZIP')+links.line('manual.pdf','Manual PDF')
+    manifest = links.line('manifesto.json','Endereços e hashes · JSON')
     body = f"""<section class="split lead"><div><small>{b['tipo']}　/　{b['titulo']} · v{b['versao']}</small>
     <h1>{name}</h1><p>{b['conceito']}</p>
-    <div class="links"><a class="primary" download href="{kit}">Baixar kit ZIP ↓</a><a href="manual.pdf">Manual PDF ↗</a><a href="../historico/">Ver histórico →</a></div></div>{demo}</section>
+    <div class="intro-files">{intro}</div><a href="../historico/">Ver histórico →</a></div>{demo}</section>
     <div class="links local"><a href="#uso">Aplicação</a><a href="#arquivos">Assinaturas</a><a href="#avatares">Avatares</a><a href="#web">Ícones e 3D</a></div>
     {motion}<section id="uso"><small>Diretrizes</small><h2>Aplicação da marca</h2><div class="grid">{rules}</div>
     <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p></section>
     <section id="arquivos"><small>Arquivos oficiais</small><h2>Logotipo e logomarca</h2>
-    <p>O logotipo é o símbolo isolado. A logomarca combina o símbolo e o nome nas assinaturas horizontal e vertical.</p>{samples}</section>
-    <section id="avatares"><h2>Avatares</h2><p>Arquivos de 1024 × 1024 px com margem para corte circular.</p>
+    <p>A logomarca é o símbolo isolado. O logotipo combina símbolo e nome. Abra PNG ou WebP para escolher a resolução. Clique no formato ou tamanho para baixar.</p>
+    <p>Copie a URL de <strong>{version}</strong> para fixar esta edição ou de <strong>latest</strong> para acompanhar a mais recente.</p>{samples}</section>
+    <section id="avatares"><h2>Avatares</h2><p>Símbolo centralizado em fundo sólido, com margem para corte circular.</p>
     <div class="avatars">{avatars}</div></section>
-    <section id="web" class="split"><div><h2>Ícones e relevo</h2><div class="links">
-    <a href="favicon.ico">ICO</a><a href="favicon.svg">Favicon SVG</a><a href="app.svg">App SVG</a>
-    <a download href="{filename_base}.css">CSS</a>{license_link}</div>
-    <ul class="icons">{icons}</ul></div><div><img class="relief" src="vista.webp" alt="Vista do relevo" loading="lazy">
-    <div class="links"><a download href="{filename_base}.glb">Modelo 3D · GLB ↓</a>{downloads('vista','Relevo')}</div></div></section>"""
+    <section id="web"><h2>Ícones e relevo</h2><div class="grid">
+    <div><h3>Favicon</h3>{icons}</div><div><h3>Ícone de aplicativo</h3>{app}</div>
+    <div><img class="relief" src="vista.webp" alt="Vista do relevo" loading="lazy">{model}</div></div>
+    <h3>Integração em HTML</h3><p>Insira no <code>&lt;head&gt;</code> da página. Para seguir as atualizações, substitua <code>/{version}/</code> por <code>/latest/</code>.</p>
+    <pre tabindex="0"><code>{links.examples(for_version)}</code></pre>
+    <details><summary>Arquivos complementares</summary>{links.other()}</details></section>"""
     body += f'''<section><h2>Versões da identidade</h2>
-    <p>Para fixar esta edição, use o caminho <code>/{key}/{version}/simbolo-cor.svg</code>. Para acompanhar as atualizações, use <code>/{key}/latest/simbolo-cor.svg</code>.</p>
-    <div class="links">{choices}<a href="../latest/">Mais recente · latest</a><a href="manifesto.json">Endereços e hashes</a></div></section>'''
+    <p>A URL fixa do símbolo é <code>/{key}/{version}/logomarca-original.svg</code>. A atual é <code>/{key}/latest/logomarca-original.svg</code>.</p>
+    <div class="links">{choices}<a href="../latest/">Mais recente · latest</a></div>{manifest}</section>
+    <div id="copy-status" role="status" aria-live="polite"></div>'''
     page(key+'/'+version,name+' · '+version,b['conceito'],body,key)
 
 
@@ -262,8 +292,8 @@ def home():
         name = b['nome']
         index += f'<a href="#{key}">{name}</a>'
         cards += f"""<article id="{key}" class="listing"><a href="{key}/latest/" class="art">
-        <img class="day" src="{key}/latest/horizontal-cor.svg" alt="{name}">
-        <img class="night" src="{key}/latest/horizontal-inversa.svg" alt="{name}"></a>
+        <img class="day" src="{key}/latest/logotipo-horizontal-original.svg" alt="{name}">
+        <img class="night" src="{key}/latest/logotipo-horizontal-original-invertido.svg" alt="{name}"></a>
         <div class="info"><small>{b['tipo']}　/　v{b['versao']}</small><h3>{name}</h3>
         <p>{b['conceito']}</p><div class="links"><a href="{key}/latest/" class="primary">Manual e arquivos →</a>
         <a href="{key}/historico/">Histórico</a><a href="{key}/latest/kit.zip" download>Kit ZIP ↓</a></div></div></article>"""
@@ -271,7 +301,7 @@ def home():
     body = f"""<section class="hero"><div><small>JeanCarloEM　 /　 Identidade visual</small>
     <h1>Central de<br>marcas<span>.</span></h1><p>{intro}</p>
     <div class="links"><a href="#marcas" class="primary">Explorar marcas ↓</a><a href="{owner}/historico/">Ver estudos →</a></div></div>
-    <div class="draft" aria-hidden="true"><div class="orbit"></div><img class="day" src="{owner}/latest/simbolo-cor.svg" alt=""><img class="night" src="{owner}/latest/simbolo-inversa.svg" alt=""></div></section>
+    <div class="draft" aria-hidden="true"><div class="orbit"></div><img class="day" src="{owner}/latest/logomarca-original.svg" alt=""><img class="night" src="{owner}/latest/logomarca-original-invertido.svg" alt=""></div></section>
     <section id="marcas"><small>Catálogo · {len(brands)} identidades</small><h2>Marcas oficiais</h2>
     <div class="links index">{index}</div><div class="catalog">{cards}</div></section>"""
     page('',"Central de marcas",intro,body)

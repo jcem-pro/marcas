@@ -14,6 +14,38 @@
   apply();
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
+    const status = document.querySelector('#copy-status');
+    if (status) {
+      // A página em latest usa o canonical da edição resolvida no build.
+      const fixed = new URL(document.querySelector('link[rel=canonical]').href);
+      const version = fixed.pathname.split('/').slice(-2)[0];
+      const latest = new URL('../latest/', fixed);
+      let hide;
+      for (const row of document.querySelectorAll('.file')) {
+        const file = row.querySelector('a').getAttribute('href');
+        for (const [label, base] of [[version, fixed], ['latest', latest]]) {
+          const button = document.createElement('button');
+          const url = new URL(file, base).href;
+          button.type = 'button';
+          button.className = 'copy';
+          button.textContent = label;
+          button.title = 'Copiar ' + url;
+          button.setAttribute('aria-label', 'Copiar URL ' + label + ' de ' + file);
+          button.addEventListener('click', async () => {
+            clearTimeout(hide);
+            try {
+              await navigator.clipboard.writeText(url);
+              status.textContent = 'URL copiada · ' + label;
+              hide = setTimeout(() => { status.textContent = ''; }, 2500);
+            } catch {
+              // Permite a seleção manual em navegadores sem a API ou sem permissão.
+              window.prompt('Copie a URL ' + label, url);
+            }
+          });
+          row.append(button);
+        }
+      }
+    }
     const menu = document.querySelector('#tema');
     menu.value = theme;
     menu.addEventListener('change', () => {

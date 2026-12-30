@@ -37,7 +37,7 @@ Os vetores em curvas são os mestres. Para regenerar PNG, WebP, ícones, CSS de 
 ## Norma de publicação
 
 1. Toda marca tem identificador estável, nome, versão, conceito, decisão de aprovação, cores, regras de aplicação, manual HTML e PDF, arquivo ZIP e histórico rastreável. Uma proposta só substitui a oficial por decisão explícita. Preserve a versão, o manual e a decisão anteriores no Git antes da mudança.
-2. Cada símbolo, logomarca horizontal e vertical e avatar oficial deve existir em **SVG, PNG e WebP**, nas versões colorida, inversa, preta, branca e cinza. Os vetores usam curvas e os dois rasters têm a mesma dimensão e transparência. Cada PNG de ícone, pôster, quadro ou prévia 3D também exige WebP. Toda imagem SVG do catálogo deve possuir derivação WebP. Ícones compartilham o vetor mestre por família. Avatares de 1024 px têm fundo sólido e margem para corte circular. Inclua favicon ICO, recursos web, fontes com licença e GLB.
+2. Cada logomarca (símbolo), logotipo horizontal e vertical e avatar oficial deve existir em **SVG, PNG e WebP**, nas versões colorida, inversa, preta, branca e cinza. Os vetores usam curvas e os dois rasters têm a mesma dimensão e transparência. Cada PNG de ícone, pôster, quadro ou prévia 3D também exige WebP. Toda imagem SVG do catálogo deve possuir derivação WebP. Ícones compartilham o vetor mestre por família. Avatares de 1024 px têm fundo sólido e margem para corte circular. Inclua favicon ICO, recursos web, GLB e as licenças de fontes distribuídas.
 3. Para JeanCarloEM são obrigatórios WebP animado e GIF do símbolo e da assinatura. A sequência é repouso, J, C, E, M. Forneça controle de movimento, imagem de repouso e alternativa GIF para compatibilidade. Respeite a preferência por redução de movimento.
 4. Estudos mantêm seus originais, explicação e prévias, sem exigir kit completo. Não altere os originais para acrescentar formatos. Distribua propostas separadamente do material de produção.
 5. Adicione novas marcas a [site/catalogo.json](site/catalogo.json), com seus ativos públicos em `oficial/<id>/vN/` e fontes históricas em `historico/<acervo>/`. Apenas conteúdo público deve entrar nessas pastas. Registre a origem dos produtos em `vN.json` e os originais históricos de JeanCarloEM em `00/SHA256SUMS`. Os caminhos dos estudos são relativos ao acervo, sem extensão. Confira tema, links, downloads, arquivos e histórico antes do push.
@@ -48,12 +48,18 @@ Todo arquivo oficial tem o padrão canônico `/{marca}/v1/{arquivo}` na primeira
 
 | Recurso | Fixo | Acompanha a versão vigente |
 | --- | --- | --- |
-| Símbolo | [v1](https://marcas.jcem.pro/jeancarloem/v1/simbolo-cor.svg) | [latest](https://marcas.jcem.pro/jeancarloem/latest/simbolo-cor.svg) |
-| Animação | [v1](https://marcas.jcem.pro/jeancarloem/v1/horizontal-animado.webp) | [latest](https://marcas.jcem.pro/jeancarloem/latest/horizontal-animado.webp) |
+| Símbolo | [v1](https://marcas.jcem.pro/jeancarloem/v1/logomarca-original.svg) | [latest](https://marcas.jcem.pro/jeancarloem/latest/logomarca-original.svg) |
+| Animação | [v1](https://marcas.jcem.pro/jeancarloem/v1/logotipo-horizontal-1260x320-original-invertido-animado.webp) | [latest](https://marcas.jcem.pro/jeancarloem/latest/logotipo-horizontal-1260x320-original-invertido-animado.webp) |
 | Kit | [v1](https://marcas.jcem.pro/jeancarloem/v1/kit.zip) | [latest](https://marcas.jcem.pro/jeancarloem/latest/kit.zip) |
 | URLs e SHA-256 | [v1](https://marcas.jcem.pro/jeancarloem/v1/manifesto.json) | [latest](https://marcas.jcem.pro/jeancarloem/latest/manifesto.json) |
 
 O alias `/{marca}/latest/{arquivo}` entrega os mesmos bytes por HTTP. O manifesto identifica a versão resolvida e seus endereços fixos. Os nomes são minúsculos e únicos por edição, sem diretórios de formato. A regra vale também para PDF, ícones, CSS, GLB e downloads. Os estudos ficam no histórico, fora das versões oficiais.
+
+No manual, os botões de cada linha copiam a URL fixa da edição aberta ou a URL móvel de mesma peça e tamanho. Para a versão em uso, consulte o manifesto de latest. O manifesto enumera apenas nomes canônicos. Os links anteriores permanecem como aliases. Os quatro rasters antigos sem medida de app e favicon preservam o arquivo original mesmo quando a versão ajustada à grade é diferente.
+
+- Use `logotipo-horizontal` ou `logotipo-vertical` para assinaturas com nome, `logomarca` para o símbolo e `avatar` para o símbolo centralizado em fundo sólido.
+- As variantes são `original`, `original-invertido`, `bitonal`, `bitonal-invertido`, `cinza` e, se houver, `cinza-invertido`. O SVG omite medidas. Os rasters incluem a largura e a altura reais antes da variante. Avatares e símbolos rasterizados incluem `-quadrado` antes da medida. Animações terminam em `-animado.webp` ou `-animado.gif`.
+- As larguras adicionais são 64, 96, 128, 180, 192, 256, 384, 512 e 1024 px. Gere-as com `python site/arquivos.py marca/vN` após exportar os mestres. Os favicons incluem 16, 24, 32, 48 e 64 px. Cada manual traz exemplos de HTML prontos para uso.
 
 Não versione uma cópia em `latest`. A montagem exige um sistema de arquivos com links físicos e verifica que cada alias e seu destino são o mesmo arquivo. O empacotador estático do Pages materializa as rotas durante o envio.
 

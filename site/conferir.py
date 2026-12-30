@@ -6,6 +6,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 import json
 from gerar import brands, host, out, root, tones, versions, public_name, edition
+from arquivos import canonical, dimensions, favicons, sizes
 
 
 def require(condition, context):
@@ -67,28 +68,55 @@ def verify(key,b,version):
             check_image(path)
             if path.suffix in ('.png','.svg','.gif'):
                 peer = path.with_suffix('.webp')
+                if path.suffix=='.svg' and path.name.startswith(('logomarca-','logotipo-','avatar-','icone.')):
+                    # Os nomes vetoriais omitem as dimensões. As famílias são conferidas abaixo.
+                    continue
                 require(peer.is_file(),peer)
     manifest = json.loads((folder/'manifesto.json').read_text(encoding='utf8'))
     require(manifest['versao']==version and manifest['marca']==key,version)
     names={f.name for f in public.iterdir()} - {"manifesto.json","index.html"}
+    canonical_names=set()
     for item in manifest['arquivos']:
         n = item['nome']
         names.remove(n)
+        canonical_names.add(n)
+        require(page_content.count(f'<div class="file"><a download href="{n}"')==1,n)
         require(item['url']==f'https://{host}/{key}/{version}/{n}',n)
         require(item['sha256']==sha256((public/n).read_bytes()).hexdigest(),n)
-    require(not names,names)
+    require('href="manifesto.json"' in page_content,version)
+    for family,values in [('favicon',favicons),('icone',sizes)]:
+        for size in values:
+            for ext in ('png','webp'):
+                n=f'{family}-{size}x{size}.{ext}'
+                require(n in canonical_names and dimensions(folder/n)==(size,size),n)
     with ZipFile(public/'kit.zip') as z:
         require(z.testzip() is None,name)
         originals = [p for p in official.rglob('*') if p.is_file()]
-        require(len(z.namelist())==len(originals),name)
+        require(len(z.namelist())==len(canonical_names)-1,name)
+        widths={}
         for p in originals:
             rel = p.relative_to(official)
-            require(p.read_bytes()==(public/public_name(rel)).read_bytes()==z.read(name+'/'+rel.as_posix()), rel)
+            old = public_name(rel)
+            n = canonical(old,p)
+            require(n in canonical_names,n)
+            if old!=n and rel.parts[0]!='resolucoes':
+                names.remove(old)
+                require((public/old).read_bytes()==p.read_bytes(),old)
+                if old in ('app.png','app.webp','favicon.png','favicon.webp'):
+                    continue
+                require((public/old).samefile(public/n),old)
+            require(p.read_bytes()==(public/n).read_bytes()==z.read(name+'/'+rel.as_posix()), rel)
+            if rel.parts[0] in ('png','webp','resolucoes'):
+                kind,tone=rel.stem.split('-')[:2]
+                widths.setdefault((kind,tone,p.suffix),set()).add(dimensions(p)[0])
+        require(not names,names)
         for kind in ('simbolo','horizontal','vertical','avatar'):
             for tone in tones:
                 for ext in ('svg','png','webp'):
                     path=f'{ext}/{kind}-{tone}.{ext}'
-                    require(f'href="{kind}-{tone}.{ext}"' in page_content and name+'/'+path in z.namelist(),path)
+                    require(name+'/'+path in z.namelist(),path)
+                    if ext!='svg':
+                        require(set(sizes)<=widths[kind,tone,'.'+ext],path)
         stem = key.replace('.','-')
         for needed in ('manual.pdf',f'3d/{stem}.glb','web/favicon.ico',f'web/{stem}.css'):
             require(name+'/'+needed in z.namelist(),needed)
@@ -101,7 +129,7 @@ def verify(key,b,version):
                     require(magic in data[:64],(kind,ext))
                     if key=='jeancarloem' and ext=='webp':
                         require(frame_times(data)==[2200,950,950,950,950],kind)
-    print(key,version,len(originals),'arquivos oficiais conferidos')
+    print(key,version,len(canonical_names),'arquivos canônicos conferidos',flush=True)
 
 
 require(versions({'versoes':['v9','v10','v2']})[0]=='v10','Ordem de versões')
