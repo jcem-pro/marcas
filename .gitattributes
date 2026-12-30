@@ -1,0 +1,4 @@
+* text=auto eol=lf
+oficial/** -text
+historico/** -text
+propostas/** -text
