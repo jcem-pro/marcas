@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="676" height="220" viewBox="0 0 676 220" role="img">
+<title>JCEM | Jean Carlo E M</title>
+<g transform="translate(20 20) scale(1.000000)">
+<g transform="translate(90 90) scale(5.168699) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#0065C8" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#0065C8" d="M16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#0065C8" d="M4.5 8H10v2.75H7.25v3.5Q7.25 16.75 9.75 16.75h7Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5v-2.75h11.75q2.5 0 2.5-2.5V29.5H5v-2.75h14.25V22q0-2.5-2.5-2.5h-7Q4.5 19.5 4.5 14.25v-3.5Q2.75 10.75 2.75 13v8.75H17v2.75H2.75v4.75q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.5 8z"/>
+</g>
+<g fill-rule="evenodd" fill="#0B192D" transform="translate(289 19) scale(0.685714)">
+<path transform="translate(0 0)" d="M54 0H78V63C78 88 64 102 39 102C15 102 0 88 0 65H24C24 76 29 81 39 81Q54 81 54 63Z"/>
+<path transform="translate(90 0)" d="M0 0H76V21H24V40H69V60H24V79H76V100H0Z"/>
+<path transform="translate(178 0)" d="M0 100L37 0H66L103 100H77L71 81H32L26 100ZM39 61H64L51.5 23Z"/>
+<path transform="translate(293 0)" d="M0 0H23L69 60V0H92V100H69L23 40V100H0Z"/>
+</g>
+<g fill-rule="evenodd" fill="#0B192D" transform="translate(212 97) scale(0.667319)">
+<path transform="translate(0 0)" d="M96 30L74 38Q68 20 51 20C34 20 25 33 25 50S34 80 51 80Q69 80 75 61L96 69Q86 102 50 102C20 102 0 81 0 50S20-2 50-2Q85-2 96 30Z"/>
+<path transform="translate(108 0)" d="M0 100L37 0H66L103 100H77L71 81H32L26 100ZM39 61H64L51.5 23Z"/>
+<path transform="translate(223 0)" d="M0 0H45C72 0 86 12 86 34Q86 56 66 64L89 100H61L41 68H24V100H0ZM24 21V48H44Q62 48 62 34Q62 21 44 21Z"/>
+<path transform="translate(324 0)" d="M0 0H24V79H72V100H0Z"/>
+<path transform="translate(408 0)" d="M51.5-2C82-2 103 20 103 50S82 102 51.5 102S0 80 0 50S21-2 51.5-2ZM51.5 20C35 20 25 32 25 50S35 80 51.5 80S78 68 78 50S68 20 51.5 20Z"/>
+</g>
+<g transform="translate(565 166) rotate(-90)">
+<g fill-rule="evenodd" fill="#0065C8" transform="translate(0 0) scale(0.713592)">
+<path transform="translate(0 0)" d="M0 0H76V21H24V40H69V60H24V79H76V100H0Z"/>
+<path transform="translate(94 0)" d="M0 0H28L56 55L84 0H112V100H89V38L63 87H49L23 38V100H0Z"/>
+</g>
+</g>
+</g>
+</svg>

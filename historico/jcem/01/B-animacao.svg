@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" role="img">
+<title>JCEM | J, C, E e M em sequência</title>
+<style>@media (prefers-reduced-motion: no-preference) {.parte-J{animation:letra-J 4s ease-in-out 1}
+@keyframes letra-J{0%,100%{fill:#FFF100}10%{fill:#FFF100}13%,27%{fill:#0095E3}30%{fill:#FFF100}}
+.parte-CE{animation:letra-CE 4s ease-in-out 1}
+@keyframes letra-CE{0%,30%,70%,100%{fill:#FFF100}33%,67%{fill:#0095E3}}
+.parte-C{animation:letra-C 4s ease-in-out 1}
+@keyframes letra-C{0%,100%{fill:#FFF100}30%{fill:#FFF100}33%,47%{fill:#0095E3}50%{fill:#FFF100}}
+.parte-CM{animation:letra-CM 4s ease-in-out 1}
+@keyframes letra-CM{0%,100%{fill:#FFF100}30%{fill:#FFF100}33%,47%{fill:#0095E3}50%{fill:#FFF100}70%{fill:#FFF100}73%,87%{fill:#0095E3}90%{fill:#FFF100}}
+.parte-E{animation:letra-E 4s ease-in-out 1}
+@keyframes letra-E{0%,100%{fill:#FFF100}50%{fill:#FFF100}53%,67%{fill:#0095E3}70%{fill:#FFF100}}
+.parte-M{animation:letra-M 4s ease-in-out 1}
+@keyframes letra-M{0%,100%{fill:#FFF100}70%{fill:#FFF100}73%,87%{fill:#0095E3}90%{fill:#FFF100}}
+}</style>
+<rect x="0" y="0" width="360" height="360" fill="#0B192D"/>
+<g transform="translate(180 180) scale(8.040199) translate(-24.13002 -6.98268) rotate(-45)">
+<path class="parte-J" fill="#FFF100" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path class="parte-CE" fill="#FFF100" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path class="parte-C" fill="#FFF100" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path class="parte-CM" fill="#FFF100" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path class="parte-E" fill="#FFF100" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path class="parte-M" fill="#FFF100" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="857" viewBox="0 0 1080 857" role="img">
+<title>JCEM | Construção das letras</title>
+<rect x="0" y="0" width="1080" height="857" fill="#F6F6F1"/>
+<text x="60" y="67" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#0B192D">Como as quatro letras se encaixam</text>
+<text x="60" y="102" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" fill="#485A70">O símbolo gira 45° para a direita na segunda linha. O M aparece deitado, com as hastes para a esquerda.</text>
+<rect x="56" y="143" width="214" height="1" fill="#A5B2C4"/>
+<text x="151" y="193" font-family="Helvetica, Arial, sans-serif" font-size="31" font-weight="bold" fill="#0B192D">J</text>
+<g transform="translate(163 326) scale(5.685569) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#005BC2" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#CED5D9" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#CED5D9" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#CED5D9" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#CED5D9" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#CED5D9" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<g transform="translate(163 586) scale(5.620253) translate(-11.00000 -19.75000) rotate(0)">
+<path fill="#005BC2" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#CED5D9" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#CED5D9" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#CED5D9" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#CED5D9" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#CED5D9" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<rect x="306" y="143" width="214" height="1" fill="#A5B2C4"/>
+<text x="401" y="193" font-family="Helvetica, Arial, sans-serif" font-size="31" font-weight="bold" fill="#0B192D">C</text>
+<g transform="translate(413 326) scale(5.685569) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#CED5D9" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#005BC2" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#005BC2" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#005BC2" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#CED5D9" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#CED5D9" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<g transform="translate(413 586) scale(5.620253) translate(-11.00000 -19.75000) rotate(0)">
+<path fill="#CED5D9" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#005BC2" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#005BC2" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#005BC2" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#CED5D9" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#CED5D9" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<rect x="556" y="143" width="214" height="1" fill="#A5B2C4"/>
+<text x="651" y="193" font-family="Helvetica, Arial, sans-serif" font-size="31" font-weight="bold" fill="#0B192D">E</text>
+<g transform="translate(663 326) scale(5.685569) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#CED5D9" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#005BC2" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#CED5D9" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#CED5D9" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#005BC2" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#CED5D9" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<g transform="translate(663 586) scale(5.620253) translate(-11.00000 -19.75000) rotate(0)">
+<path fill="#CED5D9" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#005BC2" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#CED5D9" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#CED5D9" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#005BC2" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#CED5D9" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<rect x="806" y="143" width="214" height="1" fill="#A5B2C4"/>
+<text x="901" y="193" font-family="Helvetica, Arial, sans-serif" font-size="31" font-weight="bold" fill="#0B192D">M</text>
+<g transform="translate(913 326) scale(5.685569) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#CED5D9" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#CED5D9" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#CED5D9" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#005BC2" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#CED5D9" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#005BC2" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<g transform="translate(913 586) scale(5.620253) translate(-11.00000 -19.75000) rotate(0)">
+<path fill="#CED5D9" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#CED5D9" d="M4.5 8H10v2.75H4.5zM16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#CED5D9" d="M4.5 10H7.25v4.25Q7.25 16.75 9.75 16.75v2.75Q4.5 19.5 4.5 14.25z"/>
+<path fill="#005BC2" d="M9.5 16.75h7.3v2.75H9.5z"/>
+<path fill="#CED5D9" d="M4.56 8v2.75Q2.75 10.75 2.75 13v16.25q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.56 8zM1 21.75h16v2.75H1z"/>
+<path fill="#005BC2" d="M5 26.75h15V29.5H5zM5 36.75h11.75q2.5 0 2.5-2.5V22q0-2.5-2.5-2.5v-2.75Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5z"/>
+</g>
+<rect x="0" y="742" width="1080" height="115" fill="#0B192D"/>
+<text x="56" y="788" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#FFF100">C + E</text>
+<text x="137" y="788" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" fill="#ffffff">O losango e a barra superior pertencem às duas letras.</text>
+<text x="56" y="824" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#FFF100">C + M</text>
+<text x="137" y="824" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" fill="#ffffff">A base do C forma a primeira haste do M.</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+<title>JCEM | B-encaixe</title>
+<g transform="translate(256 256) scale(14.185208) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#0B192D" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#0B192D" d="M16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#0B192D" d="M4.5 8H10v2.75H7.25v3.5Q7.25 16.75 9.75 16.75h7Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5v-2.75h11.75q2.5 0 2.5-2.5V29.5H5v-2.75h14.25V22q0-2.5-2.5-2.5h-7Q4.5 19.5 4.5 14.25v-3.5Q2.75 10.75 2.75 13v8.75H17v2.75H2.75v4.75q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.5 8z"/>
+</g>
+</svg>

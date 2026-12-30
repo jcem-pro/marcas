@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+<title>JCEM · B3 Asa</title>
+<g transform="translate(256 256) scale(0.93947368) translate(-238.666667 -269.666667)">
+<g transform="translate(256 256) scale(13.880144) translate(-23.68808 -3.35522) rotate(-45)" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+<path data-letras="J" stroke="#0B192D" d="M13 0V6Q13 12 7 12"/>
+<circle cx="19" cy="5" r="1.8" fill="#0B192D"/>
+<path data-letras="CE" stroke="#0B192D" d="M7 5Q0 5 0 12V13"/>
+<path data-letras="C" stroke="#0B192D" d="M0 12Q0 19 7 19H12"/>
+<path data-letras="CM" stroke="#0B192D" d="M12 19H18"/>
+<path data-letras="E" stroke="#0B192D" d="M0 12V22Q0 31 10 31H12 M1.5 25H6"/>
+<path data-letras="M" stroke="#0B192D" d="M12 31V19 M18 19V25 M18 19Q24 19 24 25V31"/>
+</g>
+</g>
+</svg>

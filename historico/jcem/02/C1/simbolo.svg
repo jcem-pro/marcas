@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+<title>JCEM · C1 Talhe</title>
+<g transform="translate(256 256) scale(1.03930131) translate(-256.000000 -256.000000)">
+<g transform="translate(256 256) scale(13.599576) translate(-21.56676 -4.23911) rotate(-45)" fill="none" stroke-width="3.25" stroke-linecap="square" stroke-linejoin="miter">
+<path data-letras="J" stroke="#0B192D" d="M13 0V8L10 11H7"/>
+<rect x="17.375" y="3.375" width="3.25" height="3.25" fill="#0B192D"/>
+<path data-letras="CE" stroke="#0B192D" d="M7 5H4L0 9V17"/>
+<path data-letras="CM" stroke="#0B192D" d="M0 17H15"/>
+<path data-letras="M" stroke="#0B192D" d="M14 17H19L23 21V29L19 33H7 M23 22.5H17"/>
+<path data-letras="E" stroke="#0B192D" d="M0 16V23L4.5 27.5H17 M1.5 22.5H11"/>
+</g>
+</g>
+</svg>

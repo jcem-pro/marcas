@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+<title>JCEM · C2 Matriz</title>
+<g transform="translate(256 256) scale(1.04081633) translate(-256.000000 -256.000000)">
+<g transform="translate(256 256) scale(12.111189) translate(-13.00000 -17.00000) rotate(0)" fill="none" stroke-width="3.75" stroke-linecap="square" stroke-linejoin="miter">
+<path data-letras="J" stroke="#0B192D" d="M16 0V10H10"/>
+<rect x="20.125" y="2.125" width="3.75" height="3.75" fill="#0B192D"/>
+<path data-letras="CE" stroke="#0B192D" d="M10 4H0V16"/>
+<path data-letras="CM" stroke="#0B192D" d="M0 16H26"/>
+<path data-letras="M" stroke="#0B192D" d="M26 16V34H6 M26 22H13"/>
+<path data-letras="E" stroke="#0B192D" d="M0 16V28H20 M0 22H7"/>
+</g>
+</g>
+</svg>

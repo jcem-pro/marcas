@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img">
+<title>JCEM | Assinatura curta</title>
+<g transform="translate(20 20) scale(1.000000)">
+<g transform="translate(90 90) scale(5.168699) translate(-24.13002 -6.98268) rotate(-45)">
+<path fill="#0B192D" d="M12 0h2.75v9.5A5.5 5.5 0 0 1 9.25 15v-2.75A2.75 2.75 0 0 0 12 9.5z"/>
+<path fill="#0B192D" d="M16.75 8h2.75v2.75h-2.75z"/>
+<path fill="#0B192D" d="M4.5 8H10v2.75H7.25v3.5Q7.25 16.75 9.75 16.75h7Q22 16.75 22 22v12.25Q22 39.5 16.75 39.5H5v-2.75h11.75q2.5 0 2.5-2.5V29.5H5v-2.75h14.25V22q0-2.5-2.5-2.5h-7Q4.5 19.5 4.5 14.25v-3.5Q2.75 10.75 2.75 13v8.75H17v2.75H2.75v4.75q0 2.5 2.5 2.5H17v2.75H5.25Q0 34.5 0 29.25V13Q0 8 4.5 8z"/>
+</g>
+<g fill-rule="evenodd" fill="#0B192D" transform="translate(217 42) scale(0.962312)">
+<path transform="translate(0 0)" d="M54 0H78V63C78 88 64 102 39 102C15 102 0 88 0 65H24C24 76 29 81 39 81Q54 81 54 63Z"/>
+<path transform="translate(90 0)" d="M96 30L74 38Q68 20 51 20C34 20 25 33 25 50S34 80 51 80Q69 80 75 61L96 69Q86 102 50 102C20 102 0 81 0 50S20-2 50-2Q85-2 96 30Z"/>
+<path transform="translate(198 0)" d="M0 0H76V21H24V40H69V60H24V79H76V100H0Z"/>
+<path transform="translate(286 0)" d="M0 0H28L56 55L84 0H112V100H89V38L63 87H49L23 38V100H0Z"/>
+</g>
+</g>
+</svg>

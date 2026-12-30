@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+<title>JCEM · B1 Laço</title>
+<g transform="translate(256 256) scale(0.92968750) translate(-256.000000 -256.000000)">
+<g transform="translate(256 256) scale(13.831673) translate(-22.62742 -6.36043) rotate(-45)" fill="none" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round">
+<path data-letras="J" stroke="#0B192D" d="M12 0V7Q12 11.5 7 11.5"/>
+<circle cx="18" cy="5" r="1.525" fill="#0B192D"/>
+<path data-letras="CE" stroke="#0B192D" d="M6 5Q0 5 0 11V17"/>
+<path data-letras="CM" stroke="#0B192D" d="M0 17H16"/>
+<path data-letras="M" stroke="#0B192D" d="M16 17Q22 17 22 23V31Q22 37 16 37H6 M22 27H6"/>
+<path data-letras="E" stroke="#0B192D" d="M0 17V26Q0 32 6 32H16 M0 22H16"/>
+</g>
+</g>
+</svg>
