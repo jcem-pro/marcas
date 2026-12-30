@@ -1,0 +1,74 @@
+{
+  "repositorio": "CaminusURI/Caminus",
+  "commit": "025ad95eafa5607eded922e9a3eaac6f7b21f262",
+  "fontes": [
+    {
+      "arquivo": "_i.caminus/marca/simbolo/cor/caminus-simbolo-cor.svg",
+      "sha256": "7de23458e7cd09e73ce399778545acb690a05a55f514f3de46c9eef4656f2373"
+    },
+    {
+      "arquivo": "_i.caminus/marca/simbolo/inversa/caminus-simbolo-inversa.svg",
+      "sha256": "a16f6e9ad600dcc0a6e12a94347bc13d529ed8597204d4eb718bb7679526880f"
+    },
+    {
+      "arquivo": "_i.caminus/marca/simbolo/preta/caminus-simbolo-preta.svg",
+      "sha256": "9c98d1bcb42a2699d35dfe9e9e58019515e2b6171409bf2450260e74609dfd3b"
+    },
+    {
+      "arquivo": "_i.caminus/marca/simbolo/branca/caminus-simbolo-branca.svg",
+      "sha256": "cd427a010b92fc416f09c36ce60f854c34ece6fe042580ae9241af3dded22f43"
+    },
+    {
+      "arquivo": "_i.caminus/marca/simbolo/cinza/caminus-simbolo-cinza.svg",
+      "sha256": "86ec4b3d20bdf4262472a7f03b7e39fb61eaaf8d5fc1beff3d0daf548e723d41"
+    },
+    {
+      "arquivo": "_i.caminus/marca/horizontal/cor/caminus-horizontal-cor.svg",
+      "sha256": "85115643c7eeb62889c55eb4123587ba0f612d4249e61d10ea9d24f7705dd9ee"
+    },
+    {
+      "arquivo": "_i.caminus/marca/horizontal/inversa/caminus-horizontal-inversa.svg",
+      "sha256": "d2b9524681180bcce231accfe66468fa85f09d6f52ec823899e2b0eb0ee18556"
+    },
+    {
+      "arquivo": "_i.caminus/marca/horizontal/preta/caminus-horizontal-preta.svg",
+      "sha256": "1a5aedb97abef003226d194f8bc54e6d4b5a9d734b1c2216d0f2b4221fe494f6"
+    },
+    {
+      "arquivo": "_i.caminus/marca/horizontal/branca/caminus-horizontal-branca.svg",
+      "sha256": "912c9f7c288a91ad9aaa40341a9a7bc9817f1e9d2907d6123672c1b4fd304f85"
+    },
+    {
+      "arquivo": "_i.caminus/marca/horizontal/cinza/caminus-horizontal-cinza.svg",
+      "sha256": "d916e03bbca2d2b270dc15ea882c4096b5725eabc76949b7142273cb39e76a34"
+    },
+    {
+      "arquivo": "_i.caminus/marca/vertical/cor/caminus-vertical-cor.svg",
+      "sha256": "1b54e80eecf6a38522da7d6067a5f61da037d8dfe8cc2e006f385dbc41292e10"
+    },
+    {
+      "arquivo": "_i.caminus/marca/vertical/inversa/caminus-vertical-inversa.svg",
+      "sha256": "51208443b7cbbc02272c8b5c8f30e9e00f3953b96709d170319dd52b5dbbc229"
+    },
+    {
+      "arquivo": "_i.caminus/marca/vertical/preta/caminus-vertical-preta.svg",
+      "sha256": "b5e29e4c36c2b5ed52f39f8bd8aacee1f2c357f1d1be7cb3d2d4e5aa43eb842a"
+    },
+    {
+      "arquivo": "_i.caminus/marca/vertical/branca/caminus-vertical-branca.svg",
+      "sha256": "ca3ca6c559da973cfd613e76ab90e6d4c3bd1d2797fa0e1104bde429db756fef"
+    },
+    {
+      "arquivo": "_i.caminus/marca/vertical/cinza/caminus-vertical-cinza.svg",
+      "sha256": "612235926f265dcb3e47e07cbf1214d3f90ecfa4fd32367c492bd64f04cef262"
+    },
+    {
+      "arquivo": "_i.caminus/marca/manual-caminus.pdf",
+      "sha256": "7a992df228599c0bae6f944e7ce4614d9f72bbb5a5bb4c3dbebd058ae0c7dd2b"
+    },
+    {
+      "arquivo": "_i.caminus/marca/aplicativo/cor/caminus-aplicativo-cor.svg",
+      "sha256": "366e52791ede8bbe8fdf9ebfbf97967a9c9f802799d1b6ebc37f28a7d70550c6"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repositorio": "JeanCarloEM/NDFASimulator",
+  "commit": "ee5b577af6b80faaa08cb0eab752c96b08e2d147",
+  "fontes": [
+    {
+      "arquivo": "docs/principal/marca/simbolo-cor.svg",
+      "sha256": "2aee01a53a88088c28b53863e4e3d470c47b98ca84015d60e35bd2c9a10c44c5"
+    },
+    {
+      "arquivo": "docs/principal/marca/simbolo-escuro.svg",
+      "sha256": "c0de6033cc2245220522b7512f2ad2604f403b386d98d1b202eed401b18932a2"
+    },
+    {
+      "arquivo": "docs/principal/marca/simbolo-preto.svg",
+      "sha256": "119c88d857efb6d496b10fc7e35602b7d5f6a6c436d62aeb03835f44f096f463"
+    },
+    {
+      "arquivo": "docs/principal/marca/simbolo-branco.svg",
+      "sha256": "f851327ff20ca7286cd4e351e3d1ed62a90423b9a354ab6ff686a2b94e06fe7c"
+    },
+    {
+      "arquivo": "docs/principal/marca/simbolo-cinza.svg",
+      "sha256": "bff2fef24ff9436128934e0295b5499c7e6baddebbe8a6a5f1be4ea9fd9b9ca2"
+    },
+    {
+      "arquivo": "docs/principal/marca/assinatura-cor.svg",
+      "sha256": "af22c00ef693cf8136ef3f201e49ad881742ea28988be929ba44c0a67172d282"
+    },
+    {
+      "arquivo": "docs/principal/marca/assinatura-escuro.svg",
+      "sha256": "0153df25baa6e1411b4cfd7cfd6a3043f0e807a2e08593377eb62f25e45f5cd0"
+    },
+    {
+      "arquivo": "docs/principal/marca/assinatura-preto.svg",
+      "sha256": "cc036f6bfdf08158c0c018f0aa2ad3c2f8c15ebfe1a65bdb49e41de6af874aec"
+    },
+    {
+      "arquivo": "docs/principal/marca/assinatura-branco.svg",
+      "sha256": "ba25720b199e8243b10776ebe338497f2d7b7cc4e44244ed14c8a1e93fbf4b2c"
+    },
+    {
+      "arquivo": "docs/principal/marca/assinatura-cinza.svg",
+      "sha256": "0013cc8c737770e6a3d82296c78aca9ca48e1ca51e2e156ca208fe65b78ccfc4"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "repositorio": "Appmite/site",
+  "commit": "7b726dd7679856dbfd55cd2addd65c9590d076ad",
+  "fontes": [
+    {
+      "arquivo": "build/elitro/2.0.0/web/elitro-cor.svg",
+      "sha256": "a86b80aad39de949cdf3d860c75f0456d4a4df922815b3faf1c014af2f5cb8f2"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/elitro-reversa.svg",
+      "sha256": "e4f441bca5029223f184a906e0e4495c1359be8131d37d05219da7c11454ce2a"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/elitro-preta.svg",
+      "sha256": "e043c1cbada1cea2fe2f3b555214cd24c44132d733e4ae4102526b069a122eba"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/elitro-branca.svg",
+      "sha256": "8b49b76ed7dc10ac85932d412200388b5ae54e191295d7935e87e27ebe34876c"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/elitro-cinza.svg",
+      "sha256": "25e9810f448d6357af238ed06587c7c8f6082549ba1979c76b669ad5c3768a6d"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-cor.svg",
+      "sha256": "0b88c07acfbe0c23ed796bbd9b2ce2e3196bf84559a1a9ef3e48e867ede9578b"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-reversa.svg",
+      "sha256": "b48e096f6a0ea1e8d21cffd2d8bb321ead763cf96ff99861e8b9b74291bde815"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-preta.svg",
+      "sha256": "83800c0df1735c7beddfca9935e31771f5e6e3e0fc86725550b143296dc492bd"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-branca.svg",
+      "sha256": "526576269279e106bf03b9b79dc484f6d61da85355e7438bc23738b1ef61ba13"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-cinza.svg",
+      "sha256": "14fbc0b804fd5ffe4e5152283d924fe39b25469771676b41dc40d58cf12a5ccc"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-vertical-cor.svg",
+      "sha256": "3d50b74ac671f2bd81f1f684d92666b810e4352a8aff9d847965817434551537"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-vertical-reversa.svg",
+      "sha256": "51bcad57c9fdd62945bc1738af454a31e30d59730ade6d63f45ac1f65ab602a7"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-vertical-preta.svg",
+      "sha256": "15d0609d3b70f49d35d87f9274f92833a12b23f9fcde261d57ad8a6d1f751ed4"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-vertical-branca.svg",
+      "sha256": "7a1421a97589a22d364c4b86c394bca91468b05264ed44e041e635461ccfaa19"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/appmite-vertical-cinza.svg",
+      "sha256": "a5ddc49229ada1df4493b467b7e33383954fa12d6871b5e3b2c369097fe93025"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/favicon.svg",
+      "sha256": "42e533d7f3b2c8aa784534438e4cbe11ef1cd2bb8b0084d3ccf90a91d9427daa"
+    },
+    {
+      "arquivo": "build/elitro/2.0.0/web/app.svg",
+      "sha256": "790dc88244c745605e69b2a4a5aa29e519ad8fc3779c97e70c425217eab627fb"
+    },
+    {
+      "arquivo": "tools/marca.py",
+      "sha256": "b79b5d6c761c26e4ee3b365e5f1053f6a97534fb552a99e9d086d848b8e3e331"
+    },
+    {
+      "arquivo": "build/manual-elitro.pdf",
+      "sha256": "9a378fd9f63b4449508356c18fe688c9d0c19a04973a08434b77385c3836aebc"
+    }
+  ]
+}

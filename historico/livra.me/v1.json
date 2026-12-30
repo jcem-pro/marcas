@@ -1,0 +1,20 @@
+{
+  "repositorio": "livra-me/livra.me",
+  "commit": "28cfe25b269adf3aedaf646a05d7edabc9db665a",
+  "fontes": [
+    {
+      "arquivo": "src/web/public/recursos/logomarca.svg",
+      "sha256": "b5bf7763f42dca7a5ba31bed42f8abaa655b26c24262957c4479286db45de72b"
+    },
+    {
+      "arquivo": "src/web/public/recursos/logotipo.svg",
+      "sha256": "6865f8ad68198b8c2464923625e4d844b64e5f7a400b82b026b94ed71f2c50d1"
+    },
+    {
+      "arquivo": "legado/www/assets/img/logo_nome_abaixo.svg",
+      "sha256": "60f01b7dcdb6940aaa68e0e8870ad2b68d9e2ec1a021051195f381b07ccf7381",
+      "repositorio": "livra-me/core",
+      "commit": "9716648678a0030d94bec5dd96b14ccfc7512a44"
+    }
+  ]
+}

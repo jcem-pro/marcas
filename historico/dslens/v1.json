@@ -1,0 +1,70 @@
+{
+  "repositorio": "jcempro/DSLens",
+  "commit": "98f7589a47b627bae4ff5d589a4c5fa47dfacc24",
+  "fontes": [
+    {
+      "arquivo": "brand/simbolo/cor.svg",
+      "sha256": "08fc2e2fd4d300ca8cc3ea4383d3cd82c76894dde5236bc0d024d657a39c91f6"
+    },
+    {
+      "arquivo": "brand/simbolo/negativa.svg",
+      "sha256": "e3403e1c24e79a0d6cde916d677bd07071ff1891e7ba1f8948888d4d448b245f"
+    },
+    {
+      "arquivo": "brand/simbolo/preta.svg",
+      "sha256": "eedf9926b94abb4210ccdba6cbb041c4eddce14bf0671be13af7e32bcb1745bf"
+    },
+    {
+      "arquivo": "brand/simbolo/branca.svg",
+      "sha256": "29730493e59d8c43cc7f707031cd3137210c085ea2924bb4dba2a3fba952e1e2"
+    },
+    {
+      "arquivo": "brand/simbolo/cinza.svg",
+      "sha256": "473ad102a93dc19cf09f9125ac1d1cf25f2d599fc4fcb135f3383e7ffc487361"
+    },
+    {
+      "arquivo": "brand/horizontal/cor.svg",
+      "sha256": "fe305ce6abde0b0263155df1367a2ec6b8fc8ff5438ec6cfe4f3a1b2b7cfbb82"
+    },
+    {
+      "arquivo": "brand/horizontal/negativa.svg",
+      "sha256": "8caa4ac0b1a7193d3a50e001abd316d292f130003e675f5993b85d7e19c4a25e"
+    },
+    {
+      "arquivo": "brand/horizontal/preta.svg",
+      "sha256": "0dd003191b66e1180aeb79cdcadb7b20a1ee75ceb46376a89e73ff1d7844d911"
+    },
+    {
+      "arquivo": "brand/horizontal/branca.svg",
+      "sha256": "6aa06d227b2e36d88efdec4496adfd6cbb533896615813c7b5908802f7063944"
+    },
+    {
+      "arquivo": "brand/horizontal/cinza.svg",
+      "sha256": "e5c8e161bbd0e9faec096319dcd1c011a5de02e1b5e8007f09dfeb91dd5db341"
+    },
+    {
+      "arquivo": "brand/vertical/cor.svg",
+      "sha256": "eed736087394644c3d27b6af232238341ffb5913073e9205e167dcb7e71cb726"
+    },
+    {
+      "arquivo": "brand/vertical/negativa.svg",
+      "sha256": "2db43bf16d439b9a7309f853e0d2d7215bf1eb3520061c0d8284c4a899b14091"
+    },
+    {
+      "arquivo": "brand/vertical/preta.svg",
+      "sha256": "4c18d295501801f7f8cb5c23f1c1c40f7eeeaedb8e917f0c1a853712377a4d8b"
+    },
+    {
+      "arquivo": "brand/vertical/branca.svg",
+      "sha256": "8b0f82f88024fe63269d66cb4eab3c749dad80d1c0590664bbfff66cd43c13c8"
+    },
+    {
+      "arquivo": "brand/vertical/cinza.svg",
+      "sha256": "5876f670a0e37872d02ec5f8f8d04882e14637ebefdcedadb64caac6260fd7b8"
+    },
+    {
+      "arquivo": "brand/icons/favicon.svg",
+      "sha256": "91167d97cf4be7780f47a727150117025859a981523105794542902add459a2c"
+    }
+  ]
+}

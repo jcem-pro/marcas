@@ -1,0 +1,74 @@
+{
+  "repositorio": "jcempro/indices",
+  "commit": "6ff245c827fe0005b00dd39bca342b6a75a717a1",
+  "fontes": [
+    {
+      "arquivo": "site/marca/simbolo-positiva.svg",
+      "sha256": "c8b337997476235aebc8e701e68701ec6423c4aa2d54377d713f0b4d9a1c0c06"
+    },
+    {
+      "arquivo": "site/marca/simbolo-negativa.svg",
+      "sha256": "5203230cc5cb8ea38f058017c8b35f7e5093f88f8b98b4acdcf4c845f3f7db20"
+    },
+    {
+      "arquivo": "site/marca/simbolo-preta.svg",
+      "sha256": "a33580455ffa5c535bf8a9777056e7f52d3b0e214801a4f6fe4dca747f547bc3"
+    },
+    {
+      "arquivo": "site/marca/simbolo-branca.svg",
+      "sha256": "061820a97f80c4ffc251f5be6240b5222a85a16eb11c3dc4311717ac7f1bf000"
+    },
+    {
+      "arquivo": "site/marca/simbolo-cinza.svg",
+      "sha256": "9aac1ee6e04f613d6814e5dceec573c7a9c63980b3ddcec6136b4f66ed2113e2"
+    },
+    {
+      "arquivo": "site/marca/horizontal-positiva.svg",
+      "sha256": "fc37f1cb6b51d5658f8773888f992bcd6a005f532fd8ad4c92f9d6a4ad28a5db"
+    },
+    {
+      "arquivo": "site/marca/horizontal-negativa.svg",
+      "sha256": "36005ae56ff895fcbb82b825e0681fd72126058e387a45bf7c8afa7c87ba24cf"
+    },
+    {
+      "arquivo": "site/marca/horizontal-preta.svg",
+      "sha256": "723b83ae13d5e6d09c21552251fe97d454aca4b8a76ff0b2db1150a748e4ee37"
+    },
+    {
+      "arquivo": "site/marca/horizontal-branca.svg",
+      "sha256": "9a4567dbea8ce8c56d324e6a97411e7d91e424deb22d9ce40895b03e0f23ace8"
+    },
+    {
+      "arquivo": "site/marca/horizontal-cinza.svg",
+      "sha256": "64cf57f12045ffbd74c97cdc8631276b7423ded8a536f72a796ea8773318d4ae"
+    },
+    {
+      "arquivo": "site/marca/vertical-positiva.svg",
+      "sha256": "d653bb3aaa71ade12b4cfa3d1e6a13036ba047c85b9802d48feb8d330eeedd59"
+    },
+    {
+      "arquivo": "site/marca/vertical-negativa.svg",
+      "sha256": "77b1d7d5646ba5343fa58ddeee7e2169da3f99d893a993242910bc2cb4c63dd4"
+    },
+    {
+      "arquivo": "site/marca/vertical-preta.svg",
+      "sha256": "5009224e6856319651683134123fc49d5b6e91d72fc53878c41620c91f16ee81"
+    },
+    {
+      "arquivo": "site/marca/vertical-branca.svg",
+      "sha256": "f0509305c0e6e1e34560f9d9067a1382388962e8348badb7f62526ffbaa8b0c3"
+    },
+    {
+      "arquivo": "site/marca/vertical-cinza.svg",
+      "sha256": "5316e720f20460dae50e3da9a6669b12c4561977d0ff81391e5b4bcd9c8a493a"
+    },
+    {
+      "arquivo": "site/marca/icone.svg",
+      "sha256": "71620251f668f584ab6680183f5d25dabda4eb0399275744195b76a0de28e433"
+    },
+    {
+      "arquivo": "site/marca/icone-16.png",
+      "sha256": "4f57ece37be35896b77859a3151e88b1fc8ddf6f5696addacaa4a33d06d3ad68"
+    }
+  ]
+}

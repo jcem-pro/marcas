@@ -16,13 +16,31 @@ O [manual](oficial/jeancarloem/v1/manual.pdf) detalha a inclinação de 45°, o 
 - [Estudo 01](historico/jcem/01) com A Paralelas, B Encaixe e C Bloco. [Estudo 02](historico/jcem/02) com B1, B2, B3, C1, C2 e C3. Os ZIPs históricos preservam as entregas de cada rodada.
 - [Kit de produção](oficial/jeancarloem/v1) com [animações](oficial/jeancarloem/v1/animacao), [ícones](oficial/jeancarloem/v1/web) e [relevo](oficial/jeancarloem/v1/3d).
 
+## Marcas de produtos
+
+| Identidade | Manual | Fontes por edição |
+| --- | --- | --- |
+| Livra.me | [v1](https://marcas.jcem.pro/livra.me/v1/) | [Voo](historico/livra.me/v1.json) |
+| Lucro de Bordo | [v1](https://marcas.jcem.pro/lucrodebordo/v1/) | [Dobra](historico/lucrodebordo/v1.json) |
+| NDFASimulator | [v1](https://marcas.jcem.pro/ndfasimulator/v1/) | [Dois caminhos](historico/ndfasimulator/v1.json) |
+| SiteMath | [v1](https://marcas.jcem.pro/sitemath/v1/) | [Igualdade](historico/sitemath/v1.json) |
+| DSLens | [v1](https://marcas.jcem.pro/dslens/v1/) | [Lente](historico/dslens/v1.json) |
+| FormulaKit | [v1](https://marcas.jcem.pro/formulakit/v1/) | [Função](historico/formulakit/v1.json) |
+| Caminus | [v1](https://marcas.jcem.pro/caminus/v1/) | [Caminho](historico/caminus/v1.json) |
+| Índices | [v1](https://marcas.jcem.pro/indices/v1/) | [Acento](historico/indices/v1.json) |
+| Appmite | [v1](https://marcas.jcem.pro/appmite/v1/) e [v2](https://marcas.jcem.pro/appmite/v2/) | [Nexo](historico/appmite/v1.json) e [Élitro](historico/appmite/v2.json) |
+
+Cada registro de origem indica a revisão do projeto e os hashes dos arquivos consultados, incluindo saídas de geração local. O manifesto da edição identifica os arquivos distribuídos pela central. As aplicações que faltavam nos projetos foram derivadas para o catálogo. Os nomes descritivos de desenho, os limites sugeridos e as cores auxiliares complementam os manuais onde não havia especificação. A referência do FormulaKit é o cabeçalho HTML e CSS do construtor. O Appmite conserva a sequência de versões do produto.
+
+Os vetores em curvas são os mestres. Para regenerar PNG, WebP, ícones, CSS de cores, relevos e PDFs complementares, use as dependências de exportação e execute `python site/produtos.py marca/vN`. Preserve os PDFs originais de SiteMath, Caminus e Appmite e o PNG de 16 px de Índices. As assinaturas funcionam sem instalar fontes. Distribua somente fontes licenciadas para redistribuição e inclua a licença em cada kit que trouxer arquivos de fonte.
+
 ## Norma de publicação
 
 1. Toda marca tem identificador estável, nome, versão, conceito, decisão de aprovação, cores, regras de aplicação, manual HTML e PDF, arquivo ZIP e histórico rastreável. Uma proposta só substitui a oficial por decisão explícita. Preserve a versão, o manual e a decisão anteriores no Git antes da mudança.
 2. Cada símbolo, logomarca horizontal e vertical e avatar oficial deve existir em **SVG, PNG e WebP**, nas versões colorida, inversa, preta, branca e cinza. Os vetores usam curvas e os dois rasters têm a mesma dimensão e transparência. Cada PNG de ícone, pôster, quadro ou prévia 3D também exige WebP. Toda imagem SVG do catálogo deve possuir derivação WebP. Ícones compartilham o vetor mestre por família. Avatares de 1024 px têm fundo sólido e margem para corte circular. Inclua favicon ICO, recursos web, fontes com licença e GLB.
 3. Para JeanCarloEM são obrigatórios WebP animado e GIF do símbolo e da assinatura. A sequência é repouso, J, C, E, M. Forneça controle de movimento, imagem de repouso e alternativa GIF para compatibilidade. Respeite a preferência por redução de movimento.
 4. Estudos mantêm seus originais, explicação e prévias, sem exigir kit completo. Não altere os originais para acrescentar formatos. Distribua propostas separadamente do material de produção.
-5. Adicione novas marcas a [site/catalogo.json](site/catalogo.json), com seus ativos públicos em `oficial/<id>/vN/` e fontes históricas em `historico/<acervo>/`. Apenas conteúdo público deve entrar nessas pastas. Registre as fontes do conjunto original em `00/SHA256SUMS`. Os caminhos dos estudos são relativos ao acervo, sem extensão. Confira tema, links, downloads, arquivos e histórico antes do push.
+5. Adicione novas marcas a [site/catalogo.json](site/catalogo.json), com seus ativos públicos em `oficial/<id>/vN/` e fontes históricas em `historico/<acervo>/`. Apenas conteúdo público deve entrar nessas pastas. Registre a origem dos produtos em `vN.json` e os originais históricos de JeanCarloEM em `00/SHA256SUMS`. Os caminhos dos estudos são relativos ao acervo, sem extensão. Confira tema, links, downloads, arquivos e histórico antes do push.
 
 ## URLs e versões
 

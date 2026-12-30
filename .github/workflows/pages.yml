@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      executor:
+        description: Executor do GitHub para montagem e publicação
+        type: choice
+        default: ubuntu-slim
+        options: [ubuntu-slim, ubuntu-latest, ubuntu-24.04-arm]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   site:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.executor || 'ubuntu-slim' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,7 +27,7 @@ jobs:
           path: _site
   publicar:
     needs: site
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.executor || 'ubuntu-slim' }}
     permissions:
       pages: write
       id-token: write

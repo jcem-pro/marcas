@@ -1,0 +1,34 @@
+{
+  "repositorio": "LucroDeBordo/lucrodebordo",
+  "commit": "a8e7498a1cd27c59482e91a034b4db659247e30b",
+  "fontes": [
+    {
+      "arquivo": "docs/marca/oficial/simbolo-claro.svg",
+      "sha256": "c76c81aa2acc1addedaa224d16605d8630fe487cdbed0a1c00f180b60ba323d9"
+    },
+    {
+      "arquivo": "docs/marca/oficial/simbolo-escuro.svg",
+      "sha256": "7e9b55bd7f9d42f5e7e025b2b6fe9555f54c8a633bd7debbf38373bf79b20db4"
+    },
+    {
+      "arquivo": "docs/marca/oficial/simbolo-mono.svg",
+      "sha256": "20e5e42313a8db3cbfeaea9aa47ba191f6900a6f2ea4c42e670d30436e37226e"
+    },
+    {
+      "arquivo": "docs/marca/oficial/assinatura-claro.svg",
+      "sha256": "791c58052fb03afd8516dee2e5516ee6257f2072058a26bd999e3431bd768157"
+    },
+    {
+      "arquivo": "docs/marca/oficial/assinatura-escuro.svg",
+      "sha256": "85acebcc1101b63df1de759d5e7367db794fd13630bbce6fa2315dc6e8bc0dda"
+    },
+    {
+      "arquivo": "docs/marca/oficial/assinatura-mono.svg",
+      "sha256": "e6815f8b89c04dc3fba3098aa4b842a6108be4d503838a17658c681e06aa7f48"
+    },
+    {
+      "arquivo": "src/public/icone.svg",
+      "sha256": "970fbdfc90ad5a60195906d8b1dfcc4083c7a424530d7bc9f38694f4c8b45335"
+    }
+  ]
+}

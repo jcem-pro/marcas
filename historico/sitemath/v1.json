@@ -1,0 +1,74 @@
+{
+  "repositorio": "jcempro/sitemath",
+  "commit": "c8594e881715a2ebcced316d90ffa6cf35cd9c47",
+  "fontes": [
+    {
+      "arquivo": "brand/symbol-light.svg",
+      "sha256": "41863bb3d0cc1ab90f2c79b2eb6a574e9707696fa6c7279c0e5985a3dfc04a80"
+    },
+    {
+      "arquivo": "brand/symbol-dark.svg",
+      "sha256": "b1a40ed86548b7680a34ed01613226d9dfa2d9bb31637943df21d8263d49c36d"
+    },
+    {
+      "arquivo": "brand/symbol-black.svg",
+      "sha256": "15ecbcd51e00df01a52f3a45c7329c77bda1d1550a9dcdc2218c3dbb75e1869f"
+    },
+    {
+      "arquivo": "brand/symbol-white.svg",
+      "sha256": "29f91801ee1a5770520e0007608ec7392f83a52eec825326f76b31c67f0f7a6d"
+    },
+    {
+      "arquivo": "brand/symbol-gray.svg",
+      "sha256": "8a8e49073b45065fc05e4e6eef986599c7974c2f27b7dbd14872f28edfc80a42"
+    },
+    {
+      "arquivo": "brand/horizontal-light.svg",
+      "sha256": "6b6cef0648e1bedc7fc9956575e440bb61919737b39c456c79a8d6eed7cb7238"
+    },
+    {
+      "arquivo": "brand/horizontal-dark.svg",
+      "sha256": "98b320c1ccb3a708f28856302eccdc71833eeb8520af1a805ada33c1800ba813"
+    },
+    {
+      "arquivo": "brand/horizontal-black.svg",
+      "sha256": "bb79181aa59e03262d9dcfefae0d07066b0c7e33f1abe4d14ccbdf38cd550e5f"
+    },
+    {
+      "arquivo": "brand/horizontal-white.svg",
+      "sha256": "8f42eb5dc2914ad2d268103fd7cbb63d71168eaa150815973019dd02e3c4f787"
+    },
+    {
+      "arquivo": "brand/horizontal-gray.svg",
+      "sha256": "1335209b84b77246753b892a7ca5fb453e26d7540726ad9b15c31bb9510a3b0a"
+    },
+    {
+      "arquivo": "brand/vertical-light.svg",
+      "sha256": "dae95fc8a89f8b365d359d1d7f5f142ce7d241f9c8f0acd27e19915f9a0aa7cc"
+    },
+    {
+      "arquivo": "brand/vertical-dark.svg",
+      "sha256": "382f856555d33df0b12e7281e6c07450e56aa0139781bac0c511beed87b27294"
+    },
+    {
+      "arquivo": "brand/vertical-black.svg",
+      "sha256": "4096338981a8cd04797024efc25fe78698c61ec8f9192f5771dae0a10ba28eea"
+    },
+    {
+      "arquivo": "brand/vertical-white.svg",
+      "sha256": "0b7f1e59bedca39de7ac8e6c2e05294e062277f39df4391de51b58196808e2fc"
+    },
+    {
+      "arquivo": "brand/vertical-gray.svg",
+      "sha256": "7099cf592b64a78ebbaac6c76856e24c7be8f04cd1176b419abe0061486506bc"
+    },
+    {
+      "arquivo": "brand/favicon.svg",
+      "sha256": "9c4e2068af4200e0196a93fe5245d982532d072e7342188534eae25d4c8e2ea3"
+    },
+    {
+      "arquivo": "brand/manual.pdf",
+      "sha256": "585c3fd47f8b95a7b1921b4f86d29d88b594910fbab3c7ee07070b5dc600087c"
+    }
+  ]
+}

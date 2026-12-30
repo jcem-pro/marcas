@@ -37,7 +37,7 @@ if (atual && atual.origem !== origem) throw Error('O manifesto existente tem out
 if (!adotar && !atual) throw Error('Use --adotar para criar o manifesto');
 const commit = adotar ? texto(fonte,'rev-parse','HEAD') : atual.commit;
 const slug = marca || atual?.marca || 'jeancarloem';
-if (!/^[0-9a-f]{40}$/.test(commit) || !/^[a-z0-9-]+$/.test(slug)) throw Error('Referência inválida');
+if (!/^[0-9a-f]{40}$/.test(commit) || !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/.test(slug)) throw Error('Referência inválida');
 // A revisão Git fixa a lista de versões. latest nunca é uma segunda fonte.
 const catalogo = JSON.parse(git(fonte,'show',commit+':site/catalogo.json'));
 const dados = catalogo.marcas[slug];

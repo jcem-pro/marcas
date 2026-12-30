@@ -89,6 +89,239 @@
           "aprovada": "C"
         }
       }
+    },
+    "livra.me": {
+      "nome": "Livra.me",
+      "tipo": "Planejamento financeiro",
+      "historico": "livra.me",
+      "versoes": {
+        "v1": {
+          "titulo": "Voo",
+          "conceito": "Uma pequena figura em voo se desprende de um círculo aberto. A linha ondulada atravessa o círculo e prolonga o movimento em direção ao nome.",
+          "paleta": {
+            "Areia": "#ACA098",
+            "Marfim": "#F3EFEA",
+            "Grafite": "#35312E",
+            "Branco": "#FFFFFF"
+          },
+          "fonte": "Letras em curvas",
+          "tipografia": "Preserve o ponto entre Livra e me e o desenho original das letras.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Prefira a assinatura a partir de 128 px de largura. Em abas pequenas, use o ícone de alto contraste.",
+          "uso": "O tom areia vem do arquivo original. Em dimensões reduzidas, prefira o desenho preto ou branco sobre fundo contrastante.",
+          "origem": "Símbolo e assinatura horizontal do site Livra.me. A vertical vem do acervo legado do projeto core. A central derivou as versões para fundo escuro e uma tinta."
+        }
+      }
+    },
+    "lucrodebordo": {
+      "nome": "Lucro de Bordo",
+      "tipo": "Mobilidade",
+      "historico": "lucrodebordo",
+      "versoes": {
+        "v1": {
+          "titulo": "Dobra",
+          "conceito": "A fita dobra uma marca de confirmação até formar uma seta ascendente. Ela representa a decisão de aceitar uma corrida à luz dos custos e da meta do motorista.",
+          "paleta": {
+            "Petróleo": "#073C39",
+            "Verde": "#037C6A",
+            "Menta": "#56C8AA",
+            "Menta clara": "#9EEBCD",
+            "Noite": "#0F2224"
+          },
+          "fonte": "Segoe UI",
+          "tipografia": "A assinatura preserva o peso 700 e o espaçamento compacto do original. O nome foi convertido em curvas.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Use o nome a partir de 160 px de largura. Abaixo disso, prefira o símbolo.",
+          "uso": "Sobre fundo claro, mantenha as duas faces em verde-petróleo. Sobre fundo escuro, use os tons de menta. A seta indica direção e não garante retorno.",
+          "origem": "Dobra em verde e menta, conforme a seleção registrada no manual de Lucro de Bordo. A central compôs a vertical a partir da assinatura horizontal."
+        }
+      }
+    },
+    "ndfasimulator": {
+      "nome": "NDFASimulator",
+      "tipo": "Autômatos finitos",
+      "historico": "ndfasimulator",
+      "versoes": {
+        "v1": {
+          "titulo": "Dois caminhos",
+          "conceito": "Uma transição se bifurca e alcança dois estados. O anel com um ponto central identifica o estado de aceitação.",
+          "paleta": {
+            "Marinho": "#112842",
+            "Jade": "#00796B",
+            "Gelo": "#EDF7FF",
+            "Menta": "#57E6C1",
+            "Noite": "#091828"
+          },
+          "fonte": "Manrope",
+          "tipografia": "NDFA usa Bold 700 e Simulator usa Medium 500. Mantenha as duas partes unidas.",
+          "margem": "Na malha de 100 unidades, deixe 20 unidades livres em cada lado.",
+          "reducao": "Use o símbolo completo a partir de 24 px e a horizontal a partir de 180 px. O favicon de 16 px abre o anel retirando o ponto.",
+          "uso": "Mantenha o espaço interno do anel. Em fundo escuro, combine gelo e menta. Preserve a continuidade da curva.",
+          "origem": "Identidade da interface principal, documentada no manual do simulador. A versão vertical reorganiza o símbolo e as curvas da assinatura original."
+        }
+      }
+    },
+    "sitemath": {
+      "nome": "SiteMath",
+      "tipo": "Cálculos na web",
+      "historico": "sitemath",
+      "versoes": {
+        "v1": {
+          "titulo": "Igualdade",
+          "conceito": "Duas peças giradas em 180° formam um S. As barras paralelas ao centro sugerem o sinal de igualdade entre os campos preenchidos e o resultado.",
+          "paleta": {
+            "Meia-noite": "#08111F",
+            "Petróleo": "#006B59",
+            "Menta": "#62DFBF",
+            "Gelo": "#EDF4FF"
+          },
+          "fonte": "Inter ExtraBold",
+          "tipografia": "O nome usa peso 800 e espaçamento de −0,045 em. Preserve as maiúsculas S e M.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Reserve pelo menos 128 px de largura para cada assinatura. Use o favicon com aberturas ampliadas em 16 e 32 px.",
+          "uso": "Use petróleo e meia-noite em fundo claro. Sobre escuro, escolha menta e gelo. Preserve os cortes a 45° e o intervalo entre as barras.",
+          "origem": "As três composições, as cinco variações cromáticas, o favicon e o PDF vêm do diretório de marca de SiteMath.",
+          "pdf_original": true
+        }
+      }
+    },
+    "dslens": {
+      "nome": "DSLens",
+      "tipo": "Ferramentas de desenvolvimento",
+      "historico": "dslens",
+      "versoes": {
+        "v1": {
+          "titulo": "Lente",
+          "conceito": "O traço horizontal conduz o olhar até o ponto selecionado. O vazio em torno dele desenha a lente dentro do D.",
+          "paleta": {
+            "Azul profundo": "#101820",
+            "Petróleo": "#087F70",
+            "Menta": "#7FE5CD",
+            "Branco": "#FFFFFF"
+          },
+          "fonte": "Inter Bold",
+          "tipografia": "A assinatura usa peso 700. Mantenha DSL em maiúsculas e ens em minúsculas.",
+          "margem": "Reserve ao redor da arte pelo menos um diâmetro do ponto central.",
+          "reducao": "Larguras mínimas de 16 px para o ícone, 120 px para a horizontal e 96 px para a vertical.",
+          "uso": "Mantenha livres a entrada horizontal e o espaço em torno do núcleo. Em fundo escuro, use a versão branca com ponto menta.",
+          "origem": "Proposta 01 aprovada no manual de DSLens. Os vetores preservam as proporções da malha de 100 unidades."
+        }
+      }
+    },
+    "formulakit": {
+      "nome": "FormulaKit",
+      "tipo": "Fórmulas e expressões",
+      "historico": "formulakit",
+      "versoes": {
+        "v1": {
+          "titulo": "Função",
+          "conceito": "O sinal ƒ e o x menor compartilham a linha de base em um quadrado de cantos arredondados. A composição reproduz o identificador do construtor de fórmulas.",
+          "paleta": {
+            "Base": "#171332",
+            "Menta": "#ABF4CE",
+            "Violeta": "#6039CE",
+            "Papel": "#FBFAFD",
+            "Branco": "#FFFFFF"
+          },
+          "fonte": "Georgia e Segoe UI",
+          "tipografia": "O ƒ e o x usam Georgia Bold Italic em tamanhos diferentes. O nome usa Segoe UI Bold com espaçamento de −0,05 em.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Use o ícone em abas e botões. Prefira pelo menos 144 px de largura ao exibir o nome.",
+          "uso": "No cabeçalho escuro, use o nome branco e a peça menta. Em uma tinta, preserve o recorte dos caracteres.",
+          "origem": "O cabeçalho do construtor define o desenho em HTML e CSS. A central converteu os caracteres em curvas e derivou as aplicações para impressão, fundos claros e formatos verticais."
+        }
+      }
+    },
+    "caminus": {
+      "nome": "Caminus",
+      "tipo": "Gestão de links",
+      "historico": "caminus",
+      "versoes": {
+        "v1": {
+          "titulo": "Caminho",
+          "conceito": "Uma curva desenha o C e termina em uma seta que aponta para o destino do link. A abertura no alto separa a inicial da ponta da seta.",
+          "paleta": {
+            "Verde": "#193B34",
+            "Dourado": "#F6CE84",
+            "Marfim": "#F8F5EA",
+            "Grafite": "#292929"
+          },
+          "fonte": "Manrope ExtraBold",
+          "tipografia": "O nome usa peso 800 com ajustes próprios de espaço e proporção. Use as curvas fornecidas.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Prefira o ícone em áreas pequenas, a horizontal em cabeçalhos e a vertical para composições centralizadas.",
+          "uso": "Sobre fundo escuro, use disco dourado, seta verde e nome marfim. Preserve o círculo, a direção da seta e a abertura.",
+          "origem": "Primeira edição do manual Caminus. As assinaturas, o disco e a peça para aplicativo foram importados dos vetores do projeto.",
+          "pdf_original": true
+        }
+      }
+    },
+    "indices": {
+      "nome": "Índices",
+      "tipo": "Indicadores econômicos",
+      "historico": "indices",
+      "versoes": {
+        "v1": {
+          "titulo": "Acento",
+          "conceito": "Três barras com a mesma base comparam períodos. O acento sobre a barra central transforma o gráfico da API na inicial de Índices.",
+          "paleta": {
+            "Petróleo": "#152F36",
+            "Verde": "#006647",
+            "Menta": "#7BE3BC",
+            "Marfim": "#EFF5F4",
+            "Noite": "#0B1419"
+          },
+          "fonte": "Manrope Bold",
+          "tipografia": "O nome está em curvas de peso 700. Em texto corrido, preserve o acento de Índices.",
+          "margem": "Reserve pelo menos a largura de uma barra em todas as direções.",
+          "reducao": "A horizontal pede 120 px e a vertical, 96 px de largura. Use o ícone ajustado à grade em 16 px.",
+          "uso": "Combine petróleo e verde em fundo claro, marfim e menta em fundo escuro. Preserve os cortes paralelos, o acento e os espaços entre as barras.",
+          "origem": "Assinaturas do manual da API Índices. O favicon de 16 px utiliza o desenho ajustado do projeto."
+        }
+      }
+    },
+    "appmite": {
+      "nome": "Appmite",
+      "tipo": "Interfaces web",
+      "historico": "appmite",
+      "versoes": {
+        "v1": {
+          "titulo": "Nexo",
+          "conceito": "Dois cantos opostos delimitam uma interface. Uma terceira peça atravessa o centro e liga as duas extremidades.",
+          "paleta": {
+            "Tinta": "#10152B",
+            "Violeta": "#4934EC",
+            "Verde": "#008779",
+            "Lavanda": "#C0BAFF",
+            "Menta": "#56EDD0"
+          },
+          "fonte": "Desenho próprio",
+          "tipografia": "Use as curvas de Appmite. A assinatura AppmiteUI é reservada ao ecossistema.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Use o ícone a partir de 16 px, a horizontal a partir de 128 px e a vertical a partir de 96 px.",
+          "uso": "Para fundo claro, use violeta e verde. Para fundo escuro, selecione lavanda e menta com o nome branco.",
+          "origem": "Arquivos de Nexo 1.0.0 e manual original gerados pelo projeto do site Appmite. Edição anterior, preservada para reproduzir aplicações existentes.",
+          "pdf_original": true
+        },
+        "v2": {
+          "titulo": "Élitro",
+          "conceito": "As asas espelhadas formam o corpo de um besouro. O espaço entre elas revela o tronco e os ramos de uma árvore.",
+          "paleta": {
+            "Tinta": "#10152B",
+            "Violeta": "#4934EC",
+            "Verde": "#008779",
+            "Lavanda": "#C0BAFF",
+            "Menta": "#56EDD0"
+          },
+          "fonte": "Desenho próprio",
+          "tipografia": "Use as curvas de Appmite. A assinatura AppmiteUI é reservada ao ecossistema.",
+          "margem": "Reserve em cada lado um quarto da largura do símbolo.",
+          "reducao": "Use o ícone a partir de 16 px, a horizontal a partir de 128 px e a vertical a partir de 96 px.",
+          "uso": "Para fundo claro, use violeta e verde. Para fundo escuro, selecione lavanda e menta com o nome branco.",
+          "origem": "Arquivos de Élitro 2.0.0 e manual original gerados pelo projeto do site Appmite. Edição atual, que sucede Nexo.",
+          "pdf_original": true
+        }
+      }
     }
   }
 }

@@ -89,8 +89,11 @@ def verify(key,b,version):
                 for ext in ('svg','png','webp'):
                     path=f'{ext}/{kind}-{tone}.{ext}'
                     require(f'href="{kind}-{tone}.{ext}"' in page_content and name+'/'+path in z.namelist(),path)
-        for needed in ('manual.pdf',f'3d/{key}.glb','web/favicon.ico','web/OFL.txt',f'web/{key}.css'):
+        stem = key.replace('.','-')
+        for needed in ('manual.pdf',f'3d/{stem}.glb','web/favicon.ico',f'web/{stem}.css'):
             require(name+'/'+needed in z.namelist(),needed)
+        if any(p.suffix=='.woff2' for p in originals):
+            require(name+'/web/OFL.txt' in z.namelist(),name)
         if b.get('letras'):
             for kind in ('horizontal','simbolo'):
                 for ext,magic in [('webp',b'ANIM'),('gif',b'GIF89a')]:
@@ -113,6 +116,14 @@ for key,brand in brands.items():
             require(file.samefile(latest/file.relative_to(fixed)),file)
     b = edition(brand)
     history=out/key/'historico'
+    if 'estudos' not in b:
+        for v in ids:
+            source = json.loads((history/(v+'.json')).read_text(encoding='utf8'))
+            require(len(source['commit'])==40 and source['fontes'],key)
+            for entry in source['fontes']:
+                require(len(bytes.fromhex(entry['sha256']))==32,entry)
+        print(key,'latest =',ids[0],len(ids),'edições conferidas')
+        continue
     for file in history.rglob('*'):
         if file.suffix in ('.svg','.png','.gif'):
             require(file.with_suffix('.webp').is_file(),file)

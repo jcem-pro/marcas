@@ -1,0 +1,82 @@
+{
+  "repositorio": "Appmite/site",
+  "commit": "7b726dd7679856dbfd55cd2addd65c9590d076ad",
+  "fontes": [
+    {
+      "arquivo": "build/nexo/1.0.0/web/nexo-cor.svg",
+      "sha256": "fda161ed57224fceb0510898f6b1c027abae8769646c72201d298ab0bb684731"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/nexo-reversa.svg",
+      "sha256": "15e43fd65786ee6b72c60b6f8ef5ca38e4b3f9d46809183d2a768a8a6405d289"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/nexo-preta.svg",
+      "sha256": "db845ef39ff676bb049e0606baccfa1d35729ee21923edba6e3b1887806ae734"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/nexo-branca.svg",
+      "sha256": "4ba3db7e6701a387fefaa5ae3fb3d10903a945c40b903366df3b2301ea16a725"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/nexo-cinza.svg",
+      "sha256": "1b00c1e015236261e273b0f8ab5b57772a5cc5a3e4b6fe0413693a311337fc1e"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-cor.svg",
+      "sha256": "19c8f5b0fde4e5bef7eb394079d3a820519b7eeb02c33f953a93b0731e0c6731"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-reversa.svg",
+      "sha256": "bf9452d23c3147a935f3217a90741fb25104a13a0c9e530fac0296bd75576e1b"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-preta.svg",
+      "sha256": "92bdc5d31a14ff8637d1207dbee0a83cd068c80fe7118152bef64a2cfd75579f"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-branca.svg",
+      "sha256": "7fc22e94291dc51cc89b57a2ca8c4b7af7779c7bbd1d0cc2bde8bc40d2a79a87"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-cinza.svg",
+      "sha256": "ed66befbd6f586aba3eb85681015fd447f0c26c5fb7fa5ed6cf8c3d75a209384"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-vertical-cor.svg",
+      "sha256": "dadc479ff40a4609a9e533effa3d8257af229b167a414744edcced5a08606b4e"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-vertical-reversa.svg",
+      "sha256": "58c0411e113cc9bf8b3bb9d68bb14420d390b29d6139828933c80c91e8cc0936"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-vertical-preta.svg",
+      "sha256": "95533af967bf7e63e56282fb5ef64f3377c2ae670c60ba1bd748eac2c3c21c0a"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-vertical-branca.svg",
+      "sha256": "494d6ec4b6b446038baf05c2fb06b8a7c1df8927d47c92d40c529d484b50d7bd"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/appmite-vertical-cinza.svg",
+      "sha256": "3c07991e3a79eee9ffea6ba92153964753596ec8cdc99b60e756e40643b0fcfe"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/favicon.svg",
+      "sha256": "8a1ad41ed9848a8f90c6545536db2d71847236e80b88259fe9f58586df338bd6"
+    },
+    {
+      "arquivo": "build/nexo/1.0.0/web/app.svg",
+      "sha256": "4975c1ff0c89f266bfe091db48a6bdfb4414ec4c3dd3637bf531a457ec2d7a1b"
+    },
+    {
+      "arquivo": "tools/marca.py",
+      "sha256": "b79b5d6c761c26e4ee3b365e5f1053f6a97534fb552a99e9d086d848b8e3e331"
+    },
+    {
+      "arquivo": "build/manual-nexo.pdf",
+      "sha256": "3f81555163b668a721e617c9c7a13f7549c049b51ac80ec956c639e0bdd82a10"
+    }
+  ]
+}

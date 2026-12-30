@@ -1,0 +1,14 @@
+{
+  "repositorio": "jcempro/FormulaKit",
+  "commit": "0baa831ae05011d7d0d10e71cd767378f913543b",
+  "fontes": [
+    {
+      "arquivo": "constructor/site/index.html",
+      "sha256": "dad7c6027337028f209666c2f863c5783bbac829805a9aa7154820b39ce414a4"
+    },
+    {
+      "arquivo": "constructor/site/site.css",
+      "sha256": "18303938d7a6766a7c837bb93e313960c114b5da136383a2a9bd584ab0d9b638"
+    }
+  ]
+}

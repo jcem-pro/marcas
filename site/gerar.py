@@ -114,6 +114,23 @@ def history(key, b):
     folder = out/key/'historico'
     folder.mkdir()
     heritage = root/'historico'/b['historico']
+    if 'estudos' not in b:
+        body = f"""<section class="opening"><a href="../latest/">← Manual de {b['nome']}</a>
+        <h1>{b['nome']}<span>.</span></h1><p>Histórico da identidade visual</p></section>"""
+        for i, v in enumerate(versions(b)):
+            data = edition(b,v)
+            source = heritage/(v+'.json')
+            origin = json.loads(source.read_text(encoding='utf8'))
+            copy(source,folder/source.name)
+            status = 'Anterior' if i else 'Em uso'
+            body += f"""<section class="split"><div><small>{status} · {v}</small>
+            <h2>{data['titulo']}</h2><p>{data['conceito']}</p><p>{data['origem']}</p>
+            <p>Projeto {origin['repositorio']} · revisão <code>{origin['commit'][:10]}</code></p>
+            <div class="links"><a class="primary" href="../{v}/">Manual {v} →</a>
+            <a href="../{v}/kit.zip">Kit ZIP ↓</a><a href="{v}.json">Fontes e hashes</a></div></div>
+            <div class="sample"><img src="../{v}/horizontal-cor.svg" alt="{b['nome']} · {v}"></div></section>"""
+        page(key+'/historico','Histórico de '+b['nome'],b['origem'],body,key)
+        return
     for path in sorted(heritage.rglob('*')):
         if path.is_file() and path.suffix in ('.svg','.png','.webp','.gif','.html'):
             copy(path,folder/path.relative_to(heritage))
@@ -156,6 +173,7 @@ def figure(kind,label,tone):
 
 def guide(key, b):
     name = b['nome']
+    filename_base = key.replace('.','-')
     version = 'v'+b['versao']
     folder = out/key/version
     official = root/'oficial'/key/version
@@ -179,6 +197,7 @@ def guide(key, b):
     kit = 'kit.zip'
     bundle(folder/kit,files)
     record('kit.zip')
+    license_link = '<a href="ofl.txt">Licença da fonte</a>' if (folder/'ofl.txt').exists() else ''
     index = dict(marca=key, versao=version, arquivos=items)
     (folder/'manifesto.json').write_text(json.dumps(index,indent=2)+'\n',encoding='utf8')
     choices = ''.join(f'<a href="../{v}/">{v}</a>' for v in versions(b))
@@ -211,9 +230,9 @@ def guide(key, b):
     <div class="avatars">{avatars}</div></section>
     <section id="web" class="split"><div><h2>Ícones e relevo</h2><div class="links">
     <a href="favicon.ico">ICO</a><a href="favicon.svg">Favicon SVG</a><a href="app.svg">App SVG</a>
-    <a download href="{key}.css">CSS</a><a href="ofl.txt">Licença da fonte</a></div>
+    <a download href="{filename_base}.css">CSS</a>{license_link}</div>
     <ul class="icons">{icons}</ul></div><div><img class="relief" src="vista.webp" alt="Vista do relevo" loading="lazy">
-    <div class="links"><a download href="{key}.glb">Modelo 3D · GLB ↓</a>{downloads('vista','Relevo')}</div></div></section>"""
+    <div class="links"><a download href="{filename_base}.glb">Modelo 3D · GLB ↓</a>{downloads('vista','Relevo')}</div></div></section>"""
     body += f'''<section><h2>Versões da identidade</h2>
     <p>Para fixar esta edição, use o caminho <code>/{key}/{version}/simbolo-cor.svg</code>. Para acompanhar as atualizações, use <code>/{key}/latest/simbolo-cor.svg</code>.</p>
     <div class="links">{choices}<a href="../latest/">Mais recente · latest</a><a href="manifesto.json">Endereços e hashes</a></div></section>'''
@@ -237,10 +256,12 @@ def aliases(key, brand):
 
 def home():
     cards = ''
+    index = ''
     for key,brand in brands.items():
         b = edition(brand)
         name = b['nome']
-        cards += f"""<article class="listing"><a href="{key}/latest/" class="art">
+        index += f'<a href="#{key}">{name}</a>'
+        cards += f"""<article id="{key}" class="listing"><a href="{key}/latest/" class="art">
         <img class="day" src="{key}/latest/horizontal-cor.svg" alt="{name}">
         <img class="night" src="{key}/latest/horizontal-inversa.svg" alt="{name}"></a>
         <div class="info"><small>{b['tipo']}　/　v{b['versao']}</small><h3>{name}</h3>
@@ -251,7 +272,8 @@ def home():
     <h1>Central de<br>marcas<span>.</span></h1><p>{intro}</p>
     <div class="links"><a href="#marcas" class="primary">Explorar marcas ↓</a><a href="{owner}/historico/">Ver estudos →</a></div></div>
     <div class="draft" aria-hidden="true"><div class="orbit"></div><img class="day" src="{owner}/latest/simbolo-cor.svg" alt=""><img class="night" src="{owner}/latest/simbolo-inversa.svg" alt=""></div></section>
-    <section id="marcas"><small>Catálogo</small><h2>Marcas oficiais</h2>{cards}</section>"""
+    <section id="marcas"><small>Catálogo · {len(brands)} identidades</small><h2>Marcas oficiais</h2>
+    <div class="links index">{index}</div><div class="catalog">{cards}</div></section>"""
     page('',"Central de marcas",intro,body)
 
 
@@ -262,7 +284,7 @@ if __name__=='__main__':
         rmtree(out)
     out.mkdir()
     for slug,brand in brands.items():
-        if not all(re.fullmatch('[a-z0-9-]+',s) for s in (slug,brand['historico'])):
+        if not all(re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)*',s) for s in (slug,brand['historico'])):
             raise ValueError(slug)
         for v in versions(brand):
             guide(slug,edition(brand,v))
