@@ -1,0 +1,10 @@
+# Somente para reexportar os arquivos de identidade e o PDF.
+Pillow==13.0.0
+fonttools==4.69.1
+brotli==1.2.0
+resvg-py==0.6.0
+mapbox-earcut==2.1.0
+numpy==2.6.0
+shapely==2.2.0
+trimesh==5.2.6
+reportlab==5.2.0

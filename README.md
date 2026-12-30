@@ -1,0 +1,48 @@
+# Central de marcas JCEM
+
+[Catálogo](https://marcas.jcem.pro/) · [JeanCarloEM](https://marcas.jcem.pro/jeancarloem/) · [Histórico](https://marcas.jcem.pro/jeancarloem/historico/) · [Kit oficial](https://marcas.jcem.pro/jeancarloem/JeanCarloEM-Oficial.zip)
+
+Este repositório reúne as identidades de JeanCarloEM e de seus produtos. A fonte de distribuição é [jcem-pro/marcas](https://github.com/jcem-pro/marcas). O catálogo publicado pelo GitHub Pages em `marcas.jcem.pro` contém apenas o resultado de `site/gerar.py`.
+
+## JeanCarloEM · edição 1.0
+
+![Assinatura](oficial/jeancarloem/animacao/horizontal-poster.webp)
+
+A decisão aprova **C original · Bloco**, do [primeiro estudo](historico/jcem/01/C-bloco.svg). C1, C2 e C3 são estudos posteriores. O mesmo símbolo identifica esta central até a aprovação de uma identidade própria para o site.
+
+O [manual](oficial/jeancarloem/manual.pdf) detalha a inclinação de 45°, o losango compartilhado, as barras do E e do M e o vão que permanece aberto. A assinatura usa a grafia JeanCarloEM em curvas de Plus Jakarta Sans, peso 780. A [licença OFL](oficial/jeancarloem/web/OFL.txt) acompanha a fonte. A interface segue o [Blog](https://www.jeancarloem.com/), com tema automático e escolhas persistentes de claro ou escuro. Os temas não alteram as cores dos arquivos.
+
+- [Acervo anterior](historico/jcem/00) com os originais de jcem.pro/logo, incluindo PSD, GIF, ícones, manifesto e SHA256SUMS. As exportações WebP e os pôsteres são derivados.
+- [Estudo 01](historico/jcem/01) com A Paralelas, B Encaixe e C Bloco. [Estudo 02](historico/jcem/02) com B1, B2, B3, C1, C2 e C3. Os ZIPs históricos preservam as entregas de cada rodada.
+- [Kit de produção](oficial/jeancarloem) com [animações](oficial/jeancarloem/animacao), [ícones](oficial/jeancarloem/web) e [relevo](oficial/jeancarloem/3d).
+
+## Norma de publicação
+
+1. Toda marca tem identificador estável, nome, versão, conceito, decisão de aprovação, cores, regras de aplicação, manual HTML e PDF, arquivo ZIP e histórico rastreável. Uma proposta só substitui a oficial por decisão explícita. Preserve a versão, o manual e a decisão anteriores no Git antes da mudança.
+2. Cada símbolo, logomarca horizontal e vertical e avatar oficial deve existir em **SVG, PNG e WebP**, nas versões colorida, inversa, preta, branca e cinza. Os vetores usam curvas e os dois rasters têm a mesma dimensão e transparência. Cada PNG de ícone, pôster, quadro ou prévia 3D também exige WebP. Toda imagem SVG do catálogo deve possuir derivação WebP. Ícones compartilham o vetor mestre por família. Avatares de 1024 px têm fundo sólido e margem para corte circular. Inclua favicon ICO, recursos web, fontes com licença e GLB.
+3. Para JeanCarloEM são obrigatórios WebP animado e GIF do símbolo e da assinatura. A sequência é repouso, J, C, E, M. Forneça controle de movimento, imagem de repouso e alternativa GIF para compatibilidade. Respeite a preferência por redução de movimento.
+4. Estudos mantêm seus originais, explicação e prévias, sem exigir kit completo. Não altere os originais para acrescentar formatos. Distribua propostas separadamente do material de produção.
+5. Adicione novas marcas a [site/catalogo.json](site/catalogo.json), com seus ativos públicos em `oficial/<id>/` e fontes históricas em `historico/<acervo>/`. Apenas conteúdo público deve entrar nessas pastas. Registre as fontes do conjunto original em `00/SHA256SUMS`. Os caminhos dos estudos são relativos ao acervo, sem extensão. Confira tema, links, downloads, arquivos e histórico antes do push.
+
+## Geração e validação
+
+Execute na raiz com Python 3.11 ou superior. O build público usa a biblioteca padrão e recria `_site`. O workflow [Pages](.github/workflows/pages.yml) publica a branch main após as conferências.
+
+```sh
+python site/gerar.py
+python site/conferir.py
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
+
+Para reexportar a arte de JeanCarloEM, use ambiente Python isolado com as versões de [site/requirements.txt](site/requirements.txt). Rode os comandos seguintes antes do build e confira as pranchas, o PDF e o diff.
+
+```sh
+python -m pip install -r site/requirements.txt
+python site/identidade.py
+python site/manual.py
+python site/testar_arte.py
+```
+
+## Consumo em outros projetos
+
+Na raiz Git do consumidor, execute `node ../marcas/consumir.mjs --adotar jeancarloem`, ajustando o caminho do clone. A adoção copia símbolo e assinatura horizontal nas versões colorida e inversa nos três formatos em `marcas/jeancarloem/`. Versione as cópias e `marca.json` juntos. Sem argumentos, o comando verifica o commit fixado e acusa divergências, sem alterar arquivos. O consumidor não depende de acesso à rede em produção.

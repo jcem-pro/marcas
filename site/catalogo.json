@@ -1,0 +1,40 @@
+{
+  "dominio": "marcas.jcem.pro",
+  "marca_do_site": "jeancarloem",
+  "marcas": {
+    "jeancarloem": {
+      "nome": "JeanCarloEM",
+      "tipo": "Marca pessoal",
+      "versao": "1.0",
+      "titulo": "Bloco",
+      "decisao": "C original",
+      "conceito": "Um único desenho reúne J, C, E e M. As barras se encaixam em uma diagonal de 45° e o losango fica separado. A alternativa C do primeiro estudo é a versão oficial.",
+      "margem": "Considere H a altura do desenho. Deixe H/4 de espaço livre em todos os lados da assinatura.",
+      "reducao": "Use a horizontal a partir de 32 px de altura e a vertical a partir de 96 px. Em espaços menores, use o símbolo ou o favicon de 16 px.",
+      "fonte": "Plus Jakarta Sans",
+      "tipografia": "O nome JeanCarloEM usa peso 780 e espaçamento próprio. Use as curvas do arquivo oficial para reproduzir a assinatura.",
+      "paleta": {"Tinta":"#0B192D","Noite":"#080E13","Amarelo":"#FFF100","Azul":"#0095E3","Branco":"#FFFFFF"},
+      "uso": "Em fundo claro, use tinta. Em fundo escuro, combine o amarelo do símbolo com o branco do nome. O azul mostra as iniciais na animação. Não gire, estique ou complete as aberturas do desenho.",
+      "letras": {
+        "J":"O gancho superior aponta para o centro do símbolo.",
+        "C":"O C envolve o gancho. O losango e parte da barra superior também pertencem ao E.",
+        "E":"A haste externa conecta três barras. As duas de baixo se sobrepõem às hastes do M.",
+        "M":"Deitado, o M começa na base do C. A pequena abertura entre a haste central e a lateral é intencional."
+      },
+      "historico": "jcem",
+      "origem": "O símbolo anterior já reunia as quatro iniciais em linhas paralelas. No GIF, o azul revela uma letra por vez sobre o amarelo. O nome ocupa duas linhas, com EM na lateral. O Bloco amplia as barras, preserva o losango e adota uma assinatura contínua.",
+      "estudos": [
+        ["A","Paralelas","O J duplo preserva o ritmo das linhas finas do original.","01/A-paralelas"],
+        ["B","Encaixe","Um gancho único e curvas contínuas unem as hastes.","01/B-encaixe"],
+        ["C","Bloco","Barras largas e cantos retos reduzem a quantidade de traços.","01/C-bloco"],
+        ["B1","Laço","Curvas paralelas acompanham o gancho do J.","02/B1/simbolo"],
+        ["B2","Giro","O arco da direita muda a direção da haste central do M.","02/B2/simbolo"],
+        ["B3","Asa","A curva do E termina na primeira haste do M.","02/B3/simbolo"],
+        ["C1","Talhe","Chanfros introduzem cortes planos no contorno.","02/C1/simbolo"],
+        ["C2","Matriz","As barras se alinham à grade de pixels com o J na vertical.","02/C2/simbolo"],
+        ["C3","Eixo","O E e o M compartilham a diagonal central.","02/C3/simbolo"]
+      ],
+      "aprovada": "C"
+    }
+  }
+}
