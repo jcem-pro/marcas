@@ -38,14 +38,23 @@ if (!adotar && !atual) throw Error('Use --adotar para criar o manifesto');
 const commit = adotar ? texto(fonte,'rev-parse','HEAD') : atual.commit;
 const slug = marca || atual?.marca || 'jeancarloem';
 if (!/^[0-9a-f]{40}$/.test(commit) || !/^[a-z0-9-]+$/.test(slug)) throw Error('Referência inválida');
+// A revisão Git fixa a lista de versões. latest nunca é uma segunda fonte.
+const catalogo = JSON.parse(git(fonte,'show',commit+':site/catalogo.json'));
+const dados = catalogo.marcas[slug];
+if (!dados) throw Error('Marca ausente no catálogo');
+const versao = dados.versoes && Object.keys(dados.versoes)
+  .filter(v => /^v[1-9][0-9]*$/.test(v))
+  .sort((a,b) => Number(b.slice(1))-Number(a.slice(1)))[0];
+if (dados.versoes && !versao) throw Error('Versão inválida');
+const base = 'oficial/'+slug+'/'+(versao ? versao+'/' : '');
 const arquivos = new Map();
 for (const nome of ['simbolo-cor','simbolo-inversa','horizontal-cor','horizontal-inversa']) {
   for (const ext of ['svg','png','webp']) {
     const rel = ext+'/'+nome+'.'+ext;
-    arquivos.set('marcas/'+slug+'/'+rel,git(fonte,'show',commit+':oficial/'+slug+'/'+rel));
+    arquivos.set('marcas/'+slug+'/'+rel,git(fonte,'show',commit+':'+base+rel));
   }
 }
-const manifesto = {origem,commit,marca:slug,arquivos:[...arquivos.keys()]};
+const manifesto = {origem,commit,marca:slug,versao,arquivos:[...arquivos.keys()]};
 arquivos.set('marca.json',Buffer.from(JSON.stringify(manifesto,null,2)+'\n'));
 const pendentes=[];
 for (const [rel,conteudo] of arquivos) {

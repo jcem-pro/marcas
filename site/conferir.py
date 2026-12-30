@@ -4,7 +4,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
-from gerar import brands, host, out, root, tones
+import json
+from gerar import brands, host, out, root, tones, versions, public_name, edition
 
 
 def require(condition, context):
@@ -55,30 +56,39 @@ def frame_times(data):
 require((out/'CNAME').read_text().strip()==host, 'CNAME')
 for page in out.rglob('*.html'):
     Links().feed(page.read_text(encoding='utf8'))
-for key,b in brands.items():
-    folder = out/key
+def verify(key,b,version):
+    folder = out/key/version
     name = b['nome']
-    official = root/'oficial'/key
-    history = folder/'historico'
+    official = root/'oficial'/key/version
+    public = folder
     page_content = (folder/'index.html').read_text(encoding='utf8')
     for path in folder.rglob('*'):
         if path.is_file() and path.suffix in ('.png','.svg','.webp','.gif'):
             check_image(path)
             if path.suffix in ('.png','.svg','.gif'):
-                peer = folder/'webp'/(path.stem+'.webp') if path.parent in [folder/'png',folder/'svg'] else path.with_suffix('.webp')
+                peer = path.with_suffix('.webp')
                 require(peer.is_file(),peer)
-    with ZipFile(folder/(name+'-Oficial.zip')) as z:
+    manifest = json.loads((folder/'manifesto.json').read_text(encoding='utf8'))
+    require(manifest['versao']==version and manifest['marca']==key,version)
+    names={f.name for f in public.iterdir()} - {"manifesto.json","index.html"}
+    for item in manifest['arquivos']:
+        n = item['nome']
+        names.remove(n)
+        require(item['url']==f'https://{host}/{key}/{version}/{n}',n)
+        require(item['sha256']==sha256((public/n).read_bytes()).hexdigest(),n)
+    require(not names,names)
+    with ZipFile(public/'kit.zip') as z:
         require(z.testzip() is None,name)
         originals = [p for p in official.rglob('*') if p.is_file()]
         require(len(z.namelist())==len(originals),name)
         for p in originals:
             rel = p.relative_to(official)
-            require(p.read_bytes()==(folder/rel).read_bytes()==z.read(name+'/'+rel.as_posix()), rel)
+            require(p.read_bytes()==(public/public_name(rel)).read_bytes()==z.read(name+'/'+rel.as_posix()), rel)
         for kind in ('simbolo','horizontal','vertical','avatar'):
             for tone in tones:
                 for ext in ('svg','png','webp'):
                     path=f'{ext}/{kind}-{tone}.{ext}'
-                    require(f'href="{path}"' in page_content and name+'/'+path in z.namelist(),path)
+                    require(f'href="{kind}-{tone}.{ext}"' in page_content and name+'/'+path in z.namelist(),path)
         for needed in ('manual.pdf',f'3d/{key}.glb','web/favicon.ico','web/OFL.txt',f'web/{key}.css'):
             require(name+'/'+needed in z.namelist(),needed)
         if b.get('letras'):
@@ -88,6 +98,24 @@ for key,b in brands.items():
                     require(magic in data[:64],(kind,ext))
                     if key=='jeancarloem' and ext=='webp':
                         require(frame_times(data)==[2200,950,950,950,950],kind)
+    print(key,version,len(originals),'arquivos oficiais conferidos')
+
+
+require(versions({'versoes':['v9','v10','v2']})[0]=='v10','Ordem de versões')
+for key,brand in brands.items():
+    ids = versions(brand)
+    require(set(ids)=={p.name for p in (root/'oficial'/key).iterdir()},key)
+    for v in ids:
+        verify(key,edition(brand,v),v)
+    fixed, latest = out/key/ids[0],out/key/'latest'
+    for file in fixed.rglob('*'):
+        if file.is_file():
+            require(file.samefile(latest/file.relative_to(fixed)),file)
+    b = edition(brand)
+    history=out/key/'historico'
+    for file in history.rglob('*'):
+        if file.suffix in ('.svg','.png','.gif'):
+            require(file.with_suffix('.webp').is_file(),file)
     with ZipFile(history/'originais.zip') as z:
         for line in z.read('SHA256SUMS').decode().splitlines():
             digest,filename=line.split('  ',1)
@@ -95,4 +123,4 @@ for key,b in brands.items():
     trace=(history/'index.html').read_text(encoding='utf8')
     for code,title,desc,path in b['estudos']:
         require(code+' · '+title in trace and path+'.svg' in trace,code)
-    print(key,len(originals),'arquivos oficiais e',len(b['estudos']),'estudos conferidos')
+    print(key,'latest =',ids[0],len(b['estudos']),'estudos conferidos')

@@ -10,7 +10,7 @@ from fontTools.svgLib.path import parse_path
 from PIL import Image
 from resvg_py import svg_to_bytes
 
-dest = Path("oficial/jeancarloem")
+dest = Path("oficial/jeancarloem/v1")
 hist = Path("historico/jcem")
 web = dest / "web"
 original = ET.parse(hist / "01/C-bloco.svg").getroot()[1]

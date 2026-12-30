@@ -1,20 +1,20 @@
 # Central de marcas JCEM
 
-[Catálogo](https://marcas.jcem.pro/) · [JeanCarloEM](https://marcas.jcem.pro/jeancarloem/) · [Histórico](https://marcas.jcem.pro/jeancarloem/historico/) · [Kit oficial](https://marcas.jcem.pro/jeancarloem/JeanCarloEM-Oficial.zip)
+[Catálogo](https://marcas.jcem.pro/) · [JeanCarloEM](https://marcas.jcem.pro/jeancarloem/latest/) · [Histórico](https://marcas.jcem.pro/jeancarloem/historico/) · [Kit oficial](https://marcas.jcem.pro/jeancarloem/latest/kit.zip)
 
 Este repositório reúne as identidades de JeanCarloEM e de seus produtos. A fonte de distribuição é [jcem-pro/marcas](https://github.com/jcem-pro/marcas). O catálogo publicado pelo GitHub Pages em `marcas.jcem.pro` contém apenas o resultado de `site/gerar.py`.
 
 ## JeanCarloEM · edição 1.0
 
-![Assinatura](oficial/jeancarloem/animacao/horizontal-poster.webp)
+![Assinatura](oficial/jeancarloem/v1/animacao/horizontal-poster.webp)
 
 A decisão aprova **C original · Bloco**, do [primeiro estudo](historico/jcem/01/C-bloco.svg). C1, C2 e C3 são estudos posteriores. O mesmo símbolo identifica esta central até a aprovação de uma identidade própria para o site.
 
-O [manual](oficial/jeancarloem/manual.pdf) detalha a inclinação de 45°, o losango compartilhado, as barras do E e do M e o vão que permanece aberto. A assinatura usa a grafia JeanCarloEM em curvas de Plus Jakarta Sans, peso 780. A [licença OFL](oficial/jeancarloem/web/OFL.txt) acompanha a fonte. A interface segue o [Blog](https://www.jeancarloem.com/), com tema automático e escolhas persistentes de claro ou escuro. Os temas não alteram as cores dos arquivos.
+O [manual](oficial/jeancarloem/v1/manual.pdf) detalha a inclinação de 45°, o losango compartilhado, as barras do E e do M e o vão que permanece aberto. A assinatura usa a grafia JeanCarloEM em curvas de Plus Jakarta Sans, peso 780. A [licença OFL](oficial/jeancarloem/v1/web/OFL.txt) acompanha a fonte. A interface segue o [Blog](https://www.jeancarloem.com/), com tema automático e escolhas persistentes de claro ou escuro. Os temas não alteram as cores dos arquivos.
 
 - [Acervo anterior](historico/jcem/00) com os originais de jcem.pro/logo, incluindo PSD, GIF, ícones, manifesto e SHA256SUMS. As exportações WebP e os pôsteres são derivados.
 - [Estudo 01](historico/jcem/01) com A Paralelas, B Encaixe e C Bloco. [Estudo 02](historico/jcem/02) com B1, B2, B3, C1, C2 e C3. Os ZIPs históricos preservam as entregas de cada rodada.
-- [Kit de produção](oficial/jeancarloem) com [animações](oficial/jeancarloem/animacao), [ícones](oficial/jeancarloem/web) e [relevo](oficial/jeancarloem/3d).
+- [Kit de produção](oficial/jeancarloem/v1) com [animações](oficial/jeancarloem/v1/animacao), [ícones](oficial/jeancarloem/v1/web) e [relevo](oficial/jeancarloem/v1/3d).
 
 ## Norma de publicação
 
@@ -22,7 +22,22 @@ O [manual](oficial/jeancarloem/manual.pdf) detalha a inclinação de 45°, o los
 2. Cada símbolo, logomarca horizontal e vertical e avatar oficial deve existir em **SVG, PNG e WebP**, nas versões colorida, inversa, preta, branca e cinza. Os vetores usam curvas e os dois rasters têm a mesma dimensão e transparência. Cada PNG de ícone, pôster, quadro ou prévia 3D também exige WebP. Toda imagem SVG do catálogo deve possuir derivação WebP. Ícones compartilham o vetor mestre por família. Avatares de 1024 px têm fundo sólido e margem para corte circular. Inclua favicon ICO, recursos web, fontes com licença e GLB.
 3. Para JeanCarloEM são obrigatórios WebP animado e GIF do símbolo e da assinatura. A sequência é repouso, J, C, E, M. Forneça controle de movimento, imagem de repouso e alternativa GIF para compatibilidade. Respeite a preferência por redução de movimento.
 4. Estudos mantêm seus originais, explicação e prévias, sem exigir kit completo. Não altere os originais para acrescentar formatos. Distribua propostas separadamente do material de produção.
-5. Adicione novas marcas a [site/catalogo.json](site/catalogo.json), com seus ativos públicos em `oficial/<id>/` e fontes históricas em `historico/<acervo>/`. Apenas conteúdo público deve entrar nessas pastas. Registre as fontes do conjunto original em `00/SHA256SUMS`. Os caminhos dos estudos são relativos ao acervo, sem extensão. Confira tema, links, downloads, arquivos e histórico antes do push.
+5. Adicione novas marcas a [site/catalogo.json](site/catalogo.json), com seus ativos públicos em `oficial/<id>/vN/` e fontes históricas em `historico/<acervo>/`. Apenas conteúdo público deve entrar nessas pastas. Registre as fontes do conjunto original em `00/SHA256SUMS`. Os caminhos dos estudos são relativos ao acervo, sem extensão. Confira tema, links, downloads, arquivos e histórico antes do push.
+
+## URLs e versões
+
+Todo arquivo oficial tem o padrão canônico `/{marca}/v1/{arquivo}` na primeira versão. A sequência usa inteiros positivos sem zeros à esquerda, como `v2`, `v3` e `v10`. Mantenha as versões já publicadas e seus arquivos inalterados. Para mudar a identidade, acrescente uma nova pasta em `oficial/<marca>/vN/` e uma entrada em `versoes` no catálogo. O maior número define a edição vigente.
+
+| Recurso | Fixo | Acompanha a versão vigente |
+| --- | --- | --- |
+| Símbolo | [v1](https://marcas.jcem.pro/jeancarloem/v1/simbolo-cor.svg) | [latest](https://marcas.jcem.pro/jeancarloem/latest/simbolo-cor.svg) |
+| Animação | [v1](https://marcas.jcem.pro/jeancarloem/v1/horizontal-animado.webp) | [latest](https://marcas.jcem.pro/jeancarloem/latest/horizontal-animado.webp) |
+| Kit | [v1](https://marcas.jcem.pro/jeancarloem/v1/kit.zip) | [latest](https://marcas.jcem.pro/jeancarloem/latest/kit.zip) |
+| URLs e SHA-256 | [v1](https://marcas.jcem.pro/jeancarloem/v1/manifesto.json) | [latest](https://marcas.jcem.pro/jeancarloem/latest/manifesto.json) |
+
+O alias `/{marca}/latest/{arquivo}` entrega os mesmos bytes por HTTP. O manifesto identifica a versão resolvida e seus endereços fixos. Os nomes são minúsculos e únicos por edição, sem diretórios de formato. A regra vale também para PDF, ícones, CSS, GLB e downloads. Os estudos ficam no histórico, fora das versões oficiais.
+
+Não versione uma cópia em `latest`. A montagem exige um sistema de arquivos com links físicos e verifica que cada alias e seu destino são o mesmo arquivo. O empacotador estático do Pages materializa as rotas durante o envio.
 
 ## Geração e validação
 
