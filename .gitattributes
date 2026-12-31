@@ -1,4 +1,6 @@
 * text=auto eol=lf
 oficial/** -text
+paletas/** -text
+paletas/**/*.pdf binary
 historico/** -text
 propostas/** -text

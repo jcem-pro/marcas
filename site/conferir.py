@@ -39,7 +39,7 @@ def check_image(file):
         require(data.startswith(b'\x89PNG\r\n\x1a\n'), file)
     if file.suffix=='.svg':
         svg=ET.fromstring(data)
-        if file.stem.startswith('avatar-'):
+        if file.stem.removeprefix('roxo-').startswith('avatar-'):
             background=svg.find('{*}rect')
             require(background is not None,file)
             if file.stem.endswith(('-invertido','-inversa','-branca')):
@@ -95,13 +95,22 @@ def verify(key,b,version):
             check_image(path)
             if path.suffix in ('.png','.svg','.gif'):
                 peer = path.with_suffix('.webp')
-                if path.suffix=='.svg' and path.name.startswith(('logomarca-','logotipo-','avatar-','icone.')):
+                if path.suffix=='.svg' and path.name.removeprefix('roxo-').startswith(('logomarca-','logotipo-','avatar-','icone.','favicon.')):
                     # Os nomes vetoriais omitem as dimensões. As famílias são conferidas abaixo.
                     continue
                 require(peer.is_file(),peer)
     manifest = json.loads((folder/'manifesto.json').read_text(encoding='utf8'))
     require(manifest['versao']==version and manifest['marca']==key,version)
     names={f.name for f in public.iterdir()} - {"manifesto.json","index.html"}
+    prefix = None
+    if 'alternativa' in b:
+        code = b['alternativa']['id']
+        prefix = code+'-'
+        alt_page = code+'.html'
+        names.remove(alt_page)
+        require(f'href="{alt_page}"' in page_content,alt_page)
+        page_content += (folder/alt_page).read_text(encoding='utf8')
+        require(manifest['paletas']=={'original':b['paleta'],code:b['alternativa']['paleta']},key)
     canonical_names=set()
     for item in manifest['arquivos']:
         n = item['nome']
@@ -116,10 +125,32 @@ def verify(key,b,version):
             for ext in ('png','webp'):
                 n=f'{family}-{size}x{size}.{ext}'
                 require(n in canonical_names and dimensions(folder/n)==(size,size),n)
+    regular = canonical_names
+    if prefix:
+        regular = {n for n in canonical_names if not n.startswith(prefix)}
+        require(canonical_names-regular=={prefix+n for n in regular},prefix)
+        colors = root/'paletas'/key/version/code
+        with ZipFile(public/(prefix+'kit.zip')) as alt, ZipFile(public/'kit.zip') as base:
+            require(alt.namelist()==base.namelist() and alt.testzip() is None,code)
+            for entry in alt.namelist():
+                rel = (official/entry.split('/',1)[1]).relative_to(official)
+                n = canonical(public_name(rel),official/rel)
+                src = colors/rel
+                target = public/(prefix+n)
+                if src.is_file():
+                    check_signature(src,colors)
+                    require(src.read_bytes()==target.read_bytes(),src)
+                    if src.suffix in ('.png','.gif','.webp'):
+                        require(dimensions(src)==dimensions(official/rel),src)
+                    if n.endswith('-animado.webp'):
+                        require(frame_times(src.read_bytes())==[2200,950,950,950,950],src)
+                else:
+                    require(target.samefile(public/n),target)
+                require(alt.read(entry)==target.read_bytes(),entry)
     with ZipFile(public/'kit.zip') as z:
         require(z.testzip() is None,name)
         originals = [p for p in official.rglob('*') if p.is_file()]
-        require(len(z.namelist())==len(canonical_names)-1,name)
+        require(len(z.namelist())==len(regular)-1,name)
         widths={}
         for p in originals:
             rel = p.relative_to(official)

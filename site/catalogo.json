@@ -67,6 +67,19 @@
         "v1": {
           "titulo": "Bloco",
           "decisao": "C original",
+          "alternativa": {
+            "id": "roxo",
+            "titulo": "Bloco · Roxo e amarelo",
+            "conceito": "O losango muda de cor e marca o ponto de encontro entre C e E. A diagonal de 45°, as quatro iniciais e a tipografia permanecem iguais nas duas paletas oficiais da v1.",
+            "paleta": {
+              "Violeta": "#7238E8",
+              "Amarelo": "#FFF100",
+              "Ameixa": "#170C30",
+              "Lavanda": "#F7F4FF",
+              "Branco": "#FFFFFF"
+            },
+            "uso": "Sobre branco ou lavanda, use violeta no nome e no símbolo. O filete violeta delimita o losango amarelo. Sobre ameixa ou preto, inverta as duas cores. Na animação, o violeta substitui o azul e revela cada inicial. Reserve ameixa e lavanda para os fundos da composição."
+          },
           "conceito": "Um único desenho reúne J, C, E e M. As barras se encaixam em uma diagonal de 45° e o losango fica separado. A alternativa C do primeiro estudo é a versão oficial.",
           "margem": "Considere H a altura do desenho. Deixe H/4 de espaço livre em todos os lados da assinatura.",
           "reducao": "Use a horizontal a partir de 32 px de altura e a vertical a partir de 96 px. Em espaços menores, use o símbolo ou o favicon de 16 px.",

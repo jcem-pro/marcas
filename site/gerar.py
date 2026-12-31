@@ -67,15 +67,18 @@ def downloads(stem, label):
     return f'<span class="formats">{links}</span>'
 
 
-def page(dest, title, intro, content, key=''):
+def page(dest, title, intro, content, key='', filename='index.html'):
     folder = out/dest
     folder.mkdir(parents=True, exist_ok=True)
     base = '../'*len(Path(dest).parts) or './'
     site = base+owner+'/latest'
     slug = dest+'/' if dest else ''
+    if filename!='index.html':
+        slug += filename
     nav = f'<a href="{base}#marcas">Marcas</a>'
     if key:
-        nav += f'<a href="{base}{key}/latest/#arquivos">Arquivos</a>'
+        manual = f'{base}{key}/latest/' if filename=='index.html' else ''
+        nav += f'<a href="{manual}#arquivos">Arquivos</a>'
     nav += f'<a href="{base}{key or owner}/historico/">Histórico</a>'
     html = f"""<!doctype html>
 <html lang="pt-BR"><head>
@@ -106,7 +109,7 @@ def page(dest, title, intro, content, key=''):
 <main class="wrap" id="conteudo">{content}</main>
 <footer><div class="wrap"><a href="https://www.jeancarloem.com/">JeanCarloEM ↗</a><a href="{repo}">GitHub ↗</a><a href="{base}">Central de marcas</a><a href="#topo">Voltar ao topo ↑</a></div></footer>
 </body></html>"""
-    (folder/'index.html').write_text(html,encoding='utf-8')
+    (folder/filename).write_text(html,encoding='utf-8')
 
 
 def player(stem, label, poster=None):
@@ -186,7 +189,6 @@ def figure(kind,label,tone,links):
 
 def guide(key, b):
     name = b['nome']
-    filename_base = key.replace('.','-')
     version = 'v'+b['versao']
     folder = out/key/version
     official = root/'oficial'/key/version
@@ -228,10 +230,61 @@ def guide(key, b):
     bundle(folder/kit,files)
     record('kit.zip')
     urls.update({'kit.zip':'kit.zip','manifesto.json':'manifesto.json'})
-    links = Downloads(urls)
     index = dict(marca=key, versao=version, arquivos=items)
+    manual(key,b,urls)
+    if 'alternativa' in b:
+        alt = b['alternativa']
+        code = alt['id']
+        if not re.fullmatch('[a-z]+',code):
+            raise ValueError(code)
+        prefix = code+'-'
+        colors = root/'paletas'/key/version/code
+        alt_urls = {old:prefix+n for old,n in urls.items()}
+        alt_urls['manifesto.json'] = 'manifesto.json'
+        kit_files = []
+        for source,entry in files:
+            rel = source.relative_to(official)
+            old = public_name(rel)
+            filename = alt_urls[old]
+            asset = colors/rel
+            if (folder/filename).exists():
+                raise ValueError(filename)
+            if re.search(r'-(preta|branca|cinza)(-|[.])',old) or old in ('ofl.txt','plus-jakarta-sans.woff2'):
+                # Os tons neutros, a fonte e sua licença não mudam com a paleta.
+                asset = source
+                (folder/filename).hardlink_to(folder/urls[old])
+            else:
+                copy(asset,folder/filename)
+            record(filename)
+            kit_files.append((asset,entry))
+        bundle(folder/alt_urls[kit],kit_files)
+        record(alt_urls[kit])
+        index['paletas'] = {'original':b['paleta'],code:alt['paleta']}
+        manual(key,{**b,**alt},alt_urls,prefix)
     (folder/'manifesto.json').write_text(json.dumps(index,indent=2)+'\n',encoding='utf8')
-    choices = ''.join(f'<a href="../{v}/">{v}</a>' for v in versions(b))
+
+
+def palette_choices(b, prefix):
+    if 'alternativa' not in b:
+        return ''
+    alt = b['alternativa']
+    options = [('./','Azul e amarelo','#0095E3'),(alt['id']+'.html','Roxo e amarelo',alt['paleta']['Violeta'])]
+    html = '<div class="palettes" role="group" aria-label="Paletas oficiais da mesma edição">'
+    for i,(href,label,color) in enumerate(options):
+        active = ' aria-current="page"' if bool(i)==bool(prefix) else ''
+        html += f'<a href="{href}"{active}><i style="--swatch:{color}"></i>{label}</a>'
+    return html+'</div>'
+
+
+def manual(key,b,urls,prefix=''):
+    version = 'v'+b['versao']
+    name = b['nome']
+    filename_base = key.replace('.','-')
+    filename = b['id']+'.html' if prefix else 'index.html'
+    for_version = f'https://{host}/{key}/{version}/'
+    links = Downloads(urls)
+    choices = ''.join(f'<a href="../{v}/{filename if prefix and v==version else ""}">{v}</a>' for v in versions(b))
+    focus = 'violeta' if prefix else 'azul'
     palette = ''.join(f'<li><i style="background:{color}"></i>{label}<code>{color}</code></li>' for label,color in b['paleta'].items())
     rules = ''.join(f'<div><h3>{title}</h3><p>{b[field]}</p></div>' for title,field in [
         ('Área livre','margem'),('Redução','reducao'),(b['fonte'],'tipografia')])
@@ -241,21 +294,21 @@ def guide(key, b):
     avatars = ''.join(figure('avatar','Avatar',tone,links) for tone in tones)
     motion = ''
     if b.get('letras'):
-        letters = ''.join(f'<article><img class="preview dark" loading="lazy" src="letra-{l.lower()}.svg" alt="Letra {l} em azul"><h3>{l}</h3><p>{desc}</p></article>' for l,desc in b['letras'].items())
+        letters = ''.join(f'<article><img class="preview dark" loading="lazy" src="{prefix}letra-{l.lower()}.svg" alt="Letra {l} em {focus}"><h3>{l}</h3><p>{desc}</p></article>' for l,desc in b['letras'].items())
         actions = links.motion('simbolo','Logomarca animada')+links.motion('horizontal','Logotipo animado')
         motion = f"""<section id="movimento"><small>Construção</small><h2>As quatro iniciais</h2>
         <div class="letters">{letters}</div><div class="pair">{actions}</div>
         <p>A animação revela uma inicial de cada vez. Para uma apresentação estática, use o pôster do kit.</p></section>"""
-    demo = player((urls['horizontal-animado.webp'],urls['horizontal-animado.gif']),name+' com destaque de cada inicial','horizontal-poster') if motion else f'<div class="sample preview"><img src="logotipo-horizontal-original.svg" alt="{name}"></div>'
+    demo = player((urls['horizontal-animado.webp'],urls['horizontal-animado.gif']),name+' com destaque de cada inicial',prefix+'horizontal-poster') if motion else f'<div class="sample preview"><img src="logotipo-horizontal-original.svg" alt="{name}"></div>'
     favicon_bg = '' if key in ('livra.me','ndfasimulator','caminus') else ' dark'
     relief_bg = ' dark' if key=='jeancarloem' else ''
-    icons = links.line('favicon.ico','Favicon ICO')+links.sizes('favicon')
+    icons = links.line(urls['favicon.ico'],'Favicon ICO')+links.sizes('favicon')
     app = links.sizes('app')
-    model = links.line(filename_base+'.glb','Modelo 3D · GLB')
-    intro = links.line(kit,'Baixar kit ZIP')+links.line('manual.pdf','Manual PDF')
+    model = links.line(urls[filename_base+'.glb'],'Modelo 3D · GLB')
+    intro = links.line(urls['kit.zip'],'Baixar kit ZIP')+links.line(urls['manual.pdf'],'Manual PDF')
     manifest = links.line('manifesto.json','Endereços e hashes · JSON')
     body = f"""<section class="split lead"><div><small>{b['tipo']}　/　{b['titulo']} · v{b['versao']}</small>
-    <h1>{name}</h1><p>{b['conceito']}</p>
+    <h1>{name}</h1>{palette_choices(b,prefix)}<p>{b['conceito']}</p>
     <div class="intro-files">{intro}</div><a href="../historico/">Ver histórico →</a></div>{demo}</section>
     <div class="links local"><a href="#uso">Aplicação</a><a href="#arquivos">Assinaturas</a><a href="#avatares">Avatares</a><a href="#web">Ícones e 3D</a></div>
     <div class="proof"><label hidden>Fundo das prévias
@@ -271,18 +324,19 @@ def guide(key, b):
     <section id="avatares"><h2>Avatares</h2><p>O fundo sólido faz parte do arquivo. Os avatares invertidos têm fundo preto. Para usar o símbolo sem fundo, escolha a <a href="#arquivos">logomarca</a>.</p>
     <div class="avatars">{avatars}</div></section>
     <section id="web"><h2>Ícones e relevo</h2><div class="grid">
-    <div><div class="sample preview favicon{favicon_bg}"><img src="favicon-16x16.png" width="16" alt="16 px"><img src="favicon-32x32.png" width="32" alt="32 px"><img src="favicon-64x64.png" width="64" alt="64 px"></div>
+    <div><div class="sample preview favicon{favicon_bg}"><img src="{prefix}favicon-16x16.png" width="16" alt="16 px"><img src="{prefix}favicon-32x32.png" width="32" alt="32 px"><img src="{prefix}favicon-64x64.png" width="64" alt="64 px"></div>
     <h3>Favicon</h3>{icons}</div>
-    <div><div class="sample preview simbolo dark"><img src="icone.svg" alt="Ícone de {name}"></div><h3>Ícone de aplicativo</h3>{app}</div>
-    <div><div class="sample preview relief{relief_bg}"><img src="vista.webp" alt="Vista do relevo" loading="lazy"></div><h3>Relevo</h3>{model}</div></div>
+    <div><div class="sample preview simbolo dark"><img src="{prefix}icone.svg" alt="Ícone de {name}"></div><h3>Ícone de aplicativo</h3>{app}</div>
+    <div><div class="sample preview relief{relief_bg}"><img src="{prefix}vista.webp" alt="Vista do relevo" loading="lazy"></div><h3>Relevo</h3>{model}</div></div>
     <h3>Integração em HTML</h3><p>Insira no <code>&lt;head&gt;</code> da página. Para seguir as atualizações, substitua <code>/{version}/</code> por <code>/latest/</code>.</p>
-    <pre tabindex="0"><code>{links.examples(for_version)}</code></pre>
+    <pre tabindex="0"><code>{links.examples(for_version+prefix)}</code></pre>
     <details><summary>Arquivos complementares</summary>{links.other()}</details></section>"""
     body += f'''<section><h2>Versões da identidade</h2>
-    <p>A URL fixa do símbolo é <code>/{key}/{version}/logomarca-original.svg</code>. A atual é <code>/{key}/latest/logomarca-original.svg</code>.</p>
-    <div class="links">{choices}<a href="../latest/">Mais recente · latest</a></div>{manifest}</section>
+    <p>A URL fixa do símbolo é <code>/{key}/{version}/{prefix}logomarca-original.svg</code>. A atual é <code>/{key}/latest/{prefix}logomarca-original.svg</code>.</p>
+    <div class="links">{choices}<a href="../latest/{filename if prefix else ''}">Mais recente · latest</a></div>{manifest}</section>
     <div id="copy-status" role="status" aria-live="polite"></div>'''
-    page(key+'/'+version,name+' · '+version,b['conceito'],body,key)
+    title = name+' · '+version+(' · '+b['titulo'] if prefix else '')
+    page(key+'/'+version,title,b['conceito'],body,key,filename)
 
 
 def aliases(key, brand):
@@ -307,11 +361,12 @@ def home():
         b = edition(brand)
         name = b['nome']
         index += f'<a href="#{key}">{name}</a>'
+        extra = f'<a href="{key}/latest/{b["alternativa"]["id"]}.html">Roxo e amarelo →</a>' if 'alternativa' in b else ''
         cards += f"""<article id="{key}" class="listing"><a href="{key}/latest/" class="art">
         <img class="day" src="{key}/latest/logotipo-horizontal-original.svg" alt="{name}">
         <img class="night" src="{key}/latest/logotipo-horizontal-original-invertido.svg" alt="{name}"></a>
         <div class="info"><small>{b['tipo']}　/　v{b['versao']}</small><h3>{name}</h3>
-        <p>{b['conceito']}</p><div class="links"><a href="{key}/latest/" class="primary">Manual e arquivos →</a>
+        <p>{b['conceito']}</p><div class="links"><a href="{key}/latest/" class="primary">Manual e arquivos →</a>{extra}
         <a href="{key}/historico/">Histórico</a><a href="{key}/latest/kit.zip" download>Kit ZIP ↓</a></div></div></article>"""
     intro = "Manuais, arquivos oficiais e histórico das identidades visuais de JeanCarloEM e seus produtos."
     body = f"""<section class="hero"><div><small>JeanCarloEM　 /　 Identidade visual</small>

@@ -39,8 +39,8 @@ def bg(w, h, color):
     return f'<rect width="{w}" height="{h}" fill="{color}"/>'
 
 
-def mark(color, x=0, y=0, size=512, highlight=""):
-    overlay = f'<path fill="{blue}" d="{layers[highlight]}"/>' if highlight else ""
+def mark(color, x=0, y=0, size=512, highlight="", accent=blue, detail=""):
+    overlay = f'<path fill="{accent}" d="{layers[highlight]}"/>' if highlight else detail
     parts = ''.join(f'<path fill="{color}" d="{d}"/>' for d in contours)
     return (f'<g transform="translate({x} {y}) scale({size/512})"><g transform="{rotation}">'
             f'{parts}{overlay}</g></g>')
@@ -118,15 +118,15 @@ def export():
         encoding="utf8")
 
 
-def animation():
-    folder = dest / "animacao"
+def animation(target=dest, accent=blue, text="#FFFFFF", detail=""):
+    folder = target / "animacao"
     folder.mkdir(exist_ok=True)
     for name, w, h, size in [("simbolo",512,512,416), ("horizontal",1260,320,256)]:
         frames = []
         for l in ["", *"JCEM"]:
-            body = mark(yellow,(h-size)/2,(h-size)/2,size,l)
+            body = mark(yellow,(h-size)/2,(h-size)/2,size,l,accent,detail)
             if name == "horizontal":
-                body += word(338,(h-cap*870/width)/2,870,"#FFFFFF")
+                body += word(338,(h-cap*870/width)/2,870,text)
             data = svg(w,h,body)
             frames.append(render(data))
             if not l:
@@ -140,10 +140,11 @@ def animation():
         indexed = []
         for frame in frames:
             im = Image.new("P", frame.size)
-            im.putpalette(bytes.fromhex("000000 FFF100 0095E3 FFFFFF"))
+            im.putpalette(bytes.fromhex(f"000000 FFF100 {accent[1:]} FFFFFF"))
             r,g,b,a = frame.split()
             im.paste(1, (0,0,*im.size))
-            im.paste(3, (0,0,*im.size), b.point(lambda x: 255 if x>127 else 0))
+            if text=="#FFFFFF":
+                im.paste(3, (0,0,*im.size), b.point(lambda x: 255 if x>127 else 0))
             im.paste(2, (0,0,*im.size), r.point(lambda x: 255 if x<128 else 0))
             im.paste(0, (0,0,*im.size), a.point(lambda x: 255 if x<128 else 0))
             indexed.append(im)
@@ -151,7 +152,7 @@ def animation():
                         disposal=2, **{**opts,"append_images":indexed[1:]})
 
 
-def relief():
+def relief(target=dest, diamond=yellow, side="#A47B00"):
     """Extrusão das três ilhas do desenho em metros e vista oblíqua vetorial."""
     import numpy as np
     import trimesh
@@ -182,16 +183,17 @@ def relief():
         m.apply_transform(np.diag([1,-1,1,1]))
         m.apply_scale(.1/(x1-x0))
         assert m.is_watertight
-        m.visual.vertex_colors=np.tile([255,241,0,255], (len(m.vertices),1))
+        color = diamond if abs(part.area-3.5**2)<1e-6 else yellow
+        m.visual.vertex_colors=np.tile([*bytes.fromhex(color[1:]),255], (len(m.vertices),1))
         meshes.append(m)
         rings = []
         for loop in [part.exterior, *part.interiors]:
             coords = list(loop.coords)
             for a,b in zip(coords,coords[1:]):
-                sides.append(polygon([project(*p,z) for p,z in [(a,0),(b,0),(b,2),(a,2)]], "#A47B00"))
+                sides.append(polygon([project(*p,z) for p,z in [(a,0),(b,0),(b,2),(a,2)]], side))
             rings.append("M"+"L".join(project(*p,2) for p in coords)+"Z")
-        faces.append(f'<path fill-rule="evenodd" fill="{yellow}" d="{"".join(rings)}"/>')
-    folder = dest / "3d"
+        faces.append(f'<path fill-rule="evenodd" fill="{color}" d="{"".join(rings)}"/>')
+    folder = target / "3d"
     folder.mkdir(exist_ok=True)
     components = trimesh.util.concatenate(meshes)
     components.export(folder/"jeancarloem.glb")

@@ -36,7 +36,7 @@ class Downloads:
 
     def other(self):
         labels = {'kit.zip':'Kit ZIP','manual.pdf':'Manual PDF','manifesto.json':'Manifesto JSON',
-                  'ofl.txt':'Licença da fonte'}
+                  'ofl.txt':'Licença da fonte','roxo-ofl.txt':'Licença da fonte'}
         return ''.join(self.line(f,labels.get(f,f)) for f in
                        sorted(set(self.urls.values())-self.shown))
 

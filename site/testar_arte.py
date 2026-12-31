@@ -35,7 +35,8 @@ def check_alpha(image, path):
         assert colors.getextrema()==((ink,ink),)*3, path
 
 
-for folder in sorted(Path('oficial').glob('*/v*')):
+from roxo import folder as purple, violet
+for folder in [purple,*sorted(Path('oficial').glob('*/v*'))]:
     count=0
     for f in folder.rglob('*'):
         if f.suffix=='.svg':
@@ -65,8 +66,8 @@ for folder in sorted(Path('oficial').glob('*/v*')):
     print(folder,count,'imagens verificadas',flush=True)
 same(render((hist/"01/C-bloco.svg").read_text(encoding='utf8')),
      render((dest/"svg/simbolo-cor.svg").read_text(encoding='utf8')))
-for name in ("simbolo","horizontal"):
-    anim = dest/"animacao"
+def check_motion(folder, name, accent):
+    anim = folder/"animacao"
     for fmt in ("gif","webp"):
         im=Image.open(anim/(name+"."+fmt))
         assert im.n_frames==5 and im.info['loop']==0
@@ -82,5 +83,9 @@ for name in ("simbolo","horizontal"):
                 else:
                     assert frame.getchannel("A").tobytes()==ref.getchannel("A").point(lambda a: 255 if a>=128 else 0).tobytes()
             elif i:
-                assert frame.crop((0,0,320,320)).tobytes().count(b'\x00\x95\xe3\xff')>500
+                assert frame.crop((0,0,320,320)).tobytes().count(bytes.fromhex(accent[1:]+"ff"))>500
         print(name,fmt,im.n_frames,"quadros")
+
+for name in ("simbolo","horizontal"):
+    check_motion(dest,name,"#0095E3")
+    check_motion(purple,name,violet)

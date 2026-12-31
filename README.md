@@ -16,6 +16,12 @@ O [manual](oficial/jeancarloem/v1/manual.pdf) detalha a inclinação de 45°, o 
 - [Estudo 01](historico/jcem/01) com A Paralelas, B Encaixe e C Bloco. [Estudo 02](historico/jcem/02) com B1, B2, B3, C1, C2 e C3. Os ZIPs históricos preservam as entregas de cada rodada.
 - [Kit de produção](oficial/jeancarloem/v1) com [animações](oficial/jeancarloem/v1/animacao), [ícones](oficial/jeancarloem/v1/web) e [relevo](oficial/jeancarloem/v1/3d).
 
+### Duas paletas oficiais na v1
+
+Escolha [azul e amarelo](https://marcas.jcem.pro/jeancarloem/v1/) ou [roxo e amarelo](https://marcas.jcem.pro/jeancarloem/v1/roxo.html) por aplicação. A geometria, a tipografia e a edição são as mesmas. O violeta `#7238E8` e o amarelo `#FFF100` têm contraste de 5,17 para 1. Na assinatura clara, o violeta delimita o losango amarelo. Na invertida, o losango é violeta. Na animação, o violeta revela J, C, E e M. Lavanda `#F7F4FF` e ameixa `#170C30` são fundos de composição.
+
+O [kit roxo](https://marcas.jcem.pro/jeancarloem/v1/roxo-kit.zip) inclui o [manual da paleta](paletas/jeancarloem/v1/roxo/manual.pdf). Os nomes públicos desta família recebem o prefixo `roxo-`, como em [v1/roxo-logomarca-original.svg](https://marcas.jcem.pro/jeancarloem/v1/roxo-logomarca-original.svg) e [latest/roxo-logomarca-original.svg](https://marcas.jcem.pro/jeancarloem/latest/roxo-logomarca-original.svg). O manifesto da v1 lista 462 endereços por paleta. Os arquivos neutros, a fonte e a licença têm uma única fonte no repositório e usam links físicos na montagem. Os dois ZIPs mantêm a mesma estrutura interna.
+
 Os controles do cabeçalho valem para todo o catálogo. Na primeira visita, o tema segue o sistema e o quadriculado fica desligado. Use o sol e a lua para alternar entre claro e escuro. O navegador guarda cada preferência separadamente entre páginas e visitas. Com o quadriculado ativo, o seletor local de fundo fica suspenso e os avatares conservam as cores de fundo.
 
 ## Marcas de produtos
@@ -87,6 +93,8 @@ Para reexportar a arte de JeanCarloEM, use ambiente Python isolado com as versõ
 python -m pip install -r site/requirements.txt
 python site/identidade.py
 python site/manual.py
+python site/roxo.py
+python site/manual.py --roxo
 python site/testar_arte.py
 ```
 
