@@ -41,6 +41,26 @@ def check_image(file):
         ET.fromstring(data)
 
 
+def check_signature(path, official):
+    """A proporção vem da composição original, inclusive se ela for quase quadrada."""
+    if not path.stem.startswith(('horizontal','vertical')):
+        return
+    if path.parent.name=='animacao':
+        master=path.parent/(path.stem.split('-')[0]+'-poster.svg')
+    else:
+        stem=path.stem
+        if path.parent.name=='resolucoes':
+            stem=stem.rsplit('-',1)[0]
+        master=official/'svg'/(stem+'.svg')
+    svg=ET.parse(master).getroot()
+    w,h=map(float,svg.get('viewBox').split()[2:])
+    require(w>0 and h>0,master)
+    require(abs(float(svg.get('width'))*h/float(svg.get('height'))-w)<.01,master)
+    if path.suffix!='.svg':
+        width,height=dimensions(path)
+        require(abs(width*h/w-height)<1.01,(path,w,h,width,height))
+
+
 def frame_times(data):
     """Lê durações dos blocos ANMF sem confundir a carga comprimida com cabeçalhos."""
     pos = 12
@@ -96,6 +116,7 @@ def verify(key,b,version):
         widths={}
         for p in originals:
             rel = p.relative_to(official)
+            check_signature(p,official)
             old = public_name(rel)
             n = canonical(old,p)
             require(n in canonical_names,n)

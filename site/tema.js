@@ -14,6 +14,13 @@
   apply();
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
+    const background = document.querySelector('#fundo');
+    if (background) {
+      background.parentElement.hidden = false;
+      background.addEventListener('change', () => {
+        document.documentElement.dataset.preview = background.value;
+      });
+    }
     const status = document.querySelector('#copy-status');
     if (status) {
       // A página em latest usa o canonical da edição resolvida no build.

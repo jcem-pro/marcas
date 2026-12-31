@@ -56,7 +56,7 @@ def canonical(old, path):
         return old
     kind,tone = match.groups()
     motion = tone=='animado'
-    # A animação de JeanCarloEM tem fundo escuro e a assinatura inversa.
+    # A animação transparente usa a assinatura inversa sobre a prévia escura.
     return piece(kind,'inversa' if motion else tone,ext,
                  None if ext=='svg' else dimensions(path),motion)
 

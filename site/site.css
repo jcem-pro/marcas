@@ -67,13 +67,24 @@ p+p{margin-top:1em}
 .letters p,.grid p,.icons{font-size:.94rem}
 .letters+.links{margin-bottom:1rem}
 .player{background:#080e13;padding:2.4rem 5% 1rem;text-align:center}
-.player img{width:100%;aspect-ratio:3.3;object-fit:contain}
+.player img{width:100%;height:auto;object-fit:contain}
 .player button{margin:1.5rem 0 .25rem;color:#efefef;background:#20242c;font-size:.84rem;border-color:#51555d}
 .sample{display:grid;place-items:center;background:#fff;border:1px solid var(--rule);aspect-ratio:1.6}
 .sample img{width:84%;height:auto;max-height:100%;object-fit:contain}
 .simbolo img,.study img{width:40%}
 .vertical img{width:54%}
 .dark{background:#080e13}
+.proof{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.5rem;font-size:.9rem}
+.proof select{margin-left:.5rem}
+.preview{background-color:var(--preview-bg,#fff)}
+.preview.dark{background-color:var(--preview-bg,#080e13)}
+:root[data-preview=light]{--preview-bg:#fff}
+:root[data-preview=dark]{--preview-bg:#080e13}
+:root[data-preview=color]{--preview-bg:#376b94}
+.sample.favicon{display:flex;align-items:center;justify-content:center;gap:1rem}
+.sample.favicon img{width:revert}
+.sample.relief img{height:100%;width:100%;min-height:0}
+.letters img{width:100%}
 .avatar{aspect-ratio:1}
 .avatar img{width:100%}
 figcaption{justify-content:space-between;gap:.55rem;padding-top:.7rem;font-weight:700;font-size:.9rem}

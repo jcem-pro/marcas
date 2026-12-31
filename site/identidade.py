@@ -100,16 +100,17 @@ def export():
                + word(20, 516, 760, text)), 1600)
         triple("avatar-"+tone, svg(1024, 1024, bg(1024, 1024, surface)
                + mark(symbol, 160, 160, 704)), folder=None)
-    icon = svg(512, 512, f'<rect width="512" height="512" rx="96" fill="{night}"/>'
-               + mark(yellow, 40, 40, 432))
-    app = svg(1024, 1024, bg(1024, 1024, night)+mark(yellow, 144, 144, 736))
+    icon = svg(512, 512, mark(yellow, 40, 40, 432))
+    app = svg(1024, 1024, mark(yellow, 144, 144, 736))
     triple("app", app, folder=web)
     triple("favicon", icon, 64, web)
     for n in [16,24,32,48,64,180,192,512,1024]:
         kind = "favicon" if n < 100 else "app"
         im = render(icon if n < 100 else app, n*3).resize((n,n), Image.Resampling.LANCZOS)
         pair(web/f"{kind}-{n}", im)
-    Image.open(web/"favicon-64.png").save(web/"favicon.ico",sizes=[(n,n) for n in (16,24,32,48,64)])
+    sizes = [16,24,32,48,64]
+    icons = [Image.open(web/f'favicon-{n}.png') for n in sizes]
+    icons[-1].save(web/"favicon.ico",sizes=[(n,n) for n in sizes],append_images=icons[:-1])
     (web/"jeancarloem.css").write_text(
         '@font-face{font-family:"Plus Jakarta Sans";src:url("./plus-jakarta-sans.woff2") format("woff2");'
         'font-weight:200 800;font-display:swap}\n'
@@ -123,18 +124,31 @@ def animation():
     for name, w, h, size in [("simbolo",512,512,416), ("horizontal",1260,320,256)]:
         frames = []
         for l in ["", *"JCEM"]:
-            body = bg(w,h,night) + mark(yellow,(h-size)/2,(h-size)/2,size,l)
+            body = mark(yellow,(h-size)/2,(h-size)/2,size,l)
             if name == "horizontal":
                 body += word(338,(h-cap*870/width)/2,870,"#FFFFFF")
             data = svg(w,h,body)
-            frames.append(render(data).convert("RGB"))
+            frames.append(render(data))
             if not l:
                 triple(name+"-poster", data, folder=folder)
             elif name == "simbolo":
                 triple("letra-"+l.lower(), data, folder=folder)
         opts = dict(save_all=True, append_images=frames[1:], duration=[2200]+[950]*4, loop=0)
         frames[0].save(folder/f"{name}.webp", lossless=True, method=6, **opts)
-        frames[0].save(folder/f"{name}.gif", optimize=False, **opts)
+        # O GIF permite apenas transparência binária. Reserve o índice zero
+        # e descarte cada quadro para não acumular bordas entre as letras.
+        indexed = []
+        for frame in frames:
+            im = Image.new("P", frame.size)
+            im.putpalette(bytes.fromhex("000000 FFF100 0095E3 FFFFFF"))
+            r,g,b,a = frame.split()
+            im.paste(1, (0,0,*im.size))
+            im.paste(3, (0,0,*im.size), b.point(lambda x: 255 if x>127 else 0))
+            im.paste(2, (0,0,*im.size), r.point(lambda x: 255 if x<128 else 0))
+            im.paste(0, (0,0,*im.size), a.point(lambda x: 255 if x<128 else 0))
+            indexed.append(im)
+        indexed[0].save(folder/f"{name}.gif", optimize=False, transparency=0,
+                        disposal=2, **{**opts,"append_images":indexed[1:]})
 
 
 def relief():
@@ -181,7 +195,7 @@ def relief():
     folder.mkdir(exist_ok=True)
     components = trimesh.util.concatenate(meshes)
     components.export(folder/"jeancarloem.glb")
-    triple("vista", svg(640,512,bg(640,512,night)+"".join(sides+faces)), folder=folder)
+    triple("vista", svg(640,512,"".join(sides+faces)), folder=folder)
 
 
 def archive():

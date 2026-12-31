@@ -110,7 +110,7 @@ def player(stem, label, poster=None):
         webp,gif = stem+'.webp',stem+'.gif'
     else:
         webp,gif = stem
-    return f"""<div class="player"><picture>
+    return f"""<div class="player preview dark"><picture>
     <source type="image/webp" srcset="{poster}.webp" data-play="{webp}">
     <img src="{poster}.png" data-play="{gif}" alt="{label}">
     </picture><button type="button" hidden>Reproduzir animação</button></div>"""
@@ -173,7 +173,7 @@ def figure(kind,label,tone,links):
     dark = ' dark' if kind!='avatar' and tone in ('branca','inversa') else ''
     caption = tones[tone] if kind=='avatar' else label
     alt = label+' · '+tones[tone]
-    return f"""<figure><div class="sample {kind}{dark}"><img loading="lazy" src="{links.urls[stem+'.svg']}" alt="{alt}"></div>
+    return f"""<figure><div class="sample preview {kind}{dark}"><img loading="lazy" src="{links.urls[stem+'.svg']}" alt="{alt}"></div>
     <figcaption>{caption}</figcaption>{links.sizes(stem)}</figure>"""
 
 
@@ -234,12 +234,14 @@ def guide(key, b):
     avatars = ''.join(figure('avatar','Avatar',tone,links) for tone in tones)
     motion = ''
     if b.get('letras'):
-        letters = ''.join(f'<article><img loading="lazy" src="letra-{l.lower()}.svg" alt="Letra {l} em azul"><h3>{l}</h3><p>{desc}</p></article>' for l,desc in b['letras'].items())
+        letters = ''.join(f'<article><img class="preview dark" loading="lazy" src="letra-{l.lower()}.svg" alt="Letra {l} em azul"><h3>{l}</h3><p>{desc}</p></article>' for l,desc in b['letras'].items())
         actions = links.motion('simbolo','Logomarca animada')+links.motion('horizontal','Logotipo animado')
         motion = f"""<section id="movimento"><small>Construção</small><h2>As quatro iniciais</h2>
         <div class="letters">{letters}</div><div class="pair">{actions}</div>
         <p>A animação revela uma inicial de cada vez. Para uma apresentação estática, use o pôster do kit.</p></section>"""
-    demo = player((urls['horizontal-animado.webp'],urls['horizontal-animado.gif']),name+' com destaque de cada inicial','horizontal-poster') if motion else f'<div class="sample"><img src="logotipo-horizontal-original.svg" alt="{name}"></div>'
+    demo = player((urls['horizontal-animado.webp'],urls['horizontal-animado.gif']),name+' com destaque de cada inicial','horizontal-poster') if motion else f'<div class="sample preview"><img src="logotipo-horizontal-original.svg" alt="{name}"></div>'
+    favicon_bg = '' if key in ('livra.me','ndfasimulator','caminus') else ' dark'
+    relief_bg = ' dark' if key=='jeancarloem' else ''
     icons = links.line('favicon.ico','Favicon ICO')+links.sizes('favicon')
     app = links.sizes('app')
     model = links.line(filename_base+'.glb','Modelo 3D · GLB')
@@ -249,6 +251,10 @@ def guide(key, b):
     <h1>{name}</h1><p>{b['conceito']}</p>
     <div class="intro-files">{intro}</div><a href="../historico/">Ver histórico →</a></div>{demo}</section>
     <div class="links local"><a href="#uso">Aplicação</a><a href="#arquivos">Assinaturas</a><a href="#avatares">Avatares</a><a href="#web">Ícones e 3D</a></div>
+    <div class="proof"><label hidden>Fundo das prévias
+    <select id="fundo"><option value="auto">Automático</option><option value="light">Claro</option>
+    <option value="dark">Escuro</option><option value="color">Azul</option></select></label>
+    <p>O fundo de visualização fica só nesta página. Os arquivos têm transparência, exceto os avatares.</p></div>
     {motion}<section id="uso"><small>Diretrizes</small><h2>Aplicação da marca</h2><div class="grid">{rules}</div>
     <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p></section>
     <section id="arquivos"><small>Arquivos oficiais</small><h2>Logotipo e logomarca</h2>
@@ -257,8 +263,10 @@ def guide(key, b):
     <section id="avatares"><h2>Avatares</h2><p>Símbolo centralizado em fundo sólido, com margem para corte circular.</p>
     <div class="avatars">{avatars}</div></section>
     <section id="web"><h2>Ícones e relevo</h2><div class="grid">
-    <div><h3>Favicon</h3>{icons}</div><div><h3>Ícone de aplicativo</h3>{app}</div>
-    <div><img class="relief" src="vista.webp" alt="Vista do relevo" loading="lazy">{model}</div></div>
+    <div><div class="sample preview favicon{favicon_bg}"><img src="favicon-16x16.png" width="16" alt="16 px"><img src="favicon-32x32.png" width="32" alt="32 px"><img src="favicon-64x64.png" width="64" alt="64 px"></div>
+    <h3>Favicon</h3>{icons}</div>
+    <div><div class="sample preview simbolo dark"><img src="icone.svg" alt="Ícone de {name}"></div><h3>Ícone de aplicativo</h3>{app}</div>
+    <div><div class="sample preview relief{relief_bg}"><img src="vista.webp" alt="Vista do relevo" loading="lazy"></div><h3>Relevo</h3>{model}</div></div>
     <h3>Integração em HTML</h3><p>Insira no <code>&lt;head&gt;</code> da página. Para seguir as atualizações, substitua <code>/{version}/</code> por <code>/latest/</code>.</p>
     <pre tabindex="0"><code>{links.examples(for_version)}</code></pre>
     <details><summary>Arquivos complementares</summary>{links.other()}</details></section>"""

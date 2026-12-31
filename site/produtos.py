@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont as Font
 from fontTools.varLib.instancer import instantiateVariableFont
 
 from gerar import brands, edition, tones
-from identidade import bg, pair, render, svg, web
+from identidade import pair, render, svg, web
 
 
 def raster(folder, key):
@@ -25,6 +25,10 @@ def raster(folder, key):
         for fmt in ('png', 'webp'):
             (folder/fmt).mkdir(exist_ok=True)
             art.save(folder/fmt/source.with_suffix('.'+fmt).name, lossless=True)
+    export_icons(folder,key)
+
+
+def export_icons(folder,key):
     icons = folder/'web'
     for icon, sizes in [('favicon', [16,24,32,48,64]), ('app', [180,192,512,1024])]:
         data = (icons/(icon+'.svg')).read_text(encoding='utf8')
@@ -32,8 +36,10 @@ def raster(folder, key):
         for size in sizes:
             path = icons/f'{icon}-{size}'
             if key=='indices' and size==16:
-                # Pixel a pixel do original ajustado à grade.
-                Image.open(path.with_suffix('.png')).save(path.with_suffix('.webp'),lossless=True)
+                # Desenho ajustado à grade, com as mesmas barras e acento do original.
+                small = svg(16,16,'<path fill="#EFF5F4" d="M1 10L5 8V15H1Z M6 5H10V15H6Z M11 9L15 7V15H11Z"/>'
+                            '<path fill="#7BE3BC" d="M6 4L9 1H12L9 4Z"/>','Índices')
+                pair(path,render(small))
                 continue
             if key=='ndfasimulator' and size>16:
                 data = (folder/'svg/simbolo-cor.svg').read_text(encoding='utf8')
@@ -82,7 +88,7 @@ def relief(folder, key, brand):
     target.mkdir(exist_ok=True)
     trimesh.util.concatenate(meshes).export(target/(key.replace('.','-')+'.glb'))
     layers = f'<g fill="{shadow}" stroke="{shadow}" stroke-width=".7">{"".join(sides)}</g>'
-    view = svg(640,512,bg(640,512,'#F5F6F8')+layers+''.join(faces),brand['nome'])
+    view = svg(640,512,layers+''.join(faces),brand['nome'])
     (target/'vista.svg').write_text(view, encoding='utf8')
     pair(target/'vista', render(view,1024))
 

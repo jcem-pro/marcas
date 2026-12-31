@@ -1,5 +1,6 @@
 """Testes de renderização e quadros. Requer as dependências de exportação."""
-from PIL import Image, ImageChops
+from pathlib import Path
+from PIL import Image, ImageChops, ImageSequence
 from identidade import dest, hist, render
 
 
@@ -12,9 +13,40 @@ def same(a,b):
         assert not ImageChops.difference(compose(a),compose(b)).getbbox()
 
 
-for f in dest.rglob("*.png"):
-    peer = dest/"webp"/(f.stem+".webp") if f.parent.name=="png" else f.with_suffix(".webp")
-    same(Image.open(f),Image.open(peer))
+def check_alpha(image, path):
+    alpha=image.convert("RGBA").getchannel("A")
+    expected=(255,255) if path.stem.startswith('avatar-') else (0,255)
+    assert alpha.getextrema()==expected, (path,alpha.getextrema())
+
+
+for folder in sorted(Path('oficial').glob('*/v*')):
+    count=0
+    for f in folder.rglob('*'):
+        if f.suffix=='.svg':
+            check_alpha(render(f.read_text(encoding='utf8'),320),f)
+        elif f.suffix in ('.png','.webp','.gif'):
+            with Image.open(f) as image:
+                for frame in ImageSequence.Iterator(image):
+                    check_alpha(frame,f)
+                if f.suffix=='.png':
+                    peer = folder/"webp"/(f.stem+".webp") if f.parent.name=="png" else f.with_suffix(".webp")
+                    with Image.open(peer) as other:
+                        assert image.size==other.size, f
+                        # WebP pode descartar o RGB invisível dos pixels com alfa zero.
+                        a,b=image.convert('RGBA'),other.convert('RGBA')
+                        diff=ImageChops.difference(a,b)
+                        assert not diff.getchannel('A').getbbox(), f
+                        if diff.getbbox(alpha_only=False):
+                            same(a,b)
+        elif f.suffix=='.ico':
+            with Image.open(f) as ico:
+                assert ico.ico.sizes()=={(s,s) for s in (16,24,32,48,64)},f
+                for size in ico.ico.sizes():
+                    check_alpha(ico.ico.getimage(size),f)
+        else:
+            continue
+        count+=1
+    print(folder,count,'imagens verificadas',flush=True)
 same(render((hist/"01/C-bloco.svg").read_text(encoding='utf8')),
      render((dest/"svg/simbolo-cor.svg").read_text(encoding='utf8')))
 for name in ("simbolo","horizontal"):
@@ -24,15 +56,15 @@ for name in ("simbolo","horizontal"):
         assert im.n_frames==5 and im.info['loop']==0
         for i,l in enumerate("-jcem"):
             im.seek(i)
-            frame=im.convert("RGB")
+            frame=im.convert("RGBA")
             assert im.info["duration"]==[2200,950,950,950,950][i]
             if name=="simbolo":
                 src="simbolo-poster" if not i else "letra-"+l
-                ref=Image.open(anim/(src+".png")).convert("RGB")
+                ref=Image.open(anim/(src+".png")).convert("RGBA")
                 if fmt=="webp":
                     same(frame,ref)
                 else:
-                    assert ImageChops.difference(frame,ref).resize((1,1)).getpixel((0,0)) < (5,5,5)
+                    assert frame.getchannel("A").tobytes()==ref.getchannel("A").point(lambda a: 255 if a>=128 else 0).tobytes()
             elif i:
-                assert frame.crop((0,0,320,320)).tobytes().count(b'\x00\x95\xe3')>500
+                assert frame.crop((0,0,320,320)).tobytes().count(b'\x00\x95\xe3\xff')>500
         print(name,fmt,im.n_frames,"quadros")

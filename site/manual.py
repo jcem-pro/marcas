@@ -69,6 +69,7 @@ for i,(letter,desc) in enumerate(zip("JCEM",[
     "A haste externa liga as três barras do E.",
     "O M deitado usa a base do C. A haste central termina antes da lateral."])):
     x=50+157*i
+    rect(x,267,147,147,night)
     image("animacao/letra-"+letter.lower(),x,267,147,147)
     text(x,447,letter,20,ink,True)
     text(x,478,desc,12,limit=142)
