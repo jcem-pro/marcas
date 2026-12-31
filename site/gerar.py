@@ -95,9 +95,14 @@ def page(dest, title, intro, content, key=''):
 <span class="sign"><img class="day" src="{site}/logomarca-original.svg" alt=""><img class="night" src="{site}/logomarca-original-invertido.svg" alt=""></span>
 <span>Marcas <b>JCEM</b></span></a>
 <nav aria-label="Principal">{nav}</nav>
-<label class="theme"><span class="sr">Tema de cores</span>
-<select id="tema" aria-label="Tema de cores"><option value="auto">Sistema</option><option value="dark">Escuro</option><option value="light">Claro</option></select></label>
-</div></header>
+<div class="preferences">
+<button type="button" id="quadriculado" role="switch" aria-checked="false" hidden>
+<span class="track" aria-hidden="true"></span>Quadriculado</button>
+<button type="button" id="tema" role="switch" aria-label="Tema escuro" aria-checked="false" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+</button>
+</div></div></header>
 <main class="wrap" id="conteudo">{content}</main>
 <footer><div class="wrap"><a href="https://www.jeancarloem.com/">JeanCarloEM ↗</a><a href="{repo}">GitHub ↗</a><a href="{base}">Central de marcas</a><a href="#topo">Voltar ao topo ↑</a></div></footer>
 </body></html>"""
@@ -134,7 +139,7 @@ def history(key, b):
             <p>Projeto {origin['repositorio']} · revisão <code>{origin['commit'][:10]}</code></p>
             <div class="links"><a class="primary" href="../{v}/">Manual {v} →</a>
             <a href="../{v}/kit.zip">Kit ZIP ↓</a><a href="{v}.json">Fontes e hashes</a></div></div>
-            <div class="sample"><img src="../{v}/logotipo-horizontal-original.svg" alt="{b['nome']} · {v}"></div></section>"""
+            <div class="sample preview"><img src="../{v}/logotipo-horizontal-original.svg" alt="{b['nome']} · {v}"></div></section>"""
         page(key+'/historico','Histórico de '+b['nome'],b['origem'],body,key)
         return
     for path in sorted(heritage.rglob('*')):
@@ -153,7 +158,7 @@ def history(key, b):
         body += f'<section><small>Estudo {num}</small><h2>{heading}</h2><div class="grid">'
         for code,title,desc,path in studies:
             badge = '<strong class="badge">Oficial</strong>' if code==b['aprovada'] else ''
-            body += f"""<article><div class="sample study"><img loading="lazy" src="{path}.svg" alt="{code} · {title}"></div>
+            body += f"""<article><div class="sample study preview"><img loading="lazy" src="{path}.svg" alt="{code} · {title}"></div>
             <h3>{code} · {title} {badge}</h3><p>{desc}</p>{downloads(path,title)}</article>"""
         body += '</div><div class="links">'
         if num=='01':
@@ -255,9 +260,8 @@ def guide(key, b):
     <div class="links local"><a href="#uso">Aplicação</a><a href="#arquivos">Assinaturas</a><a href="#avatares">Avatares</a><a href="#web">Ícones e 3D</a></div>
     <div class="proof"><label hidden>Fundo das prévias
     <select id="fundo"><option value="auto">Automático</option><option value="light">Claro</option>
-    <option value="dark">Escuro</option><option value="color">Azul</option>
-    <option value="checker">Quadriculado</option></select></label>
-    <p>Use o quadriculado para ver as áreas transparentes. O seletor muda apenas a prévia. Os avatares mantêm o fundo sólido.</p></div>
+    <option value="dark">Escuro</option><option value="color">Azul</option></select></label>
+    <p>O quadriculado do cabeçalho destaca a transparência em todas as marcas. Os avatares mantêm o fundo sólido.</p></div>
     {motion}<section id="uso"><small>Diretrizes</small><h2>Aplicação da marca</h2><div class="grid">{rules}</div>
     <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p></section>
     <section id="arquivos"><small>Arquivos oficiais</small><h2>Logotipo e logomarca</h2>

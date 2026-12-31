@@ -1,20 +1,59 @@
-// Aplica a preferência antes da primeira pintura. O modo automático acompanha o sistema.
+// Aplica as preferências antes da primeira pintura, inclusive em páginas restauradas.
 (() => {
-  const key = 'jcem-marcas-tema';
+  const themeKey = 'jcem-marcas-tema';
+  const checkerKey = 'jcem-marcas-quadriculado';
+  const root = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: light)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let theme = 'auto';
-  try {
-    const saved = localStorage.getItem(key);
-    if (['light', 'dark'].includes(saved)) theme = saved;
-  } catch { /* A navegação privada pode impedir a persistência. */ }
+  let checked = false;
+  let themeButton, checker, background;
+
   function apply() {
-    document.documentElement.dataset.theme = theme === 'auto' ? (system.matches ? 'light' : 'dark') : theme;
+    const dark = theme === 'auto' ? !system.matches : theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.toggleAttribute('data-checker', checked);
+    if (themeButton) {
+      themeButton.setAttribute('aria-checked', String(dark));
+      themeButton.title = dark ? 'Usar tema claro' : 'Usar tema escuro';
+    }
+    if (checker) checker.setAttribute('aria-checked', String(checked));
+    if (background) background.disabled = checked;
   }
-  apply();
+  function restore() {
+    try {
+      const saved = localStorage.getItem(themeKey);
+      theme = ['light','dark'].includes(saved) ? saved : 'auto';
+      checked = localStorage.getItem(checkerKey) === 'true';
+    } catch { /* Sem acesso ao armazenamento, mantém as opções da página. */ }
+    apply();
+  }
+  function save(key, value) {
+    apply();
+    try { localStorage.setItem(key, value); } catch { /* Uso local nesta página. */ }
+  }
+  restore();
   system.addEventListener('change', apply);
+  window.addEventListener('storage', event => {
+    if ([themeKey, checkerKey, null].includes(event.key)) restore();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore();
+  });
   document.addEventListener('DOMContentLoaded', () => {
-    const background = document.querySelector('#fundo');
+    background = document.querySelector('#fundo');
+    checker = document.querySelector('#quadriculado');
+    themeButton = document.querySelector('#tema');
+    apply();
+    checker.hidden = themeButton.hidden = false;
+    checker.addEventListener('click', () => {
+      checked = !checked;
+      save(checkerKey, String(checked));
+    });
+    themeButton.addEventListener('click', () => {
+      theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      save(themeKey, theme);
+    });
     if (background) {
       background.parentElement.hidden = false;
       background.addEventListener('change', () => {
@@ -53,13 +92,6 @@
         }
       }
     }
-    const menu = document.querySelector('#tema');
-    menu.value = theme;
-    menu.addEventListener('change', () => {
-      theme = menu.value;
-      apply();
-      try { localStorage.setItem(key, theme); } catch { /* Preferência somente nesta página. */ }
-    });
     for (const player of document.querySelectorAll('.player')) {
       const button = player.querySelector('button');
       const image = player.querySelector('img');

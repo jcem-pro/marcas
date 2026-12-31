@@ -16,6 +16,8 @@ O [manual](oficial/jeancarloem/v1/manual.pdf) detalha a inclinação de 45°, o 
 - [Estudo 01](historico/jcem/01) com A Paralelas, B Encaixe e C Bloco. [Estudo 02](historico/jcem/02) com B1, B2, B3, C1, C2 e C3. Os ZIPs históricos preservam as entregas de cada rodada.
 - [Kit de produção](oficial/jeancarloem/v1) com [animações](oficial/jeancarloem/v1/animacao), [ícones](oficial/jeancarloem/v1/web) e [relevo](oficial/jeancarloem/v1/3d).
 
+Os controles do cabeçalho valem para todo o catálogo. Na primeira visita, o tema segue o sistema e o quadriculado fica desligado. Use o sol e a lua para alternar entre claro e escuro. O navegador guarda cada preferência separadamente entre páginas e visitas. Com o quadriculado ativo, o seletor local de fundo fica suspenso e os avatares conservam as cores de fundo.
+
 ## Marcas de produtos
 
 | Identidade | Manual | Fontes por edição |
