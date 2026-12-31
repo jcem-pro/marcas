@@ -81,6 +81,16 @@ p+p{margin-top:1em}
 :root[data-preview=light]{--preview-bg:#fff}
 :root[data-preview=dark]{--preview-bg:#080e13}
 :root[data-preview=color]{--preview-bg:#376b94}
+:root[data-preview=checker] .preview{
+  --square:#cdd1d5;
+  background-color:#f4f5f6;
+  background-image:conic-gradient(var(--square) 25%,transparent 0 50%,var(--square) 0 75%,transparent 0);
+  background-size:24px 24px;
+}
+:root[data-preview=checker] .preview.dark{
+  --square:#444c58;
+  background-color:#303640;
+}
 .sample.favicon{display:flex;align-items:center;justify-content:center;gap:1rem}
 .sample.favicon img{width:revert}
 .sample.relief img{height:100%;width:100%;min-height:0}

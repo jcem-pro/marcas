@@ -170,10 +170,12 @@ def history(key, b):
 
 def figure(kind,label,tone,links):
     stem = kind+'-'+tone
-    dark = ' dark' if kind!='avatar' and tone in ('branca','inversa') else ''
+    preview = '' if kind=='avatar' else ' preview'
+    if preview and tone in ('branca','inversa'):
+        preview += ' dark'
     caption = tones[tone] if kind=='avatar' else label
     alt = label+' · '+tones[tone]
-    return f"""<figure><div class="sample preview {kind}{dark}"><img loading="lazy" src="{links.urls[stem+'.svg']}" alt="{alt}"></div>
+    return f"""<figure><div class="sample {kind}{preview}"><img loading="lazy" src="{links.urls[stem+'.svg']}" alt="{alt}"></div>
     <figcaption>{caption}</figcaption>{links.sizes(stem)}</figure>"""
 
 
@@ -253,8 +255,9 @@ def guide(key, b):
     <div class="links local"><a href="#uso">Aplicação</a><a href="#arquivos">Assinaturas</a><a href="#avatares">Avatares</a><a href="#web">Ícones e 3D</a></div>
     <div class="proof"><label hidden>Fundo das prévias
     <select id="fundo"><option value="auto">Automático</option><option value="light">Claro</option>
-    <option value="dark">Escuro</option><option value="color">Azul</option></select></label>
-    <p>O seletor altera apenas a prévia. Os logotipos e as logomarcas têm fundo transparente em todas as versões.</p></div>
+    <option value="dark">Escuro</option><option value="color">Azul</option>
+    <option value="checker">Quadriculado</option></select></label>
+    <p>Use o quadriculado para ver as áreas transparentes. O seletor muda apenas a prévia. Os avatares mantêm o fundo sólido.</p></div>
     {motion}<section id="uso"><small>Diretrizes</small><h2>Aplicação da marca</h2><div class="grid">{rules}</div>
     <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p></section>
     <section id="arquivos"><small>Arquivos oficiais</small><h2>Logotipo e logomarca</h2>
