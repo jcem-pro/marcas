@@ -96,8 +96,8 @@ for i,(name,color) in enumerate([("Tinta",ink),("Noite",night),("Amarelo",yellow
 for i,tone in enumerate(["cor","inversa","preta","branca","cinza"]):
     image("png/avatar-"+tone,50+i*125,391,117,117)
 text(50,556,"Fundos e versões",19,ink,True)
-text(50,590,"Use tinta em fundo claro. Em fundo escuro, prefira o símbolo amarelo e o nome branco. Reserve o azul para destacar as iniciais. Os avatares têm fundo sólido e margem para o corte circular.")
-text(50,681,"Use preto e branco em uma tinta. A versão cinza admite retícula. Evite fundos de pouco contraste, contornos, distorções e mudanças de ângulo.")
+text(50,590,"Use tinta em fundo claro. Em fundo escuro, prefira o símbolo amarelo e o nome branco. As assinaturas e o símbolo têm fundo transparente. Os avatares invertidos usam fundo preto sólido.")
+text(50,681,"A paleta bitonal permite usar só preto ou só branco. A versão cinza admite retícula. Preserve a margem dos avatares para o corte circular.")
 pdf.showPage()
 start(5,"Movimento e arquivos",True)
 image("animacao/horizontal-poster",50,185,620,157)

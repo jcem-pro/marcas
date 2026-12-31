@@ -38,7 +38,14 @@ def check_image(file):
     if file.suffix=='.png':
         require(data.startswith(b'\x89PNG\r\n\x1a\n'), file)
     if file.suffix=='.svg':
-        ET.fromstring(data)
+        svg=ET.fromstring(data)
+        if file.stem.startswith('avatar-'):
+            background=svg.find('{*}rect')
+            require(background is not None,file)
+            if file.stem.endswith(('-invertido','-inversa','-branca')):
+                require(background.get('fill')=='#000000',file)
+            elif file.stem in ('avatar-bitonal','avatar-preta'):
+                require(background.get('fill')=='#FFFFFF',file)
 
 
 def check_signature(path, official):

@@ -14,9 +14,25 @@ def same(a,b):
 
 
 def check_alpha(image, path):
-    alpha=image.convert("RGBA").getchannel("A")
-    expected=(255,255) if path.stem.startswith('avatar-') else (0,255)
-    assert alpha.getextrema()==expected, (path,alpha.getextrema())
+    rgba=image.convert("RGBA")
+    alpha=rgba.getchannel("A")
+    kind,_,variant=path.stem.partition('-')
+    tone=variant.split('-')[0]
+    if kind=='avatar':
+        assert alpha.getextrema()==(255,255), path
+        if tone in ('inversa','branca','preta'):
+            bg=255 if tone=='preta' else 0
+            for x in (0,rgba.width-1):
+                for y in (0,rgba.height-1):
+                    assert rgba.getpixel((x,y))==(bg,bg,bg,255), path
+        return
+    assert alpha.getextrema()==(0,255), (path,alpha.getextrema())
+    if kind in ('simbolo','horizontal','vertical') and tone in ('preta','branca'):
+        # Uma única tinta nos pixels visíveis, inclusive nas bordas suavizadas.
+        ink=255 if tone=='branca' else 0
+        colors=rgba.convert('RGB')
+        colors.paste((ink,ink,ink),mask=alpha.point(lambda a: 0 if a else 255))
+        assert colors.getextrema()==((ink,ink),)*3, path
 
 
 for folder in sorted(Path('oficial').glob('*/v*')):

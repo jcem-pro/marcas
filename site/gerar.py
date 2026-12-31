@@ -254,13 +254,14 @@ def guide(key, b):
     <div class="proof"><label hidden>Fundo das prévias
     <select id="fundo"><option value="auto">Automático</option><option value="light">Claro</option>
     <option value="dark">Escuro</option><option value="color">Azul</option></select></label>
-    <p>O fundo de visualização fica só nesta página. Os arquivos têm transparência, exceto os avatares.</p></div>
+    <p>O seletor altera apenas a prévia. Os logotipos e as logomarcas têm fundo transparente em todas as versões.</p></div>
     {motion}<section id="uso"><small>Diretrizes</small><h2>Aplicação da marca</h2><div class="grid">{rules}</div>
     <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p></section>
     <section id="arquivos"><small>Arquivos oficiais</small><h2>Logotipo e logomarca</h2>
     <p>A logomarca é o símbolo isolado. O logotipo combina símbolo e nome. Abra PNG ou WebP para escolher a resolução. Clique no formato ou tamanho para baixar.</p>
+    <p>A paleta bitonal admite preto e branco. O desenho usa só preto na versão bitonal e só branco na bitonal invertida. Os espaços livres continuam transparentes.</p>
     <p>Copie a URL de <strong>{version}</strong> para fixar esta edição ou de <strong>latest</strong> para acompanhar a mais recente.</p>{samples}</section>
-    <section id="avatares"><h2>Avatares</h2><p>Símbolo centralizado em fundo sólido, com margem para corte circular.</p>
+    <section id="avatares"><h2>Avatares</h2><p>O fundo sólido faz parte do arquivo. Os avatares invertidos têm fundo preto. Para usar o símbolo sem fundo, escolha a <a href="#arquivos">logomarca</a>.</p>
     <div class="avatars">{avatars}</div></section>
     <section id="web"><h2>Ícones e relevo</h2><div class="grid">
     <div><div class="sample preview favicon{favicon_bg}"><img src="favicon-16x16.png" width="16" alt="16 px"><img src="favicon-32x32.png" width="32" alt="32 px"><img src="favicon-64x64.png" width="64" alt="64 px"></div>

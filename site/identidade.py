@@ -24,7 +24,7 @@ layers = dict(zip("JCEM", highlights, strict=True))
 assert len(set(layers.values())) == 4
 night, yellow, blue, ink = "#080E13", "#FFF100", "#0095E3", "#0B192D"
 tones = {
-    "cor": (ink, ink, "#FFFFFF"), "inversa": (yellow, "#FFFFFF", night),
+    "cor": (ink, ink, "#FFFFFF"), "inversa": (yellow, "#FFFFFF", "#000000"),
     "preta": ("#000000", "#000000", "#FFFFFF"), "branca": ("#FFFFFF", "#FFFFFF", "#000000"),
     "cinza": ("#525960", "#525960", "#EEEEEE")
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>Caminus</title><rect width="100" height="100" fill="#101722"/><g transform="translate(16 16) scale(0.2361111111111111)">
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>Caminus</title><rect width="100" height="100" fill="#000000"/><g transform="translate(16 16) scale(0.2361111111111111)">
 <title>Caminus</title>
 <g transform="translate(0 0)"><path fill="#F6CE84" fill-rule="evenodd" d="M144 0a144 144 0 1 0 0 288a144 144 0 1 0 0 -288Z"/><path fill="#193B34" d="M152 74H115C74 74 42 106 42 147S74 220 115 220C140 220 156 210 173 190L228 125V139H252V68H181V95H211L149 169C137 183 128 188 115 188C92 188 75 170 75 147S92 106 115 106H152Z"/></g>
 
