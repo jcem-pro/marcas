@@ -1,0 +1,343 @@
+{
+  "repositorio": "JeanCarloEM/egwSearch",
+  "commit": "33fd2f3376bf97011a7161c1b5e7af431d1e0440",
+  "apresentacao": "cbc3eb1765330bce665b46123278414bb50d4649",
+  "arvore": "15a4047d3214d3617028340f9c3f338af03dfebc",
+  "data": "2027-01-02",
+  "aprovada": "c-prisma",
+  "propostas": [
+    {
+      "pasta": "a-vigilia",
+      "nome": "A · Vigília",
+      "descricao": "O espaço no centro da chama acompanha a dobra do livro. A assinatura usa Noto Serif regular, em verde e âmbar."
+    },
+    {
+      "pasta": "b-margem",
+      "nome": "B · Margem",
+      "descricao": "Um marcador coral interrompe a haste do B e indica onde retomar a leitura. O nome usa Noto Sans em negrito."
+    },
+    {
+      "pasta": "c-prisma",
+      "nome": "C · Prisma",
+      "descricao": "Quatro folhas em ameixa emolduram uma estrela em cobre. O nome aparece em versais espaçadas de Noto Serif."
+    }
+  ],
+  "fontes": [
+    {
+      "arquivo": "constructor/prototipos/berelume/IDENTIDADE.md",
+      "local": "01/IDENTIDADE.md",
+      "sha256": "2d456021da6bd296b8705016fd875c69f63d5416f72b816de96f0ed204410690",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/assinatura-claro.svg",
+      "local": "01/a-vigilia/assinatura-claro.svg",
+      "sha256": "604265a20b0868f17e6df0bc9a6a5c420057fbdbd064f30a2aa0c6548615be3b",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/assinatura-escuro.svg",
+      "local": "01/a-vigilia/assinatura-escuro.svg",
+      "sha256": "5add01957f18e69fcf2650b7f18d32183575d9e9fa8337cfe99eff2ea0447e0f",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/assinatura-monocromatico.svg",
+      "local": "01/a-vigilia/assinatura-monocromatico.svg",
+      "sha256": "96726c9ddf9fe6e822ede413e32d1828970fcc2e8d6184fa846b64a59331e778",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/favicon.ico",
+      "local": "01/a-vigilia/favicon.ico",
+      "sha256": "64684622631758886869d01a1439c8785a4342908f5820a1e4153c928c9e0217",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/favicon.svg",
+      "local": "01/a-vigilia/favicon.svg",
+      "sha256": "a236fff136cab23be5ebf2dfa19c85ec70fe1b4fcc8cb8e6ce2cfd76c70280a7",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/icone-512.png",
+      "local": "01/a-vigilia/icone-512.png",
+      "sha256": "8462ec5c05a021cc3784d38bb191acddb710fc5a81080640ac6f21c834bc7d4c",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/icone.svg",
+      "local": "01/a-vigilia/icone.svg",
+      "sha256": "a9963f7d417d7de073b8909cf134e6c52ddf829196e70455ec024a4080ce4221",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/paleta.css",
+      "local": "01/a-vigilia/paleta.css",
+      "sha256": "e95091269efde9193d39666defd19eb039eeefb248ee9a2f7b4b2aacb66d4e39",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/simbolo-claro.svg",
+      "local": "01/a-vigilia/simbolo-claro.svg",
+      "sha256": "559cf5ce2634f4db214447226fbca3aa6137ec877fb197d450214fe37298bcce",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/simbolo-escuro.svg",
+      "local": "01/a-vigilia/simbolo-escuro.svg",
+      "sha256": "8eeb1bb1dc264a9a1beca347ad90b61d4cbe9e8b0fdfac76df12c2f94c1a46c2",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/simbolo-monocromatico.svg",
+      "local": "01/a-vigilia/simbolo-monocromatico.svg",
+      "sha256": "91c8043218cfc8509be4cba957111f5411f2cdfe8d4aada70920443dac75b11a",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/simbolo.glb",
+      "local": "01/a-vigilia/simbolo.glb",
+      "sha256": "e0074e803f2df2030b00b09c6789796486477a4dacf656914f63911cf78b2408",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/vertical-claro.svg",
+      "local": "01/a-vigilia/vertical-claro.svg",
+      "sha256": "10c368a7572479276e144a5d6d8ed8af7153499091589ba114380d766beebfb3",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/vertical-escuro.svg",
+      "local": "01/a-vigilia/vertical-escuro.svg",
+      "sha256": "012f78a7c5feb4e9be4eee71be9288c0788e93785679b8a619ede5dbaab6fcaa",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/vertical-monocromatico.svg",
+      "local": "01/a-vigilia/vertical-monocromatico.svg",
+      "sha256": "6f5d796fadacb4f0ba38a80636b9f69ad65162d4c457b3737c42ae45c96e5218",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/a-vigilia/volume.jpg",
+      "local": "01/a-vigilia/volume.jpg",
+      "sha256": "f9867875c26db6c1e608a3df5f436ad494806c6d5b3d217ae25be1741357e112",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/assinatura-claro.svg",
+      "local": "01/b-margem/assinatura-claro.svg",
+      "sha256": "41e506fe7e6d54c5fa3bb3cab9da1ab2308a07cf200041de02a1795cf100404f",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/assinatura-escuro.svg",
+      "local": "01/b-margem/assinatura-escuro.svg",
+      "sha256": "b81360964c9280ff14202a46659a3dc90f4a63890f2f7bb58f8b2fece9255c70",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/assinatura-monocromatico.svg",
+      "local": "01/b-margem/assinatura-monocromatico.svg",
+      "sha256": "cd9ed329e1f302e0d9ee4da9b45bcf4229acf153aeadefc3c60667ef6f5ebd76",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/favicon.ico",
+      "local": "01/b-margem/favicon.ico",
+      "sha256": "8f108cd08e70358c52c47cd046e80f4046393dcf64083021f3c465911e3d25bf",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/favicon.svg",
+      "local": "01/b-margem/favicon.svg",
+      "sha256": "9a725aa4850ce4a4055dbc0dba8bc880eed506f5b0bc4bf4f1bbd288e8b56a76",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/icone-512.png",
+      "local": "01/b-margem/icone-512.png",
+      "sha256": "a183c976d1fea137018d7bc0990b950c667748d3863cf98ebff9a17d145ebe70",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/icone.svg",
+      "local": "01/b-margem/icone.svg",
+      "sha256": "549311618d96704f56c41fb17455f6dfb897abe826fb69f0978088d3c46bfe08",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/paleta.css",
+      "local": "01/b-margem/paleta.css",
+      "sha256": "779f9ddde6b10594449f6ae656206866b13914d09796ff5d1be6e9526121ffd5",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/simbolo-claro.svg",
+      "local": "01/b-margem/simbolo-claro.svg",
+      "sha256": "d3e886a1ec1bbce717572cc72c4633f6cef621bfb46e5048fe6e8ec844094c52",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/simbolo-escuro.svg",
+      "local": "01/b-margem/simbolo-escuro.svg",
+      "sha256": "2c6843bf6644f1a308d956955cdebfe70dcf1bddcc4afa7df4577691e0763edc",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/simbolo-monocromatico.svg",
+      "local": "01/b-margem/simbolo-monocromatico.svg",
+      "sha256": "e9d7eea6c3fb00058f2e3083593901e45f7757e6195547fc0ebce044bc75e256",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/simbolo.glb",
+      "local": "01/b-margem/simbolo.glb",
+      "sha256": "16328448830a7b6ef9e6f6b096d72469837916f7e6d2815c8a5dd59c42035bd6",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/vertical-claro.svg",
+      "local": "01/b-margem/vertical-claro.svg",
+      "sha256": "e05e877480066ac039b3d21ac96b78207d5b8ef040664c9768df01485deda937",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/vertical-escuro.svg",
+      "local": "01/b-margem/vertical-escuro.svg",
+      "sha256": "bb70705cc2824a6503b33a31dd8bae89b8ba83791d40575dcdbac0e6df3a36b2",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/vertical-monocromatico.svg",
+      "local": "01/b-margem/vertical-monocromatico.svg",
+      "sha256": "a04cd0dd549fd46d38ad77ab312fae0cd73ae452563320d037d5246d8212d733",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/b-margem/volume.jpg",
+      "local": "01/b-margem/volume.jpg",
+      "sha256": "35367d77cc8e5128655ced1acfaabcbd0fbbcfa06751799cd7e52f7b5944fcb3",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/assinatura-claro.svg",
+      "local": "01/c-prisma/assinatura-claro.svg",
+      "sha256": "5c69104dec537cca24be219d13ae04c61906c7d6e6d7e1733ceccfb7f31b50dd",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/assinatura-escuro.svg",
+      "local": "01/c-prisma/assinatura-escuro.svg",
+      "sha256": "1b4689e0989dbcb78191646484adbb57be67a5069f96719c0d08aabef558b5bd",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/assinatura-monocromatico.svg",
+      "local": "01/c-prisma/assinatura-monocromatico.svg",
+      "sha256": "1efc36e89593d77809f69c5a7085f8fa46e02106e41991bc588c6d45791116c3",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/favicon.ico",
+      "local": "01/c-prisma/favicon.ico",
+      "sha256": "80af3fa7cbb32165a99dbcdd5e6a9afbe37c492aec4b93701074891dd81eabc3",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/favicon.svg",
+      "local": "01/c-prisma/favicon.svg",
+      "sha256": "7d3ce9bc504ef956b13abfb954e884adaa6de991bd8cd98ac072604d04aa1810",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/icone-512.png",
+      "local": "01/c-prisma/icone-512.png",
+      "sha256": "94bbaaae5b7c18744862e8c3c17751c64c3d6873a7894950ceb84237e23222fb",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/icone.svg",
+      "local": "01/c-prisma/icone.svg",
+      "sha256": "f4e9b0aa64e19fd43b1649434b7759170388855b30b999c681816008ab0aec9e",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/paleta.css",
+      "local": "01/c-prisma/paleta.css",
+      "sha256": "c41e9e5338ccf440bbeffd446ec95cab0165e0b7872c24c50efd8649c82964ec",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/simbolo-claro.svg",
+      "local": "01/c-prisma/simbolo-claro.svg",
+      "sha256": "f39a892b00791997318c94dc08cce077047930c7029959483015ea7a54e2d624",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/simbolo-escuro.svg",
+      "local": "01/c-prisma/simbolo-escuro.svg",
+      "sha256": "92ecebd3d8f3d888e1829d6f3fff75c7e190fd3dc24881a8392884b0c4f8b881",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/simbolo-monocromatico.svg",
+      "local": "01/c-prisma/simbolo-monocromatico.svg",
+      "sha256": "c7214316ab97dfc501142fa6b7fb35ea59913305c39900c7a85955fafcf02809",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/simbolo.glb",
+      "local": "01/c-prisma/simbolo.glb",
+      "sha256": "3213c1cf14bf43388cfc60ae832168446ae54a8741396c7126fd996f9fd863f9",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/vertical-claro.svg",
+      "local": "01/c-prisma/vertical-claro.svg",
+      "sha256": "85a48fae3a8c775f88f734afc9c5e418992e9e41a12cecd36b07fd57c9aea776",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/vertical-escuro.svg",
+      "local": "01/c-prisma/vertical-escuro.svg",
+      "sha256": "02bb08679332c90d318f48c848cf92a145f0b566bea15fe28f8106eb5ab86467",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/vertical-monocromatico.svg",
+      "local": "01/c-prisma/vertical-monocromatico.svg",
+      "sha256": "1f694d96cc2d0c5e7291a9087c618f63647f50cd92aab106498fab739f824cf2",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/c-prisma/volume.jpg",
+      "local": "01/c-prisma/volume.jpg",
+      "sha256": "ec37d15294219aad2ccbb4a5dfe3cb58988ea0d6f377f48a2f4ec9bde3d36c8f",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/comparacao.jpg",
+      "local": "01/comparacao.jpg",
+      "sha256": "a59350132d715ed1e157e4ecf56c27d00b9bf09ad7eacddbdcc2f5ec5e5cb394",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/temas.jpg",
+      "local": "01/temas.jpg",
+      "sha256": "53c53bf0251f54dc67f8017766ff7e092329a5bcf0a974ec404feee6ad1c7e94",
+      "commit": "cbc3eb1765330bce665b46123278414bb50d4649"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/HISTORICO.md",
+      "local": "decisao/HISTORICO.md",
+      "sha256": "539f78feee5227271b95b0cb9f50a256c6ac5a94e55c2d49317ed721b7dfd062"
+    },
+    {
+      "arquivo": "constructor/prototipos/berelume/IDENTIDADE.md",
+      "local": "decisao/IDENTIDADE.md",
+      "sha256": "e4a922b57a8472365b61a6e244270396ff185adee0ae38a0650f0dad1bae7f4b"
+    }
+  ]
+}

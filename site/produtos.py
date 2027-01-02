@@ -133,13 +133,14 @@ def manual(folder, key, b):
         pdf.drawImage(str(folder/'png'/(stem+'.png')),x,820-y-h,w,h,
                       mask='auto',preserveAspectRatio=True,anchor='c')
 
-    for page in (1,2):
+    pages = 3 if (key,b['versao'])==('berelume','1') else 2
+    for page in range(1,pages+1):
         label(46,b['nome']+'    /    Identidade visual    ·    v'+b['versao'],12,800)
-        label(46,f'0{page} / 02',11,x=530)
+        label(46,f'0{page} / 0{pages}',11,x=530)
         block(44,64,532,1,'#CDD3DB')
         if page==1:
             image('horizontal-cor',76,108,468,146)
-            block(0,286,620,226,ink)
+            block(0,286,620,226,b['paleta'].get('Fundo escuro',ink))
             image('horizontal-inversa',76,321,468,156)
             label(569,b['titulo'],28,800)
             label(604,b['conceito'])
@@ -148,16 +149,34 @@ def manual(folder, key, b):
                 block(x,682,100,38,color)
                 label(740,name,10,800,x=x)
                 label(756,color,10,x=x)
-        else:
+        elif page==2:
             image('vertical-cor',44,94,218,150)
             for i,tone in enumerate(tones):
                 image('avatar-'+tone,296+57*i,146,51,51)
             y = 300
             for title,field in [('Área livre','margem'),('Redução','reducao'),
-                                (b['fonte'],'tipografia'),('Uso da cor','uso')]:
+                                (b['fonte'],'tipografia'),('Uso da cor','uso'),('Texto alternativo','acessibilidade')]:
+                if field not in b:
+                    continue
                 label(y,title,18,800)
                 y = label(y+28,b[field])+42
             assert y<815, key
+        else:
+            label(119,'Cores da interface',28,800)
+            label(154,'Use a folha paleta.css do kit. Aplique data-tema="escuro" para trocar o tema. O favicon SVG segue a preferência do navegador.')
+            from berelume import themes
+            for x,mode,theme,colors in themes(folder):
+                block(x,214,258,123,colors['Fundo'])
+                image('horizontal-'+theme,x+25,244,208,63)
+                label(377,mode,18,800,x=x)
+                for i,(role,value) in enumerate(colors.items()):
+                    y = 402+32*i
+                    block(x-0.5,y-0.5,24,22,'#CDD3DB')
+                    block(x,y,23,21,value)
+                    label(y+15,role,12,x=x+33)
+                    label(y+15,value,12,800,x=x+166)
+            label(706,'Links e botões',18,800)
+            label(735,'Use a cor de ação nos links. Nos botões, combine o fundo de ação com o texto sobre ação. Para realçar palavras, use a cor de destaque.')
         label(795,f'marcas.jcem.pro/{key}/v{b["versao"]}/',10)
         pdf.showPage()
     pdf.save()
@@ -174,8 +193,12 @@ if __name__=='__main__':
             folder = Path('oficial')/key/v
             b = edition(brand,v)
             print(key,v,flush=True)
+            if (key,v)==('berelume','v1'):
+                from berelume import prisma
+                prisma(folder)
+            else:
+                relief(folder,key,b)
             raster(folder,key)
-            relief(folder,key,b)
             if not b.get('pdf_original'):
                 manual(folder,key,b)
             css = '/* '+brand['nome']+' */\n:root {\n'

@@ -37,11 +37,18 @@ Os controles do cabeçalho valem para todo o catálogo. Na primeira visita, o te
 | FormulaKit | [v1](https://marcas.jcem.pro/formulakit/v1/) | [Função](historico/formulakit/v1.json) |
 | Caminus | [v1](https://marcas.jcem.pro/caminus/v1/) | [Caminho](historico/caminus/v1.json) |
 | Índices | [v1](https://marcas.jcem.pro/indices/v1/) | [Acento](historico/indices/v1.json) |
+| Berelume | [v1](https://marcas.jcem.pro/berelume/v1/) | [Prisma](historico/berelume/v1.json) |
 | Appmite | [v1](https://marcas.jcem.pro/appmite/v1/) e [v2](https://marcas.jcem.pro/appmite/v2/) | [Nexo](historico/appmite/v1.json) e [Élitro](historico/appmite/v2.json) |
 
 Cada registro de origem indica a revisão do projeto e os hashes dos arquivos consultados, incluindo saídas de geração local. O manifesto da edição identifica os arquivos distribuídos pela central. As aplicações que faltavam nos projetos foram derivadas para o catálogo. Os nomes descritivos de desenho, os limites sugeridos e as cores auxiliares complementam os manuais onde não havia especificação. A referência do FormulaKit é o cabeçalho HTML e CSS do construtor. O Appmite conserva a sequência de versões do produto.
 
 Os vetores em curvas são os mestres. Para regenerar PNG, WebP, ícones, CSS de cores, relevos e PDFs complementares, use as dependências de exportação e execute `python site/produtos.py marca/vN`. Preserve os PDFs originais de SiteMath, Caminus e Appmite e a grade de 16 px de Índices. As assinaturas funcionam sem instalar fontes. Distribua somente fontes licenciadas para redistribuição e inclua a licença em cada kit que trouxer arquivos de fonte.
+
+### Berelume · Prisma
+
+O [manual](https://marcas.jcem.pro/berelume/latest/) e o [kit oficial](https://marcas.jcem.pro/berelume/latest/kit.zip) seguem a escolha de C · Prisma em 2 de janeiro de 2027. O [histórico](https://marcas.jcem.pro/berelume/historico/) mostra as três rodadas de nomes e os estudos Vigília, Margem e Prisma. O [acervo histórico](https://marcas.jcem.pro/berelume/historico/acervo-v1.zip) reúne os 51 arquivos da apresentação, os dois documentos da decisão e o registro de revisões e hashes. As prévias WebP da central ficam fora desse ZIP.
+
+Para reexportar, execute `python site/produtos.py berelume/v1` e `python site/arquivos.py berelume/v1`. O primeiro comando recupera de [Prisma](historico/berelume/01/c-prisma) os vetores, a paleta de interface e o GLB originais. Gera também as versões branca e cinza, os avatares, os ícones de vários tamanhos, a vista do modelo e o PDF. A [decisão](historico/berelume/decisao/HISTORICO.md) e o [guia aprovado](historico/berelume/decisao/IDENTIDADE.md) conservam os links relativos do projeto de origem.
 
 ## Norma de publicação
 

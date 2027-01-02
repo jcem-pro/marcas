@@ -1,0 +1,23 @@
+/* JeanCarloEM · https://github.com/JeanCarloEM/egwSearch · MPL-2.0 https://www.mozilla.org/MPL/2.0/ · RCF §1 · FT-047 · Berelume */
+
+:root {
+  --berelume-fundo: #FAF8F0;
+  --berelume-superficie: #FFFFFF;
+  --berelume-texto: #122F30;
+  --berelume-acao: #075C56;
+  --berelume-destaque: #A04C10;
+  --berelume-lume: #ECA135;
+  --berelume-separador: #D1E2DA;
+  --berelume-sobre-acao: #FFFFFF;
+}
+
+[data-tema="escuro"] {
+  --berelume-fundo: #0B2224;
+  --berelume-superficie: #123032;
+  --berelume-texto: #F5F4E9;
+  --berelume-acao: #81D9C3;
+  --berelume-destaque: #FFC16A;
+  --berelume-lume: #FFBF56;
+  --berelume-separador: #264C4C;
+  --berelume-sobre-acao: #0B2224;
+}

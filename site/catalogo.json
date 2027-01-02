@@ -293,6 +293,31 @@
         }
       }
     },
+    "berelume": {
+      "nome": "Berelume",
+      "tipo": "Pesquisa documental",
+      "historico": "berelume",
+      "versoes": {
+        "v1": {
+          "titulo": "Prisma",
+          "conceito": "Berelume reúne Bereia e lume. Em Atos 17:11, os bereanos conferiam nas Escrituras o que ouviam. As quatro folhas em torno da estrela representam a luz que vem de ler cada passagem em contexto.",
+          "paleta": {
+            "Ameixa": "#702E58",
+            "Cobre": "#DB7641",
+            "Rosé": "#F1AFD3",
+            "Lume": "#FFA767",
+            "Fundo escuro": "#241625"
+          },
+          "fonte": "Noto Serif Regular",
+          "tipografia": "Mantenha as versais espaçadas da assinatura em curvas. Em texto corrido, escreva Berelume. Na interface, use Noto Sans.",
+          "margem": "Deixe em cada lado pelo menos um quinto da largura do símbolo. Preserve os vãos entre as quatro folhas e a estrela.",
+          "reducao": "Use o símbolo a partir de 32 px. Para abas pequenas, use o favicon com a estrela em cobre reforçado. O SVG acompanha o tema do navegador.",
+          "uso": "Em fundo claro, use folhas em ameixa, estrela em cobre e nome em #382038. Em fundo escuro, use rosé, lume e nome em #FFF4EB. Reserve a cor do lume para a marca e os detalhes decorativos.",
+          "acessibilidade": "Use “Berelume” como texto alternativo da assinatura. Se o nome já aparecer ao lado da imagem, deixe o atributo alt vazio.",
+          "origem": "Em 2 de janeiro de 2027, o projeto antes chamado egwSearch aprovou C · Prisma na FT-047. A escolha inclui as assinaturas, o símbolo, os ícones, o modelo 3D e os dois temas da interface."
+        }
+      }
+    },
     "appmite": {
       "nome": "Appmite",
       "tipo": "Interfaces web",

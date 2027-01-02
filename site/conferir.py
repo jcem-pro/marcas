@@ -81,6 +81,26 @@ def frame_times(data):
     return times
 
 
+def check_proposals(history, version, source, brand):
+    trace = (history/'index.html').read_text(encoding='utf8')
+    archive = root/'historico'/brand['historico']
+    records = source['fontes']
+    with ZipFile(history/f'acervo-{version}.zip') as z:
+        require(len(z.namelist())==len(records)+1,version)
+        require(json.loads(z.read(version+'.json'))==source,version)
+        for entry in records:
+            path = archive/entry['local']
+            require(sha256(z.read(entry['local'])).hexdigest()==entry['sha256'],path)
+            if path.suffix in ('.svg','.png'):
+                check_image(path.with_suffix('.webp'))
+    selected = [p for p in source['propostas'] if p['pasta']==source['aprovada']]
+    require(len(selected)==1 and selected[0]['nome'].endswith(brand['versoes'][version]['titulo']),version)
+    for study in source['propostas']:
+        preview = '01/'+study['pasta']+'/assinatura-claro.webp'
+        require(study['nome'] in trace and preview in trace,study)
+        require((history/preview).read_bytes()==(archive/preview).read_bytes(),preview)
+
+
 require((out/'CNAME').read_text().strip()==host, 'CNAME')
 for page in out.rglob('*.html'):
     Links().feed(page.read_text(encoding='utf8'))
@@ -214,6 +234,8 @@ for key,brand in brands.items():
             require(len(source['commit'])==40 and source['fontes'],key)
             for entry in source['fontes']:
                 require(len(bytes.fromhex(entry['sha256']))==32,entry)
+            if 'propostas' in source:
+                check_proposals(history,v,source,brand)
         print(key,'latest =',ids[0],len(ids),'edições conferidas')
         continue
     for file in history.rglob('*'):

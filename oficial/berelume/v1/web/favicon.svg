@@ -1,0 +1,9 @@
+<!-- JeanCarloEM · https://github.com/JeanCarloEM/egwSearch · MPL-2.0 https://www.mozilla.org/MPL/2.0/ · RCF §1 · FT-047 · Berelume -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 100 100" role="img"><title>Berelume</title>
+<style>@media(prefers-color-scheme:dark){path{fill:#F1AFD3}path:last-of-type{fill:#FFA767}}</style>
+<path fill="#702E58" d="M54 2 C76 7 93 24 98 46 C71 43 57 29 54 2 Z"/>
+<path fill="#702E58" d="M98 54 C93 76 76 93 54 98 C57 71 71 57 98 54 Z"/>
+<path fill="#702E58" d="M46 98 C24 93 7 76 2 54 C29 57 43 71 46 98 Z"/>
+<path fill="#702E58" d="M2 46 C7 24 24 7 46 2 C43 29 29 43 2 46 Z"/>
+<path fill="#BF5220" d="M50 21 C55 41 59 45 79 50 C59 55 55 59 50 79 C45 59 41 55 21 50 C41 45 45 41 50 21 Z"/>
+</svg>

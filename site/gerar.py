@@ -124,6 +124,49 @@ def player(stem, label, poster=None):
     </picture><button type="button" hidden>Reproduzir animação</button></div>"""
 
 
+def proposals(heritage, folder, source, origin):
+    """O ZIP histórico usa apenas os originais inventariados e seu registro de origem."""
+    version = source.stem
+    files = [(source,source.name)]
+    for entry in origin['fontes']:
+        path = heritage/entry['local']
+        if not path.resolve().is_relative_to(heritage) or path.is_symlink():
+            raise ValueError(path)
+        files.append((path,entry['local']))
+    bundle(folder/f'acervo-{version}.zip',files)
+    cards = ''
+    for study in origin['propostas']:
+        name = study['pasta']
+        status = 'Aprovada' if name==origin['aprovada'] else 'Alternativa'
+        preview = f'01/{name}/assinatura-claro.webp'
+        copy(heritage/preview,folder/preview)
+        cards += f"""<article><div class="sample preview"><img src="{preview}" alt="{study['nome']}"></div>
+        <h3>{study['nome']}</h3><small>{status}</small><p>{study['descricao']}</p></article>"""
+    for board in ('comparacao.jpg','temas.jpg'):
+        copy(heritage/'01'/board,folder/'01'/board)
+    rounds = {}
+    decision = (heritage/'decisao/HISTORICO.md').read_text(encoding='utf8')
+    for row in decision.splitlines():
+        if re.match(r'^\| \d+ \|',row):
+            number,name,idea,motto = (escape(s.strip()) for s in row.strip('|').split('|'))
+            rounds.setdefault(number,[]).append(
+                f'<p><strong>{name.strip("*")}</strong> · {idea}<br><em>{motto}</em></p>')
+    names = ''.join(f'<div><h3>Rodada {n}</h3>{"".join(items)}</div>' for n,items in rounds.items())
+    return f"""<section><small>Estudos · {version}</small><h2>Propostas de identidade</h2>
+    <div class="grid">{cards}</div>
+    <div class="links"><a href="01/comparacao.jpg">Comparar as propostas</a>
+    <a href="01/temas.jpg">Ver os dois temas</a></div>
+    <h3>Da apresentação à escolha</h3>
+    <p>A pasta <code>01</code> preserva a apresentação anterior à escolha, na revisão
+    <code>{origin['apresentacao'][:10]}</code>. A pasta <code>decisao</code> traz o guia aprovado e o histórico
+    das propostas de nome, com os lemas sugeridos em cada rodada.</p>
+    <div class="links"><a class="primary" download href="acervo-{version}.zip">Baixar acervo histórico · ZIP ↓</a>
+    <a href="{version}.json">Revisões e hashes</a></div></section>
+    <section><small>Escolha do nome</small><h2>De egwSearch a Berelume</h2>
+    <p>Berelume foi escolhido na terceira rodada. Os lemas abaixo fazem parte dos estudos.</p>
+    <div class="grid">{names}</div></section>"""
+
+
 def history(key, b):
     folder = out/key/'historico'
     folder.mkdir()
@@ -143,6 +186,8 @@ def history(key, b):
             <div class="links"><a class="primary" href="../{v}/">Manual {v} →</a>
             <a href="../{v}/kit.zip">Kit ZIP ↓</a><a href="{v}.json">Fontes e hashes</a></div></div>
             <div class="sample preview"><img src="../{v}/logotipo-horizontal-original.svg" alt="{b['nome']} · {v}"></div></section>"""
+            if 'propostas' in origin:
+                body += proposals(heritage,folder,source,origin)
         page(key+'/historico','Histórico de '+b['nome'],b['origem'],body,key)
         return
     for path in sorted(heritage.rglob('*')):
@@ -308,13 +353,20 @@ def manual(key,b,urls,prefix=''):
         <div class="letters">{letters}</div><div class="pair">{actions}</div>
         <p>A animação revela uma inicial de cada vez. Para uma apresentação estática, use o pôster do kit.</p></section>"""
     demo = player((urls['horizontal-animado.webp'],urls['horizontal-animado.gif']),name+' com destaque de cada inicial',prefix+'horizontal-poster') if motion else f'<div class="sample preview"><img src="logotipo-horizontal-original.svg" alt="{name}"></div>'
-    favicon_bg = '' if key in ('livra.me','ndfasimulator','caminus') else ' dark'
+    favicon_bg = '' if key in ('livra.me','ndfasimulator','caminus','berelume') else ' dark'
     relief_bg = ' dark' if key=='jeancarloem' else ''
     icons = links.line(urls['favicon.ico'],'Favicon ICO')+links.sizes('favicon')
     app = links.sizes('app')
     model = links.line(urls[filename_base+'.glb'],'Modelo 3D · GLB')
     intro = links.line(urls['kit.zip'],'Baixar kit ZIP')+links.line(urls['manual.pdf'],'Manual PDF')
     manifest = links.line('manifesto.json','Endereços e hashes · JSON')
+    interface = ''
+    if 'paleta.css' in urls:
+        interface = f"""<h3>Cores da interface</h3>
+        <p>Use a cor de ação nos links e combine o fundo de ação com o texto sobre ação nos botões.
+        Para realçar palavras, use a cor de destaque. Aplique <code>data-tema="escuro"</code> para trocar o tema.</p>
+        {links.line(urls['paleta.css'],'Paleta clara e escura · CSS')}
+        <h3>Texto alternativo</h3><p>{b['acessibilidade']}</p>"""
     body = f"""<section class="split lead"><div><small>{b['tipo']}　/　{b['titulo']} · v{b['versao']}</small>
     <h1>{name}</h1>{palette_choices(b,prefix)}<p>{b['conceito']}</p>
     <div class="intro-files">{intro}</div><a href="../historico/">Ver histórico →</a></div>{demo}</section>
@@ -324,7 +376,7 @@ def manual(key,b,urls,prefix=''):
     <option value="dark">Escuro</option><option value="color">Azul</option></select></label>
     <p>O quadriculado do cabeçalho destaca a transparência em todas as marcas. Os avatares mantêm o fundo sólido.</p></div>
     {motion}<section id="uso"><small>Diretrizes</small><h2>Aplicação da marca</h2><div class="grid">{rules}</div>
-    <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p></section>
+    <h3>Paleta</h3><ul class="palette">{palette}</ul><p>{b['uso']}</p>{interface}</section>
     <section id="arquivos"><small>Arquivos oficiais</small><h2>Logotipo e logomarca</h2>
     <p>A logomarca é o símbolo isolado. O logotipo combina símbolo e nome. Abra PNG ou WebP para escolher a resolução. Clique no formato ou tamanho para baixar.</p>
     <p>A paleta bitonal admite preto e branco. O desenho usa só preto na versão bitonal e só branco na bitonal invertida. Os espaços livres continuam transparentes.</p>
