@@ -64,6 +64,19 @@ def nameplate():
 glyphs, width, cap = nameplate()
 
 
+def horizontal(symbol, name, em, highlight="", accent=blue, detail=""):
+    """Usa as curvas aprovadas no estudo 03 sem recompor as três partes do nome."""
+    master = ET.parse(hist / "03/compacta-inversa.svg").getroot()
+    jean, carlo, initials = master.findall("{*}g")[1:]
+    jean.set("fill", name)
+    carlo.set("fill", name)
+    initials.set("fill", em)
+    ET.register_namespace("", "http://www.w3.org/2000/svg")
+    body = mark(symbol, size=256, highlight=highlight, accent=accent, detail=detail)
+    master[1] = ET.fromstring(body)
+    return ET.tostring(master, encoding="unicode").replace("\n", "")
+
+
 def word(x, y, size, color):
     return (f'<g fill="{color}" transform="translate({x} {y+cap*size/width}) '
             f'scale({size/width} {-size/width})">{glyphs}</g>')
@@ -94,8 +107,9 @@ def export():
     for tone, (symbol, text, surface) in tones.items():
         master = (hist/"01/C-bloco.svg").read_text(encoding="utf8")
         triple("simbolo-"+tone, master.replace(ink,symbol), 1024)
-        triple("horizontal-"+tone, svg(1260, 256, mark(symbol, size=256)
-               + word(304, (256-cap*944/width)/2, 944, text)), 2520)
+        name = blue if tone == "inversa" else text
+        em = blue if tone == "cor" else symbol
+        triple("horizontal-"+tone, horizontal(symbol, name, em), 2520)
         triple("vertical-"+tone, svg(800, 650, mark(symbol, 174, 12, 452)
                + word(20, 516, 760, text)), 1600)
         triple("avatar-"+tone, svg(1024, 1024, bg(1024, 1024, surface)
@@ -118,19 +132,20 @@ def export():
         encoding="utf8")
 
 
-def animation(target=dest, accent=blue, text="#FFFFFF", detail=""):
+def animation(target=dest, accent=blue, detail=""):
     folder = target / "animacao"
     folder.mkdir(exist_ok=True)
-    for name, w, h, size in [("simbolo",512,512,416), ("horizontal",1260,320,256)]:
+    for name in ("simbolo", "horizontal"):
         frames = []
+        raster = 1260 if name == "horizontal" else 512
         for l in ["", *"JCEM"]:
-            body = mark(yellow,(h-size)/2,(h-size)/2,size,l,accent,detail)
             if name == "horizontal":
-                body += word(338,(h-cap*870/width)/2,870,text)
-            data = svg(w,h,body)
-            frames.append(render(data))
+                data = horizontal(yellow, accent, yellow, l, accent, detail)
+            else:
+                data = svg(512, 512, mark(yellow,48.0,48.0,416,l,accent,detail))
+            frames.append(render(data, raster))
             if not l:
-                triple(name+"-poster", data, folder=folder)
+                triple(name+"-poster", data, raster, folder)
             elif name == "simbolo":
                 triple("letra-"+l.lower(), data, folder=folder)
         opts = dict(save_all=True, append_images=frames[1:], duration=[2200]+[950]*4, loop=0)
@@ -143,8 +158,6 @@ def animation(target=dest, accent=blue, text="#FFFFFF", detail=""):
             im.putpalette(bytes.fromhex(f"000000 FFF100 {accent[1:]} FFFFFF"))
             r,g,b,a = frame.split()
             im.paste(1, (0,0,*im.size))
-            if text=="#FFFFFF":
-                im.paste(3, (0,0,*im.size), b.point(lambda x: 255 if x>127 else 0))
             im.paste(2, (0,0,*im.size), r.point(lambda x: 255 if x<128 else 0))
             im.paste(0, (0,0,*im.size), a.point(lambda x: 255 if x<128 else 0))
             indexed.append(im)

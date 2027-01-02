@@ -74,9 +74,9 @@ def start(i,title,dark=False):
     text(501,775,"Bloco    /    Edição 1.0",11,col,True)
 
 start(1,"Manual de marca",True)
-image("png/horizontal-inversa",65,278,590,155)
+image("png/horizontal-inversa",65,235,590,240)
 text(50,594,"Bloco  /  Roxo e amarelo" if alternate else "C original  /  Bloco",23,white,True)
-text(50,638,"O símbolo reúne as iniciais J, C, E e M em uma estrutura inclinada a 45°. O nome JeanCarloEM acompanha o desenho nas assinaturas horizontal e vertical.",16,white)
+text(50,638,"O símbolo reúne J, C, E e M em uma diagonal de 45°. Na assinatura principal, JEAN e CARLO ocupam duas linhas. O EM lateral destaca as iniciais e sugere a leitura “JeanCarlo em…”.",16,white)
 pdf.showPage()
 start(2,"Quatro letras, um desenho")
 text(50,190,f"A sequência em {focus} mostra como as iniciais compartilham as barras. A letra C dá nome a uma das iniciais e também identifica a terceira proposta do primeiro estudo.",15)
@@ -94,12 +94,12 @@ text(50,616,"Do original ao Bloco",19,ink,True)
 text(50,650,"O desenho anterior usava linhas paralelas finas e o nome em duas linhas. O Bloco conserva o losango, a diagonal e a revelação das iniciais. Barras mais espessas ajudam a manter a silhueta em reduções.",14)
 pdf.showPage()
 start(3,"Assinaturas e respiro")
-image("png/horizontal-cor",50,200,410,84)
+image("png/horizontal-cor",50,177,370,150)
 image("png/vertical-cor",500,179,170,138)
 for y,title,desc in [
     (389,"Margem livre","Use a altura do símbolo como H. Mantenha H/4 livre ao redor do conjunto, sem textos, bordas ou outras marcas."),
-    (500,"Redução","Use a horizontal com pelo menos 32 px de altura e a vertical com 96 px. Abaixo disso, use o símbolo isolado. Para abas, prefira o favicon pronto de 16 px."),
-    (633,"Tipografia","A assinatura usa Plus Jakarta Sans em peso 780 com espaçamento próprio. Use os arquivos em curvas. Preserve a grafia JeanCarloEM e nunca redigite o desenho.")]:
+    (500,"Redução","Para preservar a leitura das duas linhas, prefira a horizontal a partir de 48 px de altura e a vertical a partir de 96 px. Em espaços menores, use o símbolo. Para abas, use o favicon de 16 px."),
+    (633,"Tipografia","Na assinatura principal, JEAN e CARLO se alinham à direita junto ao EM vertical. Use as curvas oficiais de Plus Jakarta Sans em peso 780. Em texto corrido, escreva JeanCarloEM.")]:
     text(50,y,title,19,ink,True)
     text(50,y+32,desc)
 pdf.showPage()
@@ -113,11 +113,11 @@ for i,(name,color) in enumerate(palette):
 for i,tone in enumerate(["cor","inversa","preta","branca","cinza"]):
     image("png/avatar-"+tone,50+i*125,391,117,117)
 text(50,556,"Fundos e versões",19,ink,True)
-text(50,590,"Em fundo claro, o violeta envolve o losango amarelo. Em fundo escuro, use a assinatura amarela com o losango violeta. Só o avatar tem fundo sólido. A versão invertida do avatar usa preto." if alternate else "Use tinta em fundo claro. Em fundo escuro, prefira o símbolo amarelo e o nome branco. As assinaturas e o símbolo têm fundo transparente. Os avatares invertidos usam fundo preto sólido.")
+text(50,590,"Na horizontal sobre fundo claro, JEAN e CARLO ficam em ameixa, com símbolo e EM em violeta. O losango amarelo tem contorno violeta. No escuro, o nome e o losango ficam violetas, com símbolo e EM em amarelo." if alternate else "Na horizontal sobre fundo claro, use símbolo, JEAN e CARLO em tinta e EM em azul. No escuro, use JEAN e CARLO em azul, com símbolo e EM em amarelo. Só os avatares têm fundo sólido.")
 text(50,681,"As duas paletas pertencem à v1. Escolha uma por aplicação. As versões em preto, branco e cinza são comuns às duas." if alternate else "A paleta bitonal permite usar só preto ou só branco. A versão cinza admite retícula. Preserve a margem dos avatares para o corte circular.")
 pdf.showPage()
 start(5,"Movimento e arquivos",True)
-image("animacao/horizontal-poster",50,185,620,157)
+image("animacao/horizontal-poster",50,173,620,174)
 for y,title,desc in [
     (387,"Animação",f"A pausa inicial dura 2,2 s. Cada inicial aparece em {focus} por 0,95 s na ordem J, C, E e M. Use WebP animado e GIF como alternativa. Ofereça pausa e uma imagem estática para quem prefere menos movimento."),
     (538,"Arquivos digitais","Use SVG para ampliação e edição. PNG e WebP sem perdas têm a mesma dimensão. O kit inclui ícones, avatares, fonte, licença e cores em CSS."),

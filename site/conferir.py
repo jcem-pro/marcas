@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 import json
 from gerar import brands, host, out, root, tones, versions, public_name, edition
-from arquivos import canonical, dimensions, favicons, sizes
+from arquivos import canonical, dimensions, favicons, prior_signature_url, sizes
 
 
 def require(condition, context):
@@ -115,6 +115,11 @@ def verify(key,b,version):
     for item in manifest['arquivos']:
         n = item['nome']
         names.remove(n)
+        if key == 'jeancarloem' and version == 'v1':
+            previous = prior_signature_url(n)
+            if previous and previous != n:
+                names.remove(previous)
+                require((public/previous).samefile(public/n),previous)
         canonical_names.add(n)
         require(page_content.count(f'<div class="file"><a download href="{n}"')==1,n)
         require(item['url']==f'https://{host}/{key}/{version}/{n}',n)

@@ -66,6 +66,22 @@ for folder in [purple,*sorted(Path('oficial').glob('*/v*'))]:
     print(folder,count,'imagens verificadas',flush=True)
 same(render((hist/"01/C-bloco.svg").read_text(encoding='utf8')),
      render((dest/"svg/simbolo-cor.svg").read_text(encoding='utf8')))
+
+for tone in ("cor", "inversa"):
+    expected = render((hist/f"03/compacta-{tone}.svg").read_text(encoding="utf8"),1260)
+    same(expected,render((dest/f"svg/horizontal-{tone}.svg").read_text(encoding="utf8"),1260))
+    alt = render((purple/f"svg/horizontal-{tone}.svg").read_text(encoding="utf8"),1260)
+    # O losango bicolor pertence apenas ao símbolo. A tipografia tem as mesmas curvas.
+    box = (512,0,1260,512)
+    assert expected.crop(box).getchannel("A").tobytes()==alt.crop(box).getchannel("A").tobytes()
+    for folder in (dest,purple):
+        master = (folder/f"svg/horizontal-{tone}.svg").read_text(encoding="utf8")
+        for path in (folder/"resolucoes").glob(f"horizontal-{tone}-*.png"):
+            with Image.open(path) as preview:
+                same(render(master,preview.width),preview)
+        if tone=="inversa":
+            same(render(master,1260),Image.open(folder/"animacao/horizontal-poster.png"))
+
 def check_motion(folder, name, accent):
     anim = folder/"animacao"
     for fmt in ("gif","webp"):
@@ -82,8 +98,14 @@ def check_motion(folder, name, accent):
                     same(frame,ref)
                 else:
                     assert frame.getchannel("A").tobytes()==ref.getchannel("A").point(lambda a: 255 if a>=128 else 0).tobytes()
-            elif i:
-                assert frame.crop((0,0,320,320)).tobytes().count(bytes.fromhex(accent[1:]+"ff"))>500
+            else:
+                if not i:
+                    if fmt=="webp":
+                        same(frame,Image.open(anim/"horizontal-poster.png"))
+                    wordmark = frame.crop(box)
+                else:
+                    same(frame.crop(box),wordmark)
+                    assert frame.crop((0,0,512,512)).tobytes().count(bytes.fromhex(accent[1:]+"ff"))>500
         print(name,fmt,im.n_frames,"quadros")
 
 for name in ("simbolo","horizontal"):

@@ -9,6 +9,18 @@ sizes = (64,96,128,180,192,256,384,512,1024)
 favicons = (16,24,32,48,64)
 
 
+def prior_signature_url(filename):
+    """Dimensões publicadas antes da adoção da assinatura compacta de JeanCarloEM v1."""
+    match = re.fullmatch(r'((?:roxo-)?logotipo-horizontal-)(\d+)x\d+(-.+\.(?:png|webp|gif))', filename)
+    if not match:
+        return None
+    prefix, width, suffix = match.groups()
+    heights = {64:14, 96:20, 128:27, 180:37, 192:40, 256:53, 384:79,
+               512:105, 1024:209, 1260:320, 2520:512}
+    if int(width) in heights:
+        return f'{prefix}{width}x{heights[int(width)]}{suffix}'
+
+
 def dimensions(path):
     with path.open('rb') as f:
         d = f.read(32)

@@ -2,8 +2,8 @@
 from PIL import Image
 from arquivos import sizes, favicons
 from gerar import brands, root
-from identidade import (animation, bg, cap, dest, mark, pair, relief, render,
-                        svg, width, word, yellow)
+from identidade import (animation, bg, dest, horizontal, mark, pair, relief, render,
+                        svg, word, yellow)
 
 
 edition = brands['jeancarloem']['versoes']['v1']['alternativa']
@@ -30,8 +30,8 @@ def export():
             return mark(color,x,y,size,detail=detail)
         for kind, master, data in [
             ('simbolo',1024,svg(512,512,symbol(0,0,512))),
-            ('horizontal',2520,svg(1260,256,symbol(0,0,256)
-                                  +word(304,(256-cap*944/width)/2,944,color))),
+            ('horizontal',2520,horizontal(color, colors['Ameixa'] if tone=='cor' else violet,
+                                          color, detail=detail)),
             ('vertical',1600,svg(800,650,symbol(174,12,452)+word(20,516,760,color))),
             ('avatar',1024,svg(1024,1024,bg(1024,1024,background)+symbol(160,160,704)))
         ]:
@@ -59,7 +59,7 @@ def export():
     base = (dest/'web/jeancarloem.css').read_text(encoding='utf8').split(':root')[0]
     tokens = ';'.join(f'--jcem-{name.lower()}:{val}' for name,val in colors.items())
     save(web/'jeancarloem.css',base+':root{'+tokens+'}\n')
-    animation(folder,violet,yellow,dark)
+    animation(folder,violet,dark)
     relief(folder,violet,violet)
 
 

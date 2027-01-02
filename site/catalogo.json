@@ -6,7 +6,7 @@
       "nome": "JeanCarloEM",
       "tipo": "Marca pessoal",
       "historico": "jcem",
-      "origem": "O símbolo anterior já reunia as quatro iniciais em linhas paralelas. No GIF, o azul revela uma letra por vez sobre o amarelo. O nome ocupa duas linhas, com EM na lateral. O Bloco amplia as barras, preserva o losango e adota uma assinatura contínua.",
+      "origem": "O símbolo anterior já reunia as quatro iniciais em linhas paralelas. No GIF, o azul revela uma letra por vez sobre o amarelo. O Bloco amplia as barras e preserva o losango. A assinatura principal recupera o nome em duas linhas com EM na lateral.",
       "estudos": [
         [
           "A",
@@ -78,13 +78,13 @@
               "Lavanda": "#F7F4FF",
               "Branco": "#FFFFFF"
             },
-            "uso": "Sobre branco ou lavanda, use violeta no nome e no símbolo. O filete violeta delimita o losango amarelo. Sobre ameixa ou preto, inverta as duas cores. Na animação, o violeta substitui o azul e revela cada inicial. Reserve ameixa e lavanda para os fundos da composição."
+            "uso": "Na assinatura principal sobre branco ou lavanda, use JEAN e CARLO em ameixa, com símbolo e EM em violeta. O filete violeta delimita o losango amarelo. Sobre ameixa ou preto, o símbolo e EM ficam amarelos, com o nome e o losango em violeta."
           },
-          "conceito": "Um único desenho reúne J, C, E e M. As barras se encaixam em uma diagonal de 45° e o losango fica separado. A alternativa C do primeiro estudo é a versão oficial.",
+          "conceito": "O símbolo Bloco reúne J, C, E e M em uma diagonal de 45°. Na assinatura principal, JEAN e CARLO ocupam duas linhas. O EM lateral destaca as iniciais e sugere a leitura “JeanCarlo em…”.",
           "margem": "Considere H a altura do desenho. Deixe H/4 de espaço livre em todos os lados da assinatura.",
-          "reducao": "Use a horizontal a partir de 32 px de altura e a vertical a partir de 96 px. Em espaços menores, use o símbolo ou o favicon de 16 px.",
+          "reducao": "Para preservar a leitura das duas linhas, prefira a horizontal a partir de 48 px de altura e a vertical a partir de 96 px. Em espaços menores, use o símbolo ou o favicon de 16 px.",
           "fonte": "Plus Jakarta Sans",
-          "tipografia": "O nome JeanCarloEM usa peso 780 e espaçamento próprio. Use as curvas do arquivo oficial para reproduzir a assinatura.",
+          "tipografia": "A assinatura principal usa peso 780, com JEAN e CARLO alinhados à direita e EM na vertical. Use as curvas oficiais para preservar a entrelinha e o espaçamento. Em texto corrido, escreva JeanCarloEM.",
           "paleta": {
             "Tinta": "#0B192D",
             "Noite": "#080E13",
@@ -92,7 +92,7 @@
             "Azul": "#0095E3",
             "Branco": "#FFFFFF"
           },
-          "uso": "Em fundo claro, use tinta. Em fundo escuro, combine o amarelo do símbolo com o branco do nome. O azul mostra as iniciais na animação. Não gire, estique ou complete as aberturas do desenho.",
+          "uso": "Na assinatura principal sobre fundo claro, use símbolo, JEAN e CARLO em tinta e EM em azul. Sobre fundo escuro, use JEAN e CARLO em azul, com símbolo e EM em amarelo. O azul também revela cada inicial na animação.",
           "letras": {
             "J": "O gancho superior aponta para o centro do símbolo.",
             "C": "O C envolve o gancho. O losango e parte da barra superior também pertencem ao E.",

@@ -6,7 +6,7 @@ from html import escape
 import json
 import re
 from hashlib import sha256
-from arquivos import canonical, variants
+from arquivos import canonical, prior_signature_url, variants
 from downloads import Downloads
 
 root = Path(__file__).resolve().parents[1]
@@ -171,6 +171,10 @@ def history(key, b):
         else:
             body += """<a href="02/Comparar.html">Comparar as seis variações</a><a href="02/Comparativo.png">Teste a 16 px</a><a href="02/Encaixes.png">Ver as quatro letras</a>"""
         body+='</div></section>'
+    body+="""<section class="split"><div><small>Estudo 03</small><h2>Assinatura compacta</h2>
+    <p>O símbolo Bloco permanece. JEAN e CARLO voltam a ocupar duas linhas, com EM na lateral. A assinatura ocupa metade da largura anterior com o símbolo do mesmo tamanho.</p>
+    <div class="links"><a href="03/Comparativo.png">Comparar as assinaturas</a><a href="03/compacta-inversa.svg">Estudo em SVG</a></div></div>
+    <div class="sample dark preview"><img loading="lazy" src="03/compacta-inversa.svg" alt="JeanCarloEM com EM em amarelo na vertical"></div></section>"""
     body+=f"""<section><small>Decisão · edição {b['versao']}</small><h2>{b['decisao']} · {b['titulo']}</h2><p>{b['conceito']}</p>
     <div class="links"><a class="primary" href="../latest/">Usar a versão oficial →</a><a href="{repo}/tree/main/historico/{b['historico']}">Acervo no GitHub ↗</a></div></section>"""
     page(key+'/historico','Histórico de '+name,b['origem'],body,key)
@@ -198,6 +202,10 @@ def guide(key, b):
     for_version = f'https://{host}/{key}/{version}/'
     def record(filename):
         item = folder/filename
+        if key == 'jeancarloem' and version == 'v1':
+            previous = prior_signature_url(filename)
+            if previous and previous != filename:
+                (folder/previous).hardlink_to(item)
         items.append(dict(nome=filename, url=for_version+filename,
                           sha256=sha256(item.read_bytes()).hexdigest()))
     for path in sorted(official.rglob('*')):

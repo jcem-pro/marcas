@@ -8,12 +8,13 @@ Este repositório reúne as identidades de JeanCarloEM e de seus produtos. A fon
 
 ![Assinatura](oficial/jeancarloem/v1/animacao/horizontal-poster.webp)
 
-A decisão aprova **C original · Bloco**, do [primeiro estudo](historico/jcem/01/C-bloco.svg). C1, C2 e C3 são estudos posteriores. O mesmo símbolo identifica esta central até a aprovação de uma identidade própria para o site.
+A v1 combina o símbolo **C original · Bloco**, do [primeiro estudo](historico/jcem/01/C-bloco.svg), com a [assinatura compacta do estudo 03](historico/jcem/03/Comparativo.png). JEAN e CARLO se alinham à direita em duas linhas. O EM na vertical destaca as iniciais e sugere a leitura “JeanCarlo em…”. A composição ocupa metade da largura da anterior com o símbolo do mesmo tamanho. A assinatura vertical permanece como alternativa.
 
 O [manual](oficial/jeancarloem/v1/manual.pdf) detalha a inclinação de 45°, o losango compartilhado, as barras do E e do M e o vão que permanece aberto. A assinatura usa a grafia JeanCarloEM em curvas de Plus Jakarta Sans, peso 780. A [licença OFL](oficial/jeancarloem/v1/web/OFL.txt) acompanha a fonte. A interface segue o [Blog](https://www.jeancarloem.com/), com tema automático e escolhas persistentes de claro ou escuro. Os temas não alteram as cores dos arquivos.
 
 - [Acervo anterior](historico/jcem/00) com os originais de jcem.pro/logo, incluindo PSD, GIF, ícones, manifesto e SHA256SUMS. As exportações WebP e os pôsteres são derivados.
 - [Estudo 01](historico/jcem/01) com A Paralelas, B Encaixe e C Bloco. [Estudo 02](historico/jcem/02) com B1, B2, B3, C1, C2 e C3. Os ZIPs históricos preservam as entregas de cada rodada.
+- [Estudo 03](historico/jcem/03) com as curvas aprovadas para [fundo claro](historico/jcem/03/compacta-cor.svg) e [fundo escuro](historico/jcem/03/compacta-inversa.svg). A substituição da assinatura horizontal foi aprovada na própria v1. Os endereços com as medidas anteriores continuam disponíveis como aliases dos novos arquivos.
 - [Kit de produção](oficial/jeancarloem/v1) com [animações](oficial/jeancarloem/v1/animacao), [ícones](oficial/jeancarloem/v1/web) e [relevo](oficial/jeancarloem/v1/3d).
 
 ### Duas paletas oficiais na v1
@@ -63,7 +64,7 @@ Todo arquivo oficial tem o padrão canônico `/{marca}/v1/{arquivo}` na primeira
 | Recurso | Fixo | Acompanha a versão vigente |
 | --- | --- | --- |
 | Símbolo | [v1](https://marcas.jcem.pro/jeancarloem/v1/logomarca-original.svg) | [latest](https://marcas.jcem.pro/jeancarloem/latest/logomarca-original.svg) |
-| Animação | [v1](https://marcas.jcem.pro/jeancarloem/v1/logotipo-horizontal-1260x320-original-invertido-animado.webp) | [latest](https://marcas.jcem.pro/jeancarloem/latest/logotipo-horizontal-1260x320-original-invertido-animado.webp) |
+| Animação | [v1](https://marcas.jcem.pro/jeancarloem/v1/logotipo-horizontal-1260x512-original-invertido-animado.webp) | [latest](https://marcas.jcem.pro/jeancarloem/latest/logotipo-horizontal-1260x512-original-invertido-animado.webp) |
 | Kit | [v1](https://marcas.jcem.pro/jeancarloem/v1/kit.zip) | [latest](https://marcas.jcem.pro/jeancarloem/latest/kit.zip) |
 | URLs e SHA-256 | [v1](https://marcas.jcem.pro/jeancarloem/v1/manifesto.json) | [latest](https://marcas.jcem.pro/jeancarloem/latest/manifesto.json) |
 
@@ -92,6 +93,7 @@ Para reexportar a arte de JeanCarloEM, use ambiente Python isolado com as versõ
 ```sh
 python -m pip install -r site/requirements.txt
 python site/identidade.py
+python site/arquivos.py jeancarloem/v1
 python site/manual.py
 python site/roxo.py
 python site/manual.py --roxo
